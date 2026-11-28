@@ -3,11 +3,17 @@
 class ApplicationController < ActionController::Base
   layout false
 
+  around_action :use_locale
   before_action :complete_setup
   before_action :authenticate_user
   after_action -> { authorization.verify }
 
   private
+
+  # The language chosen with LOCALE; see LocaleSetting.
+  def use_locale(&)
+    I18n.with_locale(Rails.configuration.x.locale, &)
+  end
 
   def authorization
     @authorization ||= Authorization.new(current_user)

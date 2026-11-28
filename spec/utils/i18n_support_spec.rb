@@ -1,21 +1,23 @@
 # frozen_string_literal: true
 
 RSpec.describe "i18n", type: :request do
-  it "loads default locale when no locale was set" do
-    allow(UserRepository).to receive(:setup_complete?).and_return(false)
-    ENV["LOCALE"] = nil
-    get "/"
-
-    expect(I18n.locale.to_s).to eq("en")
-    expect(I18n.locale.to_s).not_to be_nil
+  def use_locale(locale)
+    allow(Rails.configuration.x).to receive(:locale).and_return(locale)
   end
 
-  it "loads default locale was locale was set" do
-    allow(UserRepository).to receive(:setup_complete?).and_return(false)
-    ENV["LOCALE"] = "en"
-    get "/"
+  it "renders pages in English by default" do
+    get "/setup/password"
 
-    expect(I18n.locale.to_s).to eq("en")
-    expect(I18n.t("layout.logout")).to eq("Logout")
+    expect(rendered).to have_css("html[lang=en]")
+      .and have_text("Let's pick a password so only you can read your stories.")
+  end
+
+  it "renders pages in the language LOCALE chose" do
+    use_locale(:fr)
+
+    get "/setup/password"
+
+    expect(rendered).to have_css("html[lang=fr]")
+      .and have_text("Choisissez un mot de passe pour être le seul à lire")
   end
 end

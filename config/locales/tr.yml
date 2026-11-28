@@ -1,7 +1,7 @@
 tr:
   archive:
     next: Ileri
-    of: of
+    of: "/"
     previous: Önceki
     sorry: Üzgünüm, daha hic bir hikayeyi okumadiniz!
   date:
@@ -128,7 +128,7 @@ tr:
       title: Stringer diyoki
   starred:
     next: Ileri
-    of: of
+    of: "/"
     previous: Önceki
     sorry: Uzgunum, henuz hic bir hikayeyi yildizlamadiniz!
   stories:
