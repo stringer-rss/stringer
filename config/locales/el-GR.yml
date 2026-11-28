@@ -34,6 +34,7 @@ el-GR:
       fields:
         feed_name: Όνομα ιστολογίου
         feed_url: Διεύθυνση ιστολογίου
+        group: Ομάδα
         submit: Αποθήκευση
       flash:
         updated_successfully: Το ιστολόγιο ενημερώθηκε!
@@ -57,17 +58,36 @@ el-GR:
   import:
     description: Εισαγάγετε τις ροές σας από άλλη υπηρεσία.
     fields:
+      choose_file: Επιλογή αρχείου
       import: Εισαγωγή
       not_now: Όχι τώρα
     subtitle: Ας φτιάξουμε τα ιστολόγια σου.
     title: Καλωσήρθες
   layout:
+    account: Λογαριασμός
+    admin_settings: Ρυθμίσεις διαχειριστή
     back_to_work: Γύρνα στην δουλειά σου, τεμπέλη!
     export: Εξαγωγή
     hey: Γειά!
     import: Εισαγωγή
     logout: Έξοδος
     support: Υποστήριξη
+  page_titles:
+    account: Λογαριασμός
+    add_feed: Προσθήκη ιστολογίου
+    archived_stories: Αποθηκευμένες ιστοσελίδες
+    debug: Αποσφαλμάτωση
+    delete_account: Διαγραφή λογαριασμού
+    edit_feed: Επεξεργασία ιστολογίου
+    feeds: Ιστολόγια
+    heroku_setup: Ρύθμιση Heroku
+    import_feeds: Εισαγωγή ιστολογίων
+    log_in: Είσοδος
+    set_up_account: Ρύθμιση λογαριασμού
+    settings: Ρυθμίσεις εφαρμογής
+    starred_stories: Αγαπημένες ειδήσεις
+    stories: Ειδήσεις
+    tutorial: Οδηγός
   partials:
     action_bar:
       add_feed: Προσθήκη ιστολογίου
@@ -131,6 +151,7 @@ el-GR:
     sorry: Δεν έχετε σημειώσει κάποια είδηση ως αγαπημένη ακόμη.
   stories:
     keep_unread: Φύλαξη στα μη αναγνωσμένα
+    refresh: Ανανέωση της είδησης από το ιστολόγιο
     star: Προσθήκη αστεριού
     unstar: Αφαίρεση αστεριού
   time:

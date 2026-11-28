@@ -69,6 +69,7 @@ zh-TW:
   import:
     description: 從其他服務匯入您的 RSS 訂閱。
     fields:
+      choose_file: 選擇檔案
       import: 匯入
       not_now: 稍後再說
     subtitle: 讓我們開始設定您的 RSS 訂閱吧。
@@ -82,6 +83,22 @@ zh-TW:
     import: 匯入
     logout: 登出
     support: 支援
+  page_titles:
+    account: 帳戶
+    add_feed: 新增訂閱
+    archived_stories: 已封存的文章
+    debug: 除錯
+    delete_account: 刪除帳戶
+    edit_feed: 編輯訂閱
+    feeds: 訂閱列表
+    heroku_setup: Heroku 設定
+    import_feeds: 匯入訂閱
+    log_in: 登入
+    set_up_account: 設定你的帳戶
+    settings: 應用程式設定
+    starred_stories: 星號標記的文章
+    stories: 文章
+    tutorial: 教學
   partials:
     action_bar:
       add_feed: 新增訂閱
@@ -163,6 +180,7 @@ zh-TW:
     sorry: 抱歉，您還沒有為任何文章加上星號！
   stories:
     keep_unread: 保持未讀
+    refresh: 從訂閱來源重新整理文章
     star: 加上星號
     unstar: 移除星號
   time:

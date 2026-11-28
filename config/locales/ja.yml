@@ -34,6 +34,7 @@ ja:
       fields:
         feed_name: フィード名
         feed_url: フィードURL
+        group: グループ
         submit: 保存
       flash:
         updated_successfully: フィードが更新されました！
@@ -57,17 +58,36 @@ ja:
   import:
     description: 別のサービスからフィードをインポートします。
     fields:
+      choose_file: ファイルを選択
       import: 取り込み
       not_now: いまはやらない
     subtitle: フィードを設定しよう
     title: ようこそ
   layout:
+    account: アカウント
+    admin_settings: 管理者設定
     back_to_work: 怠け者さん！仕事に戻りましょう
     export: 書き出し
     hey: やぁ！
     import: 読み込み
     logout: ログアウト
     support: サポート
+  page_titles:
+    account: アカウント
+    add_feed: フィードを追加
+    archived_stories: アーカイブ
+    debug: デバッグ
+    delete_account: アカウントの削除
+    edit_feed: フィードの編集
+    feeds: フィード
+    heroku_setup: Heroku の設定
+    import_feeds: フィードの読み込み
+    log_in: ログイン
+    set_up_account: アカウントの設定
+    settings: アプリケーション設定
+    starred_stories: スター付きストーリー
+    stories: ストーリー
+    tutorial: チュートリアル
   partials:
     action_bar:
       add_feed: フィードを追加する
@@ -131,6 +151,7 @@ ja:
     sorry: スター付きストーリーはまだありません
   stories:
     keep_unread: 未読にする
+    refresh: フィードからストーリーを再取得
     star: スターを付ける
     unstar: スターを外す
   time:

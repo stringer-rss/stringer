@@ -34,6 +34,7 @@ it:
       fields:
         feed_name: Nome del feed
         feed_url: URL del feed
+        group: Gruppo
         submit: Salva
       flash:
         updated_successfully: Feed aggiornato!
@@ -57,17 +58,36 @@ it:
   import:
     description: Importa i tuoi feed da un altro servizio.
     fields:
+      choose_file: Scegli file
       import: Importa
       not_now: Non adesso
     subtitle: Impostiamo i tuoi feed.
     title: Benvenuto a bordo.
   layout:
+    account: Account
+    admin_settings: Impostazioni di amministrazione
     back_to_work: Torna a lavorare, fannullone!
     export: Esporta
     hey: Hey!
     import: Importa
     logout: Logout
     support: Supporto
+  page_titles:
+    account: Account
+    add_feed: Aggiungi un feed
+    archived_stories: Storie archiviate
+    debug: Debug
+    delete_account: Elimina account
+    edit_feed: Modifica feed
+    feeds: Feed
+    heroku_setup: Configurazione di Heroku
+    import_feeds: Importa feed
+    log_in: Accedi
+    set_up_account: Configura il tuo account
+    settings: Impostazioni dell'applicazione
+    starred_stories: Storie preferite
+    stories: Storie
+    tutorial: Tutorial
   partials:
     action_bar:
       add_feed: Aggiungi un feed
@@ -131,6 +151,7 @@ it:
     sorry: Spiacente, non hai ancora segnato nessuna storia come preferita!
   stories:
     keep_unread: Mantieni come non letta
+    refresh: Aggiorna la storia dal feed
     star: Aggiungi ai preferiti
     unstar: Rimuovi dai preferiti
   time:

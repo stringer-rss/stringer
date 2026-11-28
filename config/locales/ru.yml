@@ -34,6 +34,7 @@ ru:
       fields:
         feed_name: Название фида
         feed_url: URL фида
+        group: Группа
         submit: Сохранить
       flash:
         updated_successfully: Фид обновлён!
@@ -57,17 +58,36 @@ ru:
   import:
     description: Импортируйте свои каналы из другого сервиса.
     fields:
+      choose_file: Выбрать файл
       import: Импортировать
       not_now: Не сейчас
     subtitle: Так давайте настроим ваши фид каналы.
     title: Добро пожаловать.
   layout:
+    account: Аккаунт
+    admin_settings: Настройки администратора
     back_to_work: Возвращайтесь к работе, бездельник!
     export: Экспортировать
     hey: Привет!
     import: Импортировать
     logout: Выйти
     support: Помощь
+  page_titles:
+    account: Аккаунт
+    add_feed: Добавить фид канал
+    archived_stories: Архив историй
+    debug: Отладка
+    delete_account: Удаление аккаунта
+    edit_feed: Редактирование фида
+    feeds: Фиды
+    heroku_setup: Настройка Heroku
+    import_feeds: Импорт фидов
+    log_in: Вход
+    set_up_account: Настройка аккаунта
+    settings: Настройки приложения
+    starred_stories: Избранные истории
+    stories: Истории
+    tutorial: Обучение
   partials:
     action_bar:
       add_feed: Добавить фид канал
@@ -131,6 +151,7 @@ ru:
     sorry: Извините, но у Вас нет избранных историй!
   stories:
     keep_unread: Пометить как непрочитанное
+    refresh: Обновить историю из фида
     star: В избранное
     unstar: Убрать из избранного
   time:

@@ -34,6 +34,7 @@ fr:
       fields:
         feed_name: Nom du flux
         feed_url: URL du flux
+        group: Groupe
         submit: Enregistrer
       flash:
         updated_successfully: Le flux a été mis à jour !
@@ -57,17 +58,36 @@ fr:
   import:
     description: Importez vos flux depuis un autre service.
     fields:
+      choose_file: Choisir un fichier
       import: Importez
       not_now: Pas maintenant
     subtitle: Configurons vos flux.
     title: Bienvenue à bord.
   layout:
+    account: Compte
+    admin_settings: Paramètres d'administration
     back_to_work: Retournez au travail, fénéant !
     export: Export
     hey: Hé !
     import: Import
     logout: Déconnection
     support: Aide
+  page_titles:
+    account: Compte
+    add_feed: Ajouter un flux
+    archived_stories: Articles archivés
+    debug: Débogage
+    delete_account: Supprimer le compte
+    edit_feed: Modifier le flux
+    feeds: Flux
+    heroku_setup: Configuration Heroku
+    import_feeds: Importer des flux
+    log_in: Connexion
+    set_up_account: Configurez votre compte
+    settings: Paramètres de l'application
+    starred_stories: Articles favoris
+    stories: Articles
+    tutorial: Tutoriel
   partials:
     action_bar:
       add_feed: Ajouter un flux
@@ -131,6 +151,7 @@ fr:
     sorry: Désolé, vous n'avez pas encore d'articles favoris!
   stories:
     keep_unread: Marquer comme non lu
+    refresh: Rafraîchir l'article depuis le flux
     star: Ajouter aux favoris
     unstar: Retirer des favoris
   time:

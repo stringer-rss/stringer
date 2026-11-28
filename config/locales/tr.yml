@@ -34,6 +34,7 @@ tr:
       fields:
         feed_name: Besleme Adi
         feed_url: Besleme URL'si
+        group: Grup
         submit: Kaydet
       flash:
         updated_successfully: Besleme guncellendi!
@@ -57,17 +58,36 @@ tr:
   import:
     description: Beslemelerinizi başka bir hizmetten içe aktarın.
     fields:
+      choose_file: Dosya sec
       import: Ekle
       not_now: Simdi Degil
     subtitle: Hadi beslemelerinizi olusturalim.
     title: Hoşgeldiniz.
   layout:
+    account: Hesap
+    admin_settings: Yonetici ayarlari
     back_to_work: Hadi isine geri don!
     export: Disa Aktar
     hey: Hey!
     import: Ice Aktar
     logout: Cikis Yap
     support: Destekle
+  page_titles:
+    account: Hesap
+    add_feed: Besleme Ekle
+    archived_stories: Arsivlenen hikayeler
+    debug: Hata ayiklama
+    delete_account: Hesabi sil
+    edit_feed: Beslemeyi duzenle
+    feeds: Beslemeler
+    heroku_setup: Heroku kurulumu
+    import_feeds: Beslemeleri ice aktar
+    log_in: Giris Yap
+    set_up_account: Hesabinizi kurun
+    settings: Uygulama ayarlari
+    starred_stories: Yildizli hikayeler
+    stories: Hikayeler
+    tutorial: Egitim
   partials:
     action_bar:
       add_feed: Besleme Ekle
@@ -131,6 +151,7 @@ tr:
     sorry: Uzgunum, henuz hic bir hikayeyi yildizlamadiniz!
   stories:
     keep_unread: Okunmadi olarak tut
+    refresh: Hikayeyi beslemeden yenile
     star: Yıldızla
     unstar: Yıldızı kaldır
   time:
