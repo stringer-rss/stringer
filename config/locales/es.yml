@@ -70,7 +70,6 @@ es:
     import: Importar
     logout: Salir
     support: Soporte
-    title: stringer | tu compadre de rss
   partials:
     action_bar:
       add_feed: Añadir feed

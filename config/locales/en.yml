@@ -100,7 +100,6 @@ en:
     import: Import
     logout: Logout
     support: Support
-    title: stringer | your rss buddy
   page_titles:
     account: Account
     add_feed: Add a feed

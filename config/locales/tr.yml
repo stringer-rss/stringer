@@ -70,7 +70,6 @@ tr:
     import: 
     logout: Cikis Yap
     support: Destekle
-    title: stringer | rss kankan
   partials:
     action_bar:
       add_feed: Besleme Ekle

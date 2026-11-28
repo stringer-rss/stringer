@@ -70,7 +70,6 @@ eo:
     import: Importi
     logout: Elsaluti
     support: Subteno
-    title: stringer | via RSS amiko
   partials:
     action_bar:
       add_feed: Aldoni fluo

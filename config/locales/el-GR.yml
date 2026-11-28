@@ -70,7 +70,6 @@ el-GR:
     import: 
     logout: Έξοδος
     support: Υποστήριξη
-    title: stringer | ο φίλος των rss σου
   partials:
     action_bar:
       add_feed: Προσθήκη ιστολογίου

@@ -84,7 +84,6 @@ zh-TW:
     import: 匯入
     logout: 登出
     support: 支援
-    title: stringer | 您的 RSS 好夥伴
   partials:
     action_bar:
       add_feed: 新增訂閱

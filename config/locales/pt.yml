@@ -70,7 +70,6 @@ pt:
     import: 
     logout: Sair
     support: Suporte
-    title: stringer | o seu amigo rss
   partials:
     action_bar:
       add_feed: Adicionar uma feed
