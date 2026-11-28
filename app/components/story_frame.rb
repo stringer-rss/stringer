@@ -16,6 +16,12 @@ class Components::StoryFrame < Components::Base
     attributes: Loofah::HTML5::SafeList::ALLOWED_ATTRIBUTES
   }.freeze
 
+  # Browsers send middle clicks as auxclick, which opens the story in a tab.
+  PREVIEW_ACTIONS = [
+    "click->story#previewClicked",
+    "auxclick->story#previewClicked"
+  ].join(" ").freeze
+
   attr_accessor :story
 
   def initialize(story:)
@@ -37,7 +43,7 @@ class Components::StoryFrame < Components::Base
   private
 
   def preview
-    data = { action: "click->story#previewClicked" }
+    data = { action: PREVIEW_ACTIONS }
     div(class: "row story-preview", data:) do
       div(class: "col-md-3") do
         render(Components::StoryStar.new(story:, placement: :preview))

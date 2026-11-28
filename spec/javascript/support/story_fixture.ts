@@ -28,7 +28,8 @@ function setupDOM({ isRead = false, keepUnread = false }: Options): void {
     `    data-story-is-read-value='${isRead}'`,
     `    data-story-keep-unread-value='${keepUnread}'>`,
     "  <div class='story-preview'",
-    "       data-action='click->story#previewClicked'>",
+    "       data-action='click->story#previewClicked",
+    "                    auxclick->story#previewClicked'>",
     "    <form id='star'><button>Star</button></form>",
     "  </div>",
     "  <form class='story-mark-read-form' data-story-target='markRead'></form>",
@@ -87,10 +88,8 @@ function preview(): HTMLElement {
   return ensure(element().querySelector<HTMLElement>(".story-preview"));
 }
 
-function clickPreview(options: MouseEventInit = {}): void {
-  preview().dispatchEvent(
-    new MouseEvent("click", { bubbles: true, ...options }),
-  );
+function clickPreview(options: MouseEventInit = {}, type = "click"): void {
+  preview().dispatchEvent(new MouseEvent(type, { bubbles: true, ...options }));
 }
 
 // Swaps in a new keep unread form, as a Turbo Stream response would.
