@@ -1,5 +1,3 @@
-version: '3'
-
 services:
   stringer-postgres:
     image: postgres:18-alpine
@@ -26,8 +24,10 @@ services:
       stringer-postgres:
         condition: service_started
     restart: always
+    # Only reachable from this machine. Put a reverse proxy in front of it
+    # to serve it to others.
     ports:
-      - 80:8080
+      - 127.0.0.1:8080:8080
     networks:
       - stringer-network
     volumes:

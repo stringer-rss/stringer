@@ -8,9 +8,9 @@ Download [docker-compose.yml](../docker-compose.yml) and, in the same folder, ru
 touch .env && docker compose up -d
 ```
 
-Stringer only accepts HTTPS by default, so put a reverse proxy with an SSL certificate in front of it (see [the examples below](#reverse-proxy)) and visit it there.
+Stringer only accepts HTTPS by default, so put a reverse proxy with an SSL certificate in front of it (see [the examples below](#reverse-proxy)) and visit it there. Stringer listens on port 8080 and only accepts connections from the same machine, so the proxy needs to run there too. If your proxy runs in its own container, add it to `stringer-network` and point it at `stringer:8080` instead.
 
-To try it out locally without a proxy, add `ENFORCE_SSL=false` to `.env` before starting it, then give it a minute and visit `localhost`. If your browser already visited it while HTTPS was enforced, it may keep switching to `https://`. Clear the site's data in your browser to fix that.
+To try it out locally without a proxy, add `ENFORCE_SSL=false` to `.env` before starting it, then give it a minute and visit `localhost:8080`. If your browser already visited it while HTTPS was enforced, it may keep switching to `https://`. Clear the site's data in your browser to fix that.
 
 On its first boot Stringer writes its secret keys to `.env`. Keep this file, and back it up along with your database: without the keys, Stringer can't read the encrypted data it has stored.
 
