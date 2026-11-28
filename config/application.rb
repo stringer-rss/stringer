@@ -48,6 +48,19 @@ class Stringer::Application < Rails::Application
 
   config.active_record.belongs_to_required_by_default = false
 
+  # Only Stringer's own translations count as available; gems such as GoodJob
+  # ship others that Stringer's pages don't support. The LOCALE environment
+  # variable must name one of them (see LocaleSetting). ApplicationController
+  # renders each request in that locale; default_locale stays English so
+  # missing translations fall back to it.
+  config.i18n.available_locales =
+    Rails.root.glob("config/locales/*.yml").map do |path|
+      path.basename(".yml").to_s
+    end
+  config.after_initialize do |app|
+    app.config.x.locale = LocaleSetting.check!(LocaleSetting.from_env)
+  end
+
   config.active_record.encryption.primary_key =
     ENV.fetch("ENCRYPTION_PRIMARY_KEY")
   config.active_record.encryption.deterministic_key =
