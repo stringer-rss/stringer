@@ -133,6 +133,8 @@ de:
     sorry: Bislang keine Einträge als Favoriten markiert.
   stories:
     keep_unread: Als ungelesen behalten
+    star: Als Favorit markieren
+    unstar: Favorit entfernen
   time:
     formats:
       default: '%e. %b, %H:%M Uhr'

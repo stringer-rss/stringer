@@ -165,6 +165,8 @@ zh-TW:
     sorry: 抱歉，您還沒有為任何文章加上星號！
   stories:
     keep_unread: 保持未讀
+    star: 加上星號
+    unstar: 移除星號
   time:
     formats:
       default: '%b %d 日 %H:%M'

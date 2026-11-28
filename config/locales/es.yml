@@ -133,6 +133,8 @@ es:
     sorry: ¡Lo siento, aún no has destacado ninguna historia!
   stories:
     keep_unread: Dejar sin leer
+    star: Destacar
+    unstar: Quitar destacado
   time:
     formats:
       default: '%d de %b, %H:%M'

@@ -134,6 +134,8 @@ he:
     sorry: 
   stories:
     keep_unread: סמן כלא נקרא
+    star: סימון בכוכב
+    unstar: הסרת כוכב
   time:
     formats:
       default: '%b %d, %H:%M%'

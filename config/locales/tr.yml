@@ -133,6 +133,8 @@ tr:
     sorry: 
   stories:
     keep_unread: Okunmadi olarak tut
+    star: Yıldızla
+    unstar: Yıldızı kaldır
   time:
     formats:
       default: '%b %d, %H:%M'

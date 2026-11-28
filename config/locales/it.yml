@@ -133,6 +133,8 @@ it:
     sorry: Spiacente, non hai ancora segnato nessuna storia come preferita!
   stories:
     keep_unread: Mantieni come non letta
+    star: Aggiungi ai preferiti
+    unstar: Rimuovi dai preferiti
   time:
     formats:
       default: '%d %b, %H:%M'

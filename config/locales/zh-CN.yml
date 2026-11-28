@@ -133,6 +133,8 @@ zh-CN:
     sorry: 抱歉，你还没有为任何条目加注星标诶
   stories:
     keep_unread: 保持未读状态
+    star: 加星标
+    unstar: 取消星标
   time:
     formats:
       default: '%b%d日 %H:%M'

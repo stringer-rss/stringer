@@ -133,6 +133,8 @@ el-GR:
     sorry: 
   stories:
     keep_unread: Φύλαξη στα μη αναγνωσμένα
+    star: Προσθήκη αστεριού
+    unstar: Αφαίρεση αστεριού
   time:
     formats:
       default: '%d %b %H:%M'
