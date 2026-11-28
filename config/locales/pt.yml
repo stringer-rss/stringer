@@ -50,8 +50,6 @@ pt:
         next: Próximo
         password: Password
         password_confirmation: Confirmar
-      flash:
-        passwords_dont_match: Ei, a password de confirmação não está correcta. Tente novamente.
       subtitle: 'Existe apenas um utilizador: você.'
       title: Stringer é
   flash:

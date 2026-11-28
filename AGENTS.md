@@ -17,6 +17,7 @@ Toolchain versions (Ruby, Node, Postgres, pnpm) are pinned in `.tool-versions`; 
 - **Type check:** `pnpm tscheck` (`tsc --noEmit`).
 - **Lint (Ruby):** `bundle exec rubocop`. **Lint (JS):** `pnpm eslint`. **Lint (CSS):** `pnpm stylelint`.
 - **Security scan:** `bundle exec brakeman`.
+- **Translations:** `bundle exec i18n-tasks missing` lists keys a language lacks; `bundle exec i18n-tasks unused` lists keys the code never uses. `spec/i18n_spec.rb` enforces the checks configured in `config/i18n-tasks.yml`, including keys the code looks up in ways i18n-tasks can't see.
 - **Interactive console:** `rake console` (or `bin/rails console`).
 - **Asset build (one-off):** `pnpm build` (JS via esbuild) and `pnpm build:css` (CSS via esbuild).
 

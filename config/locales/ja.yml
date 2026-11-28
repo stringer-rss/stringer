@@ -50,8 +50,6 @@ ja:
         next: 次へ
         password: パスワード
         password_confirmation: パスワード（確認）
-      flash:
-        passwords_dont_match: パスワード（確認）と一致しません、もう一度試して下さい
       subtitle: ユーザは「あなた」ただひとり
       title: Stringerは
   flash:

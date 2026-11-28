@@ -50,8 +50,6 @@ eo:
         next: Sekva
         password: Pasvorto
         password_confirmation: Konfirmi
-      flash:
-        passwords_dont_match: He, vian pasvorta konfirmacio ne kongruis. Reprovu.
       subtitle: 'Estas unu uzanto: vi.'
       title: Stringer estas
   flash:

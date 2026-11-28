@@ -50,8 +50,6 @@ es:
         next: Siguiente
         password: Contraseña
         password_confirmation: Confirmar
-      flash:
-        passwords_dont_match: Oye, tus contraseñas no coinciden. Inténtalo de vuelta.
       subtitle: 'Nada mas hay un usuario: tu.'
       title: Stringer es
   flash:

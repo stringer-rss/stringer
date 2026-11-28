@@ -1,0 +1,21 @@
+# Settings for i18n-tasks, which spec/i18n_spec.rb runs to keep the locale
+# files in sync. See https://github.com/glebm/i18n-tasks for the options.
+base_locale: en
+
+search:
+  exclude:
+    - app/assets/builds
+
+# Keys the code uses in ways i18n-tasks can't see.
+ignore_unused:
+  # Form labels and User.human_attribute_name in Views::Accounts::Show.
+  - "activerecord.attributes.*"
+  # Components::Pagination looks these up with a scope passed in by the page.
+  - "{archive,starred}.{next,of,previous}"
+  # I18n.l, for story dates.
+  - "date.*"
+  - "time.*"
+  # Stored as strings in the action bars' button lists, then passed to t().
+  - "partials.action_bar.{archived,starred}_stories"
+  # Components::FeedItem looks up the feed's status with t(status, scope:).
+  - "partials.feed.status_bubble.*"

@@ -50,8 +50,6 @@ ru:
         next: Далее
         password: Пароль
         password_confirmation: Подтвердить
-      flash:
-        passwords_dont_match: Эй, Ваше подтверждение пароля не совпадает с паролем. Попробуйте еще раз.
       subtitle: 'Существует только один пользователь: ВЫ.'
       title: Stringer это
   flash:

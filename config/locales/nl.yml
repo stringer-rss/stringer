@@ -50,8 +50,6 @@ nl:
         next: Volgende
         password: Wachtwoord
         password_confirmation: Bevestigen
-      flash:
-        passwords_dont_match: Hé, je wachtwoordbevestiging kwam niet overeen. Probeer het opnieuw.
       subtitle: 'Er is maar één gebruiker: jij.'
       title: Stringer is
   flash:

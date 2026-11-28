@@ -50,15 +50,12 @@ he:
         next: הבא
         password: סיסמה
         password_confirmation: אימות סיסמא
-      flash:
-        passwords_dont_match: הי, אימות הסיסמה אינו זהה. נסה שוב.
       subtitle: יש רק משתמש יחיד. אתה.
       title: סטרינגר זה
   flash:
     js_required: זה קצת מביך, אבל האפליקציה צריכה Javascript כדי לעבוד כראוי.
   import:
     description: ייבא את העדכונים שלך משירות אחר.
-    export: יצוא
     fields:
       import: יבוא
       not_now: לא עכשיו
