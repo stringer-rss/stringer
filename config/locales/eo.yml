@@ -1,4 +1,31 @@
 eo:
+  accounts:
+    destroy:
+      success: Via konto estas forigita
+    remove:
+      cancel: Nuligi
+      confirm: Definitive forigi la konton
+      title: Forigi konton
+      warning: Tio definitive forigos la konton de %{username}, kune kun ĉiuj ĝiaj fluoj kaj rakontoj. Ĉi tio ne estas malfarebla.
+    show:
+      change_password: Ŝanĝi pasvorton
+      change_username: Ŝanĝi uzantnomon
+      delete_account: Forigi konton
+      delete_account_description: Definitive forigi vian konton kaj ĉiujn ĝiajn fluojn kaj rakontojn.
+      stories_feed_settings: Agordoj de rakontoj
+      title: Konto
+      warning_html: <strong>Atentu!!!</strong> Se vi ŝanĝas vian uzantnomon aŭ pasvorton, ankaŭ via API-ŝlosilo ŝanĝiĝos. Vi devos ĝisdatigi viajn akreditaĵojn en ĉiuj Fever-klientoj, kiujn vi konektis al Stringer.
+    update:
+      failure: "Ne eblis ĝisdatigi la konton: %{errors}"
+      success: Konto ĝisdatigita
+  activerecord:
+    attributes:
+      user:
+        group_stories: Grupigi rakontojn laŭ fluo
+        stories_order: Ordo de rakontoj
+      user/stories_order:
+        asc: Plej malnovaj unue
+        desc: Plej novaj unue
   archive:
     next: Sekva
     of: de
@@ -131,6 +158,10 @@ eo:
       go_make: Iru fari ion!
       gtfo: Ĉesu legadon de blogoj kaj
       rss_zero: Vi atingis RSS-nul™
+  passwords:
+    update:
+      failure: "Ne eblis ĝisdatigi la pasvorton: %{errors}"
+      success: Pasvorto ĝisdatigita
   sessions:
     destroy:
       flash:
@@ -144,6 +175,15 @@ eo:
       rss: RSS
       subtitle: Bonrevenon, amiko.
       title: Stringer parolas
+  settings:
+    index:
+      description: Redakti agordojn por la tuta aplikaĵo
+      heading: Agordoj de la aplikaĵo
+      signup:
+        disable: Malŝalti
+        disabled: Registriĝo de uzantoj estas malŝaltita
+        enable: Ŝalti
+        enabled: Registriĝo de uzantoj estas ŝaltita
   starred:
     next: Sekva
     of: de

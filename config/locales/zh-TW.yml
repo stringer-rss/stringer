@@ -1,10 +1,21 @@
 zh-TW:
   accounts:
+    destroy:
+      success: 你的帳戶已刪除
+    remove:
+      cancel: 取消
+      confirm: 永久刪除帳戶
+      title: 刪除帳戶
+      warning: 這將永久刪除 %{username} 的帳戶，以及它的所有訂閱和文章。此操作無法復原。
     show:
+      change_password: 變更密碼
+      change_username: 變更使用者名稱
+      delete_account: 刪除帳戶
+      delete_account_description: 永久刪除你的帳戶及其所有訂閱和文章。
+      stories_feed_settings: 文章設定
       title: 帳戶
       warning_html:
-        <strong>警告！</strong>編輯您的使用者名稱或密碼將同時
-        變更您的 API 金鑰。您需要更新任何已連接至 Stringer 的
+        <strong>警告！</strong>編輯您的使用者名稱或密碼將同時變更您的 API 金鑰。您需要更新任何已連接至 Stringer 的
         Fever 客戶端中的認證資訊。
     update:
       success: 帳戶已更新

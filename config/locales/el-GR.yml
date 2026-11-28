@@ -1,4 +1,31 @@
 el-GR:
+  accounts:
+    destroy:
+      success: Ο λογαριασμός σας διαγράφηκε
+    remove:
+      cancel: Ακύρωση
+      confirm: Οριστική διαγραφή λογαριασμού
+      title: Διαγραφή λογαριασμού
+      warning: Αυτό θα διαγράψει οριστικά τον λογαριασμό του %{username}, μαζί με όλα τα ιστολόγια και τις ειδήσεις του. Η ενέργεια δεν αναιρείται.
+    show:
+      change_password: Αλλαγή κωδικού
+      change_username: Αλλαγή ονόματος χρήστη
+      delete_account: Διαγραφή λογαριασμού
+      delete_account_description: Διαγράψτε οριστικά τον λογαριασμό σας και όλα τα ιστολόγια και τις ειδήσεις του.
+      stories_feed_settings: Ρυθμίσεις ειδήσεων
+      title: Λογαριασμός
+      warning_html: <strong>Προσοχή!!!</strong> Αν αλλάξετε το όνομα χρήστη ή τον κωδικό σας, θα αλλάξει και το κλειδί API. Θα χρειαστεί να ενημερώσετε τα στοιχεία σύνδεσης σε όσα προγράμματα Fever έχετε συνδέσει με το Stringer.
+    update:
+      failure: "Δεν ήταν δυνατή η ενημέρωση του λογαριασμού: %{errors}"
+      success: Ο λογαριασμός ενημερώθηκε
+  activerecord:
+    attributes:
+      user:
+        group_stories: Ομαδοποίηση ειδήσεων ανά ιστολόγιο
+        stories_order: Σειρά ειδήσεων
+      user/stories_order:
+        asc: Παλαιότερες πρώτα
+        desc: Νεότερες πρώτα
   archive:
     next: Επόμενο
     of: από
@@ -131,6 +158,10 @@ el-GR:
       go_make: και δράσε
       gtfo: 'Τώρα σταμάτα να διαβάζεις ιστολόγια '
       rss_zero: Έχεις Μηδέν RSS Ειδήσεις
+  passwords:
+    update:
+      failure: "Δεν ήταν δυνατή η ενημέρωση του κωδικού: %{errors}"
+      success: Ο κωδικός ενημερώθηκε
   sessions:
     destroy:
       flash:
@@ -144,6 +175,15 @@ el-GR:
       rss: RSS
       subtitle: Καλωσήρθες πίσω, φίλε.
       title: Το Stringer λέει
+  settings:
+    index:
+      description: Επεξεργασία ρυθμίσεων για όλη την εφαρμογή
+      heading: Ρυθμίσεις εφαρμογής
+      signup:
+        disable: Απενεργοποίηση
+        disabled: Οι εγγραφές χρηστών είναι ανενεργές
+        enable: Ενεργοποίηση
+        enabled: Οι εγγραφές χρηστών είναι ενεργές
   starred:
     next: Επόμενο
     of: από
