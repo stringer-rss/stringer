@@ -133,6 +133,8 @@ pt-BR:
     sorry: Desculpe, você ainda não tem histórias com estrela!
   stories:
     keep_unread: Continue não lido
+    star: Marcar com estrela
+    unstar: Remover estrela
   time:
     formats:
       default: '%d de %b, %H:%M'

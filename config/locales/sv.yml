@@ -133,6 +133,8 @@ sv:
     sorry: Tyvärr, du har inte stjärnmärkt några berättelser än!
   stories:
     keep_unread: Behåll oläst
+    star: Stjärnmärk
+    unstar: Ta bort stjärnmärkning
   time:
     formats:
       default: '%e %b %H:%M'

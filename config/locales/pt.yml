@@ -133,6 +133,8 @@ pt:
     sorry: 
   stories:
     keep_unread: Continuar como não lido
+    star: Adicionar aos favoritos
+    unstar: Remover dos favoritos
   time:
     formats:
       default: '%d de %b, %H:%M'

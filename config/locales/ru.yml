@@ -133,6 +133,8 @@ ru:
     sorry: Извините, но у Вас нет избранных историй!
   stories:
     keep_unread: Пометить как непрочитанное
+    star: В избранное
+    unstar: Убрать из избранного
   time:
     formats:
       default: '%b %d, %H:%M'

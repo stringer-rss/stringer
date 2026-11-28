@@ -133,6 +133,8 @@ eo:
     sorry: Bedaŭrinde, vi ankoraŭ ne stelis rakontojn.
   stories:
     keep_unread: Preservi mallegita
+    star: Steligi
+    unstar: Malsteligi
   time:
     formats:
       default: '%d %b, %H:%M'

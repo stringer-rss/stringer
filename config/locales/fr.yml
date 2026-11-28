@@ -133,6 +133,8 @@ fr:
     sorry: Désolé, vous n'avez pas encore d'articles favoris!
   stories:
     keep_unread: Marquer comme non lu
+    star: Ajouter aux favoris
+    unstar: Retirer des favoris
   time:
     formats:
       default: '%d %b %H:%M'

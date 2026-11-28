@@ -133,6 +133,8 @@ nl:
     sorry: Sorry, je hebt nog geen artikelen met ster!
   stories:
     keep_unread: Behouden als ongelezen
+    star: Ster toevoegen
+    unstar: Ster verwijderen
   time:
     formats:
       default: '%d %b, %H:%M'

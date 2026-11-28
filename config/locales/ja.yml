@@ -133,6 +133,8 @@ ja:
     sorry: スター付きストーリーはまだありません
   stories:
     keep_unread: 未読にする
+    star: スターを付ける
+    unstar: スターを外す
   time:
     formats:
       default: '%b%d日 %H:%M'
