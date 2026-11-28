@@ -125,9 +125,11 @@ Check that it starts:
 
 You should see `Listening on http://0.0.0.0:3000`. Press `Ctrl-C` to stop it.
 
-Stringer only works over HTTPS in production: plain HTTP requests are
-redirected to `https://`. Put a reverse proxy with an SSL certificate in front
-of it, as shown in the nginx section below, before opening it in a browser.
+Stringer only works over HTTPS in production by default: plain HTTP requests
+are redirected to `https://`. Put a reverse proxy with an SSL certificate in
+front of it, as shown in the nginx section below, before opening it in a
+browser. To serve it over plain HTTP instead, set `ENFORCE_SSL=false` in
+`.env`.
 
 Fetch feeds on a schedule
 =========================
