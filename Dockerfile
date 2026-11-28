@@ -10,28 +10,18 @@ RUN pnpm install --frozen-lockfile
 COPY . /app
 RUN pnpm build && pnpm build:css
 
-FROM ruby:4.0.10
+# Compiles the gems and downloads supercronic. Only the results are copied
+# into the final image, so it doesn't need compilers or headers.
+FROM ruby:4.0.10-slim AS gems
 
-ENV RACK_ENV=production
-ENV RAILS_ENV=production
-ENV PORT=8080
 ENV BUNDLER_VERSION=2.6.2
-
-EXPOSE 8080
 
 SHELL ["/bin/bash", "-c"]
 
 RUN apt-get update \
     && apt-get install -y --no-install-recommends \
-      supervisor locales vim nano \
-    && apt-get clean \
-    && rm -rf /var/lib/apt/lists/* /tmp/* /var/tmp/*
-
-RUN DEBIAN_FRONTEND=noninteractive dpkg-reconfigure locales \
-    && locale-gen C.UTF-8 \
-    && /usr/sbin/update-locale LANG=C.UTF-8
-
-ENV LC_ALL=C.UTF-8
+      build-essential curl libpq-dev libyaml-dev \
+    && rm -rf /var/lib/apt/lists/*
 
 ARG TARGETARCH
 ENV SUPERCRONIC_URL=https://github.com/aptible/supercronic/releases/download/v0.1.3/supercronic-linux-$TARGETARCH \
@@ -44,13 +34,38 @@ ENV SUPERCRONIC_URL=https://github.com/aptible/supercronic/releases/download/v0.
 RUN curl -fsSLO "$SUPERCRONIC_URL" \
  && echo "${!SUPERCRONIC_SHA1SUM}  ${SUPERCRONIC}" | sha1sum -c - \
  && chmod +x "$SUPERCRONIC" \
- && mv "$SUPERCRONIC" "/usr/local/bin/${SUPERCRONIC}" \
- && ln -s "/usr/local/bin/${SUPERCRONIC}" /usr/local/bin/supercronic
+ && mv "$SUPERCRONIC" /usr/local/bin/supercronic
 
 WORKDIR /app
-ADD Gemfile Gemfile.lock /app/
+COPY Gemfile Gemfile.lock /app/
 RUN gem install bundler:$BUNDLER_VERSION && bundle install
 
+FROM ruby:4.0.10-slim
+
+ENV RACK_ENV=production
+ENV RAILS_ENV=production
+ENV PORT=8080
+ENV BUNDLER_VERSION=2.6.2
+
+EXPOSE 8080
+
+SHELL ["/bin/bash", "-c"]
+
+RUN apt-get update \
+    && apt-get install -y --no-install-recommends \
+      supervisor locales vim nano libpq5 libyaml-0-2 \
+    && rm -rf /var/lib/apt/lists/* /tmp/* /var/tmp/*
+
+RUN DEBIAN_FRONTEND=noninteractive dpkg-reconfigure locales \
+    && locale-gen C.UTF-8 \
+    && /usr/sbin/update-locale LANG=C.UTF-8
+
+ENV LC_ALL=C.UTF-8
+
+COPY --from=gems /usr/local/bin/supercronic /usr/local/bin/supercronic
+COPY --from=gems /usr/local/bundle /usr/local/bundle
+
+WORKDIR /app
 ADD docker/supervisord.conf /etc/supervisord.conf
 ADD docker/start.sh /app/
 ADD . /app
