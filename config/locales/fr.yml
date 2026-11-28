@@ -32,11 +32,11 @@ fr:
       feed_not_found: Nous n'avons pas pu trouver ce flux. Essayez de nouveau.
     edit:
       fields:
-        feed_name: 
-        feed_url: 
-        submit: 
+        feed_name: Nom du flux
+        feed_url: URL du flux
+        submit: Enregistrer
       flash:
-        updated_successfully: 
+        updated_successfully: Le flux a été mis à jour !
     index:
       add: ajouter
       add_some_feeds: Vous devriez %{add} quelques flux.
@@ -96,7 +96,7 @@ fr:
       keys:
         a: Ajouter un flux
         bv: Aller à l'URL de l'article
-        f: 
+        f: Aller à la page des flux
         jk: Article suivant/précédent
         left: Page précédente
         m: Marquer ceci comme lu/non lu
@@ -143,9 +143,9 @@ fr:
     as_read: comme lu
     click_to_read: (cliquer pour lire)
     description: Nous récupérons quelques articles à lire, donnez-nous une seconde.
-    heroku_hourly_task: 
-    heroku_one_more_thing: 
-    heroku_scheduler: 
+    heroku_hourly_task: Vous devez ajouter une tâche horaire pour vérifier les nouveaux articles.
+    heroku_one_more_thing: Encore une chose...
+    heroku_scheduler: Allez dans Heroku Scheduler et ajoutez cette tâche
     mark_all: tout marquer
     ready: Ok, c'est prêt !
     refresh: rafraîchir

@@ -32,11 +32,11 @@ pt-BR:
       feed_not_found: Não conseguimos achar este feed. Tente novamente.
     edit:
       fields:
-        feed_name: 
-        feed_url: 
-        submit: 
+        feed_name: Nome do feed
+        feed_url: URL do feed
+        submit: Salvar
       flash:
-        updated_successfully: 
+        updated_successfully: Feed atualizado!
     index:
       add: adicionar
       add_some_feeds: Ei, você deveria %{add} alguns feeds.
@@ -96,7 +96,7 @@ pt-BR:
       keys:
         a: Adicione um feed
         bv: Ir para a URL da história
-        f: 
+        f: Ir para a página de feeds
         jk: História próxima/anterior
         left: Página anterior
         m: Marcar item como lido/não lido
@@ -143,9 +143,9 @@ pt-BR:
     as_read: como lido
     click_to_read: (clique para ler)
     description: Nós estamos pegando algumas histórias para leitura, dê-nos um segundo.
-    heroku_hourly_task: 
-    heroku_one_more_thing: 
-    heroku_scheduler: 
+    heroku_hourly_task: Você precisa adicionar uma tarefa de hora em hora para buscar novas histórias.
+    heroku_one_more_thing: Só mais uma coisa...
+    heroku_scheduler: Vá ao Heroku Scheduler e adicione esta tarefa
     mark_all: marcar todos
     ready: Ok, está pronto!
     refresh: atualizar

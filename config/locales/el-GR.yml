@@ -32,11 +32,11 @@ el-GR:
       feed_not_found: Δεν μπορέσαμε να βρούμε αυτο το ιστολόγιο. Προσπαθήστε ξανά.
     edit:
       fields:
-        feed_name: 
-        feed_url: 
-        submit: 
+        feed_name: Όνομα ιστολογίου
+        feed_url: Διεύθυνση ιστολογίου
+        submit: Αποθήκευση
       flash:
-        updated_successfully: 
+        updated_successfully: Το ιστολόγιο ενημερώθηκε!
     index:
       add: εισάγεις
       add_some_feeds: Επ! Γιατί δεν %{add} μερικά ιστολόγια στη συλλογή σου?
@@ -67,7 +67,7 @@ el-GR:
     back_to_work: Γύρνα στην δουλειά σου, τεμπέλη!
     export: Εξαγωγή
     hey: Γειά!
-    import: 
+    import: Εισαγωγή
     logout: Έξοδος
     support: Υποστήριξη
   partials:
@@ -76,7 +76,7 @@ el-GR:
       archived_stories: Αποθηκευμένες ιστοσελίδες
       mark_all: Επισήμανση όλων ως αναγνωσμένα
       refresh: Ανανέωση
-      starred_stories: 
+      starred_stories: Αγαπημένες ειδήσεις
       view_feeds: Εμφάνιση ιστολογίων
     feed:
       last_fetched:
@@ -91,21 +91,21 @@ el-GR:
       archived_stories: Αποθηκευμένες ιστοσελίδες
       feeds: Εμφάνιση ιστολογίων
       home: Επιστροφή στις ειδήσεις
-      starred_stories: 
+      starred_stories: Αγαπημένες ειδήσεις
     shortcuts:
       keys:
-        a: 
+        a: Προσθήκη ιστολογίου
         bv: Πήγαινε στην διεύθυνση
-        f: 
+        f: Μετάβαση στα ιστολόγια
         jk: Επόμενη/Προηγούμενη είδηση
-        left: 
+        left: Προηγούμενη σελίδα
         m: Σημειώστε το νέο ως αναγνωσμένο ή όχι
         np: Πάνω/κάτω
         oenter: Εναλλαγή ανοιχτής/κλειστής είδησης
         or: ή
         r: Ανανέωση
-        right: 
-        s: 
+        right: Επόμενη σελίδα
+        s: Σημείωση της είδησης ως αγαπημένης ή όχι
         shifta: Επισήμανση όλων ως αναγνωσμένα
       title: Συντομεύσεις στο πληκτρολόγιο
     zen:
@@ -127,10 +127,10 @@ el-GR:
       subtitle: Καλωσήρθες πίσω, φίλε.
       title: Το Stringer λέει
   starred:
-    next: 
-    of: 
-    previous: 
-    sorry: 
+    next: Επόμενο
+    of: από
+    previous: Προηγούμενο
+    sorry: Δεν έχετε σημειώσει κάποια είδηση ως αγαπημένη ακόμη.
   stories:
     keep_unread: Φύλαξη στα μη αναγνωσμένα
     star: Προσθήκη αστεριού
@@ -143,9 +143,9 @@ el-GR:
     as_read: ως αναγνωσμένα
     click_to_read: (πάτα εδώ για ανάγνωση)
     description: Μια στιγμή, ετοιμάζουμε τις ειδήσεις προς ανάγνωση.
-    heroku_hourly_task: 
-    heroku_one_more_thing: 
-    heroku_scheduler: 
+    heroku_hourly_task: Πρέπει να προσθέσετε μια ωριαία εργασία που ελέγχει για νέες ειδήσεις.
+    heroku_one_more_thing: Ακόμη ένα πράγμα...
+    heroku_scheduler: Μεταβείτε στο Heroku Scheduler και προσθέστε αυτή την εργασία
     mark_all: επισήμανση όλων
     ready: Έτοιμοι!
     refresh: ανανέωση

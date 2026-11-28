@@ -143,9 +143,9 @@ zh-CN:
     as_read: 已读
     click_to_read: （点击阅读）
     description: 我们正在努力的加载您订阅的内容，请稍等。
-    heroku_hourly_task: 
-    heroku_one_more_thing: 
-    heroku_scheduler: 
+    heroku_hourly_task: 你需要添加一个每小时运行的任务来检查新故事。
+    heroku_one_more_thing: 还有一件事……
+    heroku_scheduler: 前往 Heroku Scheduler 并添加此任务
     mark_all: 全部标为
     ready: 好了，我想你已经准备好了~
     refresh: 刷新

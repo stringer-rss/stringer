@@ -32,11 +32,11 @@ he:
       feed_not_found: לא הצלחנו למצוא את הפיד. נסה שוב.
     edit:
       fields:
-        feed_name: 
-        feed_url: 
-        submit: 
+        feed_name: שם הפיד
+        feed_url: כתובת הפיד
+        submit: שמירה
       flash:
-        updated_successfully: 
+        updated_successfully: הפיד עודכן!
     index:
       add: להוסיף
       add_some_feeds: הי, כדאי %{add} קצת פידים.
@@ -55,7 +55,7 @@ he:
       subtitle: יש רק משתמש יחיד. אתה.
       title: סטרינגר זה
   flash:
-    js_required:
+    js_required: זה קצת מביך, אבל האפליקציה צריכה Javascript כדי לעבוד כראוי.
   import:
     description: ייבא את העדכונים שלך משירות אחר.
     export: יצוא
@@ -68,7 +68,7 @@ he:
     back_to_work: תחזור לעבודה, בטלן!
     export: יצוא
     hey: הי!
-    import: 
+    import: ייבוא
     logout: יציאה
     support: תמיכה
   partials:
@@ -77,7 +77,7 @@ he:
       archived_stories: סיפורים ישנים
       mark_all: סמן הכל כנקרא
       refresh: רענון
-      starred_stories: 
+      starred_stories: סיפורים מסומנים בכוכב
       view_feeds: בדוק את הפיד
     feed:
       last_fetched:
@@ -92,28 +92,28 @@ he:
       archived_stories: סיפורים ישנים
       feeds: ראה פיד
       home: חזור לסיפורים
-      starred_stories: 
+      starred_stories: סיפורים מסומנים בכוכב
     shortcuts:
       keys:
-        a: 
+        a: הוסף פיד
         bv: תעבור לקישור של הסיפור
-        f: 
+        f: מעבר לדף הפידים
         jk: סיפור הבא/קודם
-        left: 
+        left: הדף הקודם
         m: סמן את הכל כנקרא/לא נקרא
         np: למעלה/למטה
         oenter: תפתח/תסגור את הסיפור
         or: או
         r: רענון
-        right: 
-        s: 
+        right: הדף הבא
+        s: סמן או בטל סימון בכוכב
         shifta: סמן הכל כנקרא
       title: קיצורי מקשים
     zen:
       archive: ראה את כל הפריטים
       go_make: ולך תעשה משהו חיוני
       gtfo: הפסק לקרוא בלוגים
-      rss_zero: 
+      rss_zero: הגעת ל-RSS Zero™
   sessions:
     destroy:
       flash:
@@ -128,10 +128,10 @@ he:
       subtitle: ברוך שובך, חבר!
       title: סטרינגר עושה סדר ב
   starred:
-    next: 
-    of: 
-    previous: 
-    sorry: 
+    next: הבא
+    of: של
+    previous: קודם
+    sorry: טרם סימנת סיפורים בכוכב!
   stories:
     keep_unread: סמן כלא נקרא
     star: סימון בכוכב
@@ -144,9 +144,9 @@ he:
     as_read: כנקרא
     click_to_read: (לקריאה)
     description: אנחנו מחפשים סיפורים בשבילך, תן לנו קצת זמן.
-    heroku_hourly_task: 
-    heroku_one_more_thing: 
-    heroku_scheduler: 
+    heroku_hourly_task: יש להוסיף משימה שעתית שבודקת אם יש סיפורים חדשים.
+    heroku_one_more_thing: עוד דבר אחד...
+    heroku_scheduler: עבור ל-Heroku Scheduler והוסף את המשימה הזו
     mark_all: סמן הכל
     ready: יפה, הכל מוכן!
     refresh: רענון
