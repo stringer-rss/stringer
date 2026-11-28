@@ -32,11 +32,11 @@ ru:
       feed_not_found: Мы не смогли найти этот фид. Попробуйте еще раз.
     edit:
       fields:
-        feed_name: 
-        feed_url: 
-        submit: 
+        feed_name: Название фида
+        feed_url: URL фида
+        submit: Сохранить
       flash:
-        updated_successfully: 
+        updated_successfully: Фид обновлён!
     index:
       add: добавить
       add_some_feeds: Эй, Вы должны %{add} некоторые фид каналы.
@@ -67,7 +67,7 @@ ru:
     back_to_work: Возвращайтесь к работе, бездельник!
     export: Экспортировать
     hey: Привет!
-    import: 
+    import: Импортировать
     logout: Выйти
     support: Помощь
   partials:
@@ -94,9 +94,9 @@ ru:
       starred_stories: Избранные истории
     shortcuts:
       keys:
-        a: 
+        a: Добавить фид канал
         bv: Перейти к ссылке
-        f: 
+        f: Перейти к фид каналам
         jk: Перейти на следующую/предыдущую историю
         left: Предыдущая страница
         m: Пометить как прочитанное/непрочитанное
@@ -143,9 +143,9 @@ ru:
     as_read: как прочитанное
     click_to_read: (нажмите, чтобы прочитать)
     description: Мы получаем ваши истории для чтения, секунду.
-    heroku_hourly_task: 
-    heroku_one_more_thing: 
-    heroku_scheduler: 
+    heroku_hourly_task: Нужно добавить ежечасную задачу для проверки новых историй.
+    heroku_one_more_thing: И ещё одно...
+    heroku_scheduler: Откройте Heroku Scheduler и добавьте эту задачу
     mark_all: пометить все
     ready: Все готово!
     refresh: обновить
