@@ -64,25 +64,27 @@ That's it! You now have a fully working Stringer instance up and running!
 
 ## Upgrading Postgres
 
-The setup above moved from Postgres 16 to Postgres 18. Two things changed:
+The setup above uses Postgres 18. Older setups used Postgres 16 or, before 2024, Postgres 9.5. These steps work from any of them. Two things changed:
 
 - A Postgres major version cannot read data files written by an older one.
 - The official 18+ image expects a single mount at `/var/lib/postgresql` (not `/var/lib/postgresql/data`) and stores the database in a version-named subdirectory inside it.
 
-If you start the 18 image against an existing 16 data directory it refuses to start and prints an explanation, so nothing is lost. But you do need to migrate by hand. Stringer databases are small, so the simplest route is to dump and restore.
+If you start the 18 image against an existing older data directory it refuses to start and prints an explanation, so nothing is lost. But you do need to migrate by hand. Stringer databases are small, so the simplest route is to dump and restore.
 
 1. With the old container still running, dump everything:
 
 ```sh
-docker compose exec stringer-postgres sh -c 'pg_dumpall -U "$POSTGRES_USER"' > stringer-pg16.sql
+docker compose exec stringer-postgres sh -c 'pg_dumpall -U "$POSTGRES_USER"' > stringer-backup.sql
 ```
 
 2. Stop the stack and move the old data directory aside:
 
 ```sh
 docker compose down
-sudo mv /srv/stringer/data /srv/stringer/data-pg16
+sudo mv /srv/stringer/data /srv/stringer/data-old
 ```
+
+If you're coming from Postgres 9.5, your data is in `~/stringer` instead. The new setup doesn't use that folder, so you can skip the move.
 
 3. Update `docker-compose.yml` (or re-download it): change the image to `postgres:18-alpine` and the volume to `/srv/stringer/data:/var/lib/postgresql`.
 
@@ -96,16 +98,22 @@ until docker compose exec stringer-postgres pg_isready -h localhost; do sleep 1;
 5. Restore the dump. Errors saying a role or database "already exists" are expected and harmless, because the fresh container already created them:
 
 ```sh
-docker compose exec -T stringer-postgres sh -c 'psql -U "$POSTGRES_USER" -d postgres' < stringer-pg16.sql
+docker compose exec -T stringer-postgres sh -c 'psql -U "$POSTGRES_USER" -d postgres' < stringer-backup.sql
 ```
 
-6. Start the rest of the stack and check that your feeds and stories are there:
+6. Set the database password again. The restore copies over the old password, and if it came from Postgres 13 or older it's saved in a format Postgres 18 rejects. Stringer then can't connect, and Rails reports "Database not found". Running this is harmless if your password was already fine:
+
+```sh
+docker compose exec stringer-postgres sh -c 'psql -U "$POSTGRES_USER" -d postgres -c "ALTER ROLE \"$POSTGRES_USER\" PASSWORD '"'"'$POSTGRES_PASSWORD'"'"'"'
+```
+
+7. Start the rest of the stack and check that your feeds and stories are there:
 
 ```sh
 docker compose up -d
 ```
 
-7. Once you are happy, delete `/srv/stringer/data-pg16` and `stringer-pg16.sql`.
+8. Once you are happy, delete the old data directory (`/srv/stringer/data-old` or `~/stringer`) and `stringer-backup.sql`.
 
 If you used the manual setup instead of docker-compose, run the same commands with `docker exec stringer-postgres` in place of `docker compose exec stringer-postgres`, and recreate the Postgres container with the new image and volume path in step 3.
 
