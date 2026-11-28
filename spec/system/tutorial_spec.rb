@@ -50,4 +50,20 @@ RSpec.describe "tutorial" do
 
     expect(page).to have_css("li.story.open.keepUnread .fa-check")
   end
+
+  def image_loaded?(selector)
+    page.evaluate_script(<<~JS)
+      (() => {
+        const image = document.querySelector(#{selector.to_json});
+        return image.complete && image.naturalWidth > 0;
+      })()
+    JS
+  end
+
+  it "shows the sample story's image from Stringer itself" do
+    open_sample_story("Darin' Fireballs")
+
+    expect(page).to have_css("img[src='/img/tutorial-sample.svg']")
+    expect(image_loaded?("img[src='/img/tutorial-sample.svg']")).to be(true)
+  end
 end
