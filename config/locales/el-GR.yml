@@ -78,6 +78,7 @@ el-GR:
         next: Επόμενο
         password: Κωδικός
         password_confirmation: Επιβεβαίωση
+        username: Όνομα χρήστη
       subtitle: 'Υπάρχει μόνο ένας χρήστης: Εσύ!'
       title: Το Stringer είναι
   flash:
@@ -170,9 +171,12 @@ el-GR:
       fields:
         password: Κωδικός
         submit: Είσοδος
+        unknown_username_html: <strong>Σημείωση:</strong> αν δεν ορίσατε όνομα χρήστη όταν ρυθμίσατε το Stringer, το όνομα χρήστη σας είναι «stringer». Μπορείτε να το αλλάξετε στη σελίδα του λογαριασμού σας αφού συνδεθείτε.
+        username: Όνομα χρήστη
       flash:
         wrong_password: Ο κωδικός είναι λάθος. Προσπάθησε ξανα.
       rss: RSS
+      sign_up_html: Ή <a href=%{href}>εγγραφείτε</a>.
       subtitle: Καλωσήρθες πίσω, φίλε.
       title: Το Stringer λέει
   settings:

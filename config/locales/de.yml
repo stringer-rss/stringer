@@ -78,6 +78,7 @@ de:
         next: Weiter
         password: Passwort
         password_confirmation: Bestätigung
+        username: Benutzername
       subtitle: 'Es gibt nur einen Benutzer: Dich.'
       title: Stringer ist
   flash:
@@ -170,9 +171,12 @@ de:
       fields:
         password: Passwort
         submit: Login
+        unknown_username_html: <strong>Hinweis:</strong> Wenn du beim Einrichten deiner Stringer-Instanz keinen Benutzernamen festgelegt hast, lautet dein Benutzername „stringer“. Du kannst ihn nach dem Anmelden auf deiner Kontoseite ändern.
+        username: Benutzername
       flash:
         wrong_password: Das ist das falsche Passwort. Probiere es noch einmal.
       rss: RSS
+      sign_up_html: Oder <a href=%{href}>registriere dich</a>.
       subtitle: Wilkommen zurück, Freund.
       title: Stringer sagt
   settings:

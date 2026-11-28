@@ -78,6 +78,7 @@ nl:
         next: Volgende
         password: Wachtwoord
         password_confirmation: Bevestigen
+        username: Gebruikersnaam
       subtitle: 'Er is maar één gebruiker: jij.'
       title: Stringer is
   flash:
@@ -170,9 +171,12 @@ nl:
       fields:
         password: Wachtwoord
         submit: Inloggen
+        unknown_username_html: <strong>Let op:</strong> als je bij het instellen van Stringer geen gebruikersnaam hebt gekozen, is je gebruikersnaam "stringer". Je kunt dit na het inloggen wijzigen op je accountpagina.
+        username: Gebruikersnaam
       flash:
         wrong_password: Dat is het verkeerde wachtwoord. Probeer het opnieuw.
       rss: RSS
+      sign_up_html: Of <a href=%{href}>registreer je</a>.
       subtitle: Welkom terug, vriend.
       title: Stringer spreekt
   settings:
