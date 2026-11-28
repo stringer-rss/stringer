@@ -1,5 +1,20 @@
 import { Controller } from "@hotwired/stimulus";
 
+/*
+ * Clicks the preview row leaves alone: right-button auxclicks, which belong
+ * to the context menu, and clicks on the preview's star button, which
+ * submits its own form.
+ */
+function ignoresPreviewClick(event: MouseEvent): boolean {
+  if (event.type === "auxclick" && event.button !== 1) {
+    return true;
+  }
+
+  const { target } = event;
+
+  return target instanceof Element && target.closest("form") !== null;
+}
+
 // Cmd, ctrl and middle clicks open the story in a background tab.
 function opensInTab(event: MouseEvent): boolean {
   return event.metaKey || event.ctrlKey || event.button === 1;
@@ -53,9 +68,9 @@ export default class extends Controller {
     }
   }
 
+  // Handles click and auxclick (the middle button) on the preview row.
   previewClicked(event: MouseEvent): void {
-    // The preview's star button submits its own form.
-    if (event.target instanceof Element && event.target.closest("form")) {
+    if (ignoresPreviewClick(event)) {
       return;
     }
 

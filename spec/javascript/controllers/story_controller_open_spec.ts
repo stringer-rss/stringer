@@ -100,20 +100,31 @@ describe("previewClicked on the star button", () => {
 
 describe("previewClicked with a modifier", () => {
   it.each([
-    ["meta", { metaKey: true }],
-    ["ctrl", { ctrlKey: true }],
-    ["middle", { button: 1 }],
-  ])("opens a tab on %s clicks and marks read", async (_name, options) => {
+    ["meta", { metaKey: true }, "click"],
+    ["ctrl", { ctrlKey: true }, "click"],
+    ["middle", { button: 1 }, "auxclick"],
+  ])("opens a tab on %s clicks, marks read", async (_kind, options, type) => {
     await setupController();
     const openSpy = vi.spyOn(window, "open").mockReturnValue(null);
     const focusSpy = vi.spyOn(window, "focus").mockReturnValue();
 
-    clickPreview(options);
+    clickPreview(options, type);
 
     expect(openSpy).toHaveBeenCalledExactlyOnceWith("http://example.com/story");
     expect(focusSpy).toHaveBeenCalledExactlyOnceWith();
     expect(isOpen()).toBe(false);
     expect(submittedMarkRead()).toBe(true);
+  });
+});
+
+describe("previewClicked with the right button", () => {
+  it("leaves the story alone for the context menu", async () => {
+    await setupController();
+    const openSpy = vi.spyOn(window, "open").mockReturnValue(null);
+
+    clickPreview({ button: 2 }, "auxclick");
+
+    expect([isOpen(), openSpy.mock.calls]).toStrictEqual([false, []]);
   });
 });
 

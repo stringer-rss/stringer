@@ -283,6 +283,27 @@ RSpec.describe "stories/index" do
     expect(page).to have_css(".story.read")
   end
 
+  def middle_click(element)
+    page.driver.browser.action
+        .move_to(element.native)
+        .pointer_down(:middle)
+        .pointer_up(:middle)
+        .perform
+  end
+
+  it "marks a story as read when opened in a background tab with a " \
+     "middle click",
+     :aggregate_failures do
+    create(:story, title: "My Story", permalink: archive_path)
+    login_as(default_user)
+    visit news_path
+
+    middle_click(find(".story-preview", text: "My Story"))
+
+    expect(page.windows.size).to eq(2)
+    expect(page).to have_css(".story.read:not(.open)")
+  end
+
   it "displays stories in newest-first order by default" do
     create(:story, title: "Older Story", published: 2.days.ago)
     create(:story, title: "Newer Story", published: 1.day.ago)
