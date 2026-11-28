@@ -70,7 +70,6 @@ nl:
     import: Importeren
     logout: Uitloggen
     support: Ondersteuning
-    title: stringer | jouw rss-buddy
   partials:
     action_bar:
       add_feed: Een feed toevoegen

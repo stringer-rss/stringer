@@ -70,7 +70,6 @@ zh-CN:
     import: 导入
     logout: 退出
     support: 支持
-    title: stringer | your rss buddy
   partials:
     action_bar:
       add_feed: 添加新订阅

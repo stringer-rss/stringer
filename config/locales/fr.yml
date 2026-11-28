@@ -70,7 +70,6 @@ fr:
     import: Import
     logout: Déconnection
     support: Aide
-    title: stringer | votre compagnon rss
   partials:
     action_bar:
       add_feed: Ajouter un flux

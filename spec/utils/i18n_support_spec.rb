@@ -16,6 +16,6 @@ RSpec.describe "i18n", type: :request do
     get "/"
 
     expect(I18n.locale.to_s).to eq("en")
-    expect(I18n.t("layout.title")).to eq("stringer | your rss buddy")
+    expect(I18n.t("layout.logout")).to eq("Logout")
   end
 end

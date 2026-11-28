@@ -71,7 +71,6 @@ he:
     import: 
     logout: יציאה
     support: תמיכה
-    title: סטרינגר | עוזר ה- RSS שלך
   partials:
     action_bar:
       add_feed: הוסף פיד

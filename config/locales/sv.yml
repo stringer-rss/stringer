@@ -70,7 +70,6 @@ sv:
     import: Importera
     logout: Logga ut
     support: Hjälp
-    title: stringer | din rss-polare
   partials:
     action_bar:
       add_feed: Lägg till en feed

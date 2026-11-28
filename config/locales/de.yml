@@ -70,7 +70,6 @@ de:
     import: Importieren
     logout: Ausloggen
     support: Support
-    title: stringer | dein rss Kumpel
   partials:
     action_bar:
       add_feed: Füge einen Feed hinzu
