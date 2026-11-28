@@ -1,4 +1,31 @@
 fr:
+  accounts:
+    destroy:
+      success: Votre compte a été supprimé
+    remove:
+      cancel: Annuler
+      confirm: Supprimer définitivement le compte
+      title: Supprimer le compte
+      warning: Le compte de %{username} sera supprimé définitivement, avec tous ses flux et articles. Cette action est irréversible.
+    show:
+      change_password: Changer de mot de passe
+      change_username: Changer de nom d'utilisateur
+      delete_account: Supprimer le compte
+      delete_account_description: Supprimez définitivement votre compte avec tous ses flux et articles.
+      stories_feed_settings: Paramètres des articles
+      title: Compte
+      warning_html: <strong>Attention !!!</strong> Modifier votre nom d'utilisateur ou votre mot de passe change aussi votre clé d'API. Vous devrez mettre à jour vos identifiants dans tous les clients Fever connectés à Stringer.
+    update:
+      failure: "Impossible de mettre à jour le compte : %{errors}"
+      success: Compte mis à jour
+  activerecord:
+    attributes:
+      user:
+        group_stories: Grouper les articles par flux
+        stories_order: Ordre des articles
+      user/stories_order:
+        asc: Les plus anciens d'abord
+        desc: Les plus récents d'abord
   archive:
     next: Suivant
     of: de
@@ -131,6 +158,10 @@ fr:
       go_make: allez faire quelque chose
       gtfo: Maintenant cessez de lire et
       rss_zero: Vous avez atteint RSS Zéro™
+  passwords:
+    update:
+      failure: "Impossible de mettre à jour le mot de passe : %{errors}"
+      success: Mot de passe mis à jour
   sessions:
     destroy:
       flash:
@@ -144,6 +175,15 @@ fr:
       rss: RSS
       subtitle: Content de vous revoir, l'ami.
       title: Stringer parle le
+  settings:
+    index:
+      description: Modifier les paramètres de toute l'application
+      heading: Paramètres de l'application
+      signup:
+        disable: Désactiver
+        disabled: Les inscriptions sont désactivées
+        enable: Activer
+        enabled: Les inscriptions sont activées
   starred:
     next: Suivant
     of: de

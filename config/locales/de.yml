@@ -1,4 +1,31 @@
 de:
+  accounts:
+    destroy:
+      success: Dein Konto wurde gelöscht
+    remove:
+      cancel: Abbrechen
+      confirm: Konto endgültig löschen
+      title: Konto löschen
+      warning: Damit wird das Konto von %{username} mit allen Feeds und Geschichten endgültig gelöscht. Das kann nicht rückgängig gemacht werden.
+    show:
+      change_password: Passwort ändern
+      change_username: Benutzernamen ändern
+      delete_account: Konto löschen
+      delete_account_description: Lösche dein Konto mit allen Feeds und Geschichten endgültig.
+      stories_feed_settings: Einstellungen für Geschichten
+      title: Konto
+      warning_html: <strong>Achtung!!!</strong> Wenn du deinen Benutzernamen oder dein Passwort änderst, ändert sich auch dein API-Schlüssel. Du musst deine Zugangsdaten dann in allen Fever-Clients aktualisieren, die du mit Stringer verbunden hast.
+    update:
+      failure: "Konto konnte nicht aktualisiert werden: %{errors}"
+      success: Konto aktualisiert
+  activerecord:
+    attributes:
+      user:
+        group_stories: Geschichten nach Feed gruppieren
+        stories_order: Reihenfolge der Geschichten
+      user/stories_order:
+        asc: Älteste zuerst
+        desc: Neueste zuerst
   archive:
     next: Nächste
     of: von
@@ -131,6 +158,10 @@ de:
       go_make: geh und mach etwas
       gtfo: Jetzt hör auf Blogs zu lesen und
       rss_zero: Du hast RSS Zero™ erreicht
+  passwords:
+    update:
+      failure: "Passwort konnte nicht aktualisiert werden: %{errors}"
+      success: Passwort aktualisiert
   sessions:
     destroy:
       flash:
@@ -144,6 +175,15 @@ de:
       rss: RSS
       subtitle: Wilkommen zurück, Freund.
       title: Stringer sagt
+  settings:
+    index:
+      description: Einstellungen für die ganze Anwendung bearbeiten
+      heading: Anwendungseinstellungen
+      signup:
+        disable: Deaktivieren
+        disabled: Registrierungen sind deaktiviert
+        enable: Aktivieren
+        enabled: Registrierungen sind aktiviert
   starred:
     next: Nächste
     of: von

@@ -1,4 +1,31 @@
 tr:
+  accounts:
+    destroy:
+      success: Hesabiniz silindi
+    remove:
+      cancel: Iptal
+      confirm: Hesabi kalici olarak sil
+      title: Hesabi sil
+      warning: Bu islem %{username} hesabini tum beslemeleri ve hikayeleriyle birlikte kalici olarak siler. Geri alinamaz.
+    show:
+      change_password: Sifreyi degistir
+      change_username: Kullanici adini degistir
+      delete_account: Hesabi sil
+      delete_account_description: Hesabinizi tum beslemeleri ve hikayeleriyle birlikte kalici olarak silin.
+      stories_feed_settings: Hikaye ayarlari
+      title: Hesap
+      warning_html: <strong>Dikkat!!!</strong> Kullanici adinizi veya sifrenizi degistirirseniz API anahtariniz da degisir. Stringer'a bagladiginiz tum Fever istemcilerinde giris bilgilerinizi guncellemeniz gerekir.
+    update:
+      failure: "Hesap guncellenemedi: %{errors}"
+      success: Hesap guncellendi
+  activerecord:
+    attributes:
+      user:
+        group_stories: Hikayeleri beslemeye gore grupla
+        stories_order: Hikaye sirasi
+      user/stories_order:
+        asc: Once en eski
+        desc: Once en yeni
   archive:
     next: Ileri
     of: "/"
@@ -131,6 +158,10 @@ tr:
       go_make: git birseyler uret
       gtfo: Simdi bloglari okumayi birak ve
       rss_zero: RSS beslemelerinizi sifirladiniz™
+  passwords:
+    update:
+      failure: "Sifre guncellenemedi: %{errors}"
+      success: Sifre guncellendi
   sessions:
     destroy:
       flash:
@@ -144,6 +175,15 @@ tr:
       rss: RSS
       subtitle: Tekrar hosgeldin, dostum.
       title: Stringer diyoki
+  settings:
+    index:
+      description: Tum uygulamanin ayarlarini duzenle
+      heading: Uygulama ayarlari
+      signup:
+        disable: Kapat
+        disabled: Kullanici kayitlari kapali
+        enable: Ac
+        enabled: Kullanici kayitlari acik
   starred:
     next: Ileri
     of: "/"

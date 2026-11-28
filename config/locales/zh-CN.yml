@@ -1,4 +1,31 @@
 zh-CN:
+  accounts:
+    destroy:
+      success: 你的账户已删除
+    remove:
+      cancel: 取消
+      confirm: 永久删除账户
+      title: 删除账户
+      warning: 这将永久删除 %{username} 的账户，以及它的所有订阅和故事。此操作无法撤销。
+    show:
+      change_password: 修改密码
+      change_username: 修改用户名
+      delete_account: 删除账户
+      delete_account_description: 永久删除你的账户及其所有订阅和故事。
+      stories_feed_settings: 故事设置
+      title: 账户
+      warning_html: <strong>警告！！！</strong>修改用户名或密码也会更改你的 API 密钥。你需要在所有连接到 Stringer 的 Fever 客户端中更新登录信息。
+    update:
+      failure: 无法更新账户：%{errors}
+      success: 账户已更新
+  activerecord:
+    attributes:
+      user:
+        group_stories: 按订阅分组故事
+        stories_order: 故事排序
+      user/stories_order:
+        asc: 最旧的在前
+        desc: 最新的在前
   archive:
     next: 下一页
     of: of
@@ -131,6 +158,10 @@ zh-CN:
       go_make: 去做些其它事了
       gtfo: 是时候停止阅读
       rss_zero: 你已经达成了零RSS的任务™
+  passwords:
+    update:
+      failure: 无法更新密码：%{errors}
+      success: 密码已更新
   sessions:
     destroy:
       flash:
@@ -144,6 +175,15 @@ zh-CN:
       rss: RSS
       subtitle: 欢迎回来，我的朋友。
       title: Stringer speaks
+  settings:
+    index:
+      description: 编辑整个应用的设置
+      heading: 应用设置
+      signup:
+        disable: 关闭
+        disabled: 用户注册已关闭
+        enable: 开启
+        enabled: 用户注册已开启
   starred:
     next: 下一页
     of: of

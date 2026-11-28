@@ -1,4 +1,31 @@
 sv:
+  accounts:
+    destroy:
+      success: Ditt konto har tagits bort
+    remove:
+      cancel: Avbryt
+      confirm: Ta bort kontot permanent
+      title: Ta bort konto
+      warning: Detta tar permanent bort kontot för %{username}, tillsammans med alla dess feeds och berättelser. Det går inte att ångra.
+    show:
+      change_password: Byt lösenord
+      change_username: Byt användarnamn
+      delete_account: Ta bort konto
+      delete_account_description: Ta bort ditt konto och alla dess feeds och berättelser permanent.
+      stories_feed_settings: Inställningar för berättelser
+      title: Konto
+      warning_html: <strong>Varning!!!</strong> Om du ändrar ditt användarnamn eller lösenord ändras även din API-nyckel. Du behöver uppdatera dina inloggningsuppgifter i alla Fever-klienter som du har anslutit till Stringer.
+    update:
+      failure: "Det gick inte att uppdatera kontot: %{errors}"
+      success: Kontot har uppdaterats
+  activerecord:
+    attributes:
+      user:
+        group_stories: Gruppera berättelser per feed
+        stories_order: Ordning för berättelser
+      user/stories_order:
+        asc: Äldsta först
+        desc: Nyaste först
   archive:
     next: Nästa
     of: av
@@ -131,6 +158,10 @@ sv:
       go_make: gör nånting
       gtfo: Sluta läsa bloggar nu och
       rss_zero: Du har nått RSS Noll™
+  passwords:
+    update:
+      failure: "Det gick inte att uppdatera lösenordet: %{errors}"
+      success: Lösenordet har uppdaterats
   sessions:
     destroy:
       flash:
@@ -144,6 +175,15 @@ sv:
       rss: RSS
       subtitle: Välkommen tillbaka, kompis.
       title: Stringer pratar
+  settings:
+    index:
+      description: Redigera inställningar för hela programmet
+      heading: Programinställningar
+      signup:
+        disable: Inaktivera
+        disabled: Användarregistrering är inaktiverad
+        enable: Aktivera
+        enabled: Användarregistrering är aktiverad
   starred:
     next: Nästa
     of: av

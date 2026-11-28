@@ -1,4 +1,31 @@
 pt:
+  accounts:
+    destroy:
+      success: A sua conta foi apagada
+    remove:
+      cancel: Cancelar
+      confirm: Apagar a conta definitivamente
+      title: Apagar conta
+      warning: Isto vai apagar definitivamente a conta de %{username}, juntamente com todas as suas feeds e histórias. Não é possível anular.
+    show:
+      change_password: Alterar password
+      change_username: Alterar nome de utilizador
+      delete_account: Apagar conta
+      delete_account_description: Apague definitivamente a sua conta e todas as suas feeds e histórias.
+      stories_feed_settings: Definições das histórias
+      title: Conta
+      warning_html: <strong>Atenção!!!</strong> Alterar o seu nome de utilizador ou password também altera a sua chave de API. Terá de atualizar as suas credenciais em todos os clientes Fever que ligou ao Stringer.
+    update:
+      failure: "Não foi possível atualizar a conta: %{errors}"
+      success: Conta atualizada
+  activerecord:
+    attributes:
+      user:
+        group_stories: Agrupar histórias por feed
+        stories_order: Ordem das histórias
+      user/stories_order:
+        asc: Mais antigas primeiro
+        desc: Mais recentes primeiro
   archive:
     next: Próximo
     of: de
@@ -131,6 +158,10 @@ pt:
       go_make: vá fazer alguma coisa
       gtfo: Agora pare de ler blogs e
       rss_zero: Você alcançou Zero RSS™
+  passwords:
+    update:
+      failure: "Não foi possível atualizar a password: %{errors}"
+      success: Password atualizada
   sessions:
     destroy:
       flash:
@@ -144,6 +175,15 @@ pt:
       rss: RSS
       subtitle: Bem vindo novamente, amigo.
       title: Stringer fala
+  settings:
+    index:
+      description: Editar as definições de toda a aplicação
+      heading: Definições da aplicação
+      signup:
+        disable: Desativar
+        disabled: Os registos de utilizadores estão desativados
+        enable: Ativar
+        enabled: Os registos de utilizadores estão ativados
   starred:
     next: Próximo
     of: de

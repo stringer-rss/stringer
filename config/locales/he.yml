@@ -1,4 +1,31 @@
 he:
+  accounts:
+    destroy:
+      success: החשבון שלך נמחק
+    remove:
+      cancel: ביטול
+      confirm: מחיקת החשבון לצמיתות
+      title: מחיקת חשבון
+      warning: פעולה זו תמחק לצמיתות את החשבון של %{username}, יחד עם כל הפידים והסיפורים שלו. אי אפשר לבטל אותה.
+    show:
+      change_password: שינוי סיסמה
+      change_username: שינוי שם משתמש
+      delete_account: מחיקת חשבון
+      delete_account_description: מחיקת החשבון שלך לצמיתות, יחד עם כל הפידים והסיפורים שלו.
+      stories_feed_settings: הגדרות סיפורים
+      title: חשבון
+      warning_html: <strong>אזהרה!!!</strong> שינוי שם המשתמש או הסיסמה ישנה גם את מפתח ה-API שלך. יהיה עליך לעדכן את פרטי ההתחברות בכל לקוחות Fever שחיברת ל-Stringer.
+    update:
+      failure: "לא ניתן לעדכן את החשבון: %{errors}"
+      success: החשבון עודכן
+  activerecord:
+    attributes:
+      user:
+        group_stories: קיבוץ סיפורים לפי פיד
+        stories_order: סדר הסיפורים
+      user/stories_order:
+        asc: הישנים קודם
+        desc: החדשים קודם
   archive:
     next: הבא
     of: של
@@ -131,6 +158,10 @@ he:
       go_make: ולך תעשה משהו חיוני
       gtfo: הפסק לקרוא בלוגים
       rss_zero: הגעת ל-RSS Zero™
+  passwords:
+    update:
+      failure: "לא ניתן לעדכן את הסיסמה: %{errors}"
+      success: הסיסמה עודכנה
   sessions:
     destroy:
       flash:
@@ -144,6 +175,15 @@ he:
       rss: RSS
       subtitle: ברוך שובך, חבר!
       title: סטרינגר עושה סדר ב
+  settings:
+    index:
+      description: עריכת הגדרות לכל האפליקציה
+      heading: הגדרות האפליקציה
+      signup:
+        disable: השבתה
+        disabled: הרשמת משתמשים מושבתת
+        enable: הפעלה
+        enabled: הרשמת משתמשים מופעלת
   starred:
     next: הבא
     of: של

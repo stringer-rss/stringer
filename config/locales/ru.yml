@@ -1,4 +1,31 @@
 ru:
+  accounts:
+    destroy:
+      success: Ваш аккаунт удалён
+    remove:
+      cancel: Отмена
+      confirm: Удалить аккаунт навсегда
+      title: Удаление аккаунта
+      warning: Аккаунт %{username} будет удалён навсегда вместе со всеми его фидами и историями. Это действие нельзя отменить.
+    show:
+      change_password: Сменить пароль
+      change_username: Сменить имя пользователя
+      delete_account: Удалить аккаунт
+      delete_account_description: Навсегда удалить ваш аккаунт со всеми его фидами и историями.
+      stories_feed_settings: Настройки историй
+      title: Аккаунт
+      warning_html: <strong>Внимание!!!</strong> При смене имени пользователя или пароля изменится и ваш ключ API. Вам нужно будет обновить данные для входа во всех клиентах Fever, подключённых к Stringer.
+    update:
+      failure: "Не удалось обновить аккаунт: %{errors}"
+      success: Аккаунт обновлён
+  activerecord:
+    attributes:
+      user:
+        group_stories: Группировать истории по фидам
+        stories_order: Порядок историй
+      user/stories_order:
+        asc: Сначала старые
+        desc: Сначала новые
   archive:
     next: Следующий
     of: из
@@ -131,6 +158,10 @@ ru:
       go_make: сделайте что-то полезное
       gtfo: Теперь прекратите читать блоги и
       rss_zero: Вы достигли RSS Zero™
+  passwords:
+    update:
+      failure: "Не удалось обновить пароль: %{errors}"
+      success: Пароль обновлён
   sessions:
     destroy:
       flash:
@@ -144,6 +175,15 @@ ru:
       rss: RSS
       subtitle: Добро пожаловать, друг.
       title: Stringer использует
+  settings:
+    index:
+      description: Изменение настроек всего приложения
+      heading: Настройки приложения
+      signup:
+        disable: Отключить
+        disabled: Регистрация пользователей отключена
+        enable: Включить
+        enabled: Регистрация пользователей включена
   starred:
     next: Следующий
     of: из

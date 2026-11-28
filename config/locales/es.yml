@@ -1,4 +1,31 @@
 es:
+  accounts:
+    destroy:
+      success: Tu cuenta ha sido eliminada
+    remove:
+      cancel: Cancelar
+      confirm: Eliminar la cuenta para siempre
+      title: Eliminar cuenta
+      warning: Esto eliminará para siempre la cuenta de %{username}, junto con todos sus feeds e historias. No se puede deshacer.
+    show:
+      change_password: Cambiar contraseña
+      change_username: Cambiar nombre de usuario
+      delete_account: Eliminar cuenta
+      delete_account_description: Elimina para siempre tu cuenta y todos sus feeds e historias.
+      stories_feed_settings: Configuración de historias
+      title: Cuenta
+      warning_html: <strong>¡¡¡Atención!!!</strong> Si cambias tu nombre de usuario o tu contraseña, también cambiará tu clave de API. Tendrás que actualizar tus credenciales en todos los clientes de Fever que hayas conectado a Stringer.
+    update:
+      failure: "No se pudo actualizar la cuenta: %{errors}"
+      success: Cuenta actualizada
+  activerecord:
+    attributes:
+      user:
+        group_stories: Agrupar historias por feed
+        stories_order: Orden de las historias
+      user/stories_order:
+        asc: Más antiguas primero
+        desc: Más recientes primero
   archive:
     next: Siguiente
     of: de
@@ -131,6 +158,10 @@ es:
       go_make: ve a hacer algo
       gtfo: Ahora deja de leer tus blogs y
       rss_zero: Has alcanzado RSS Zero™
+  passwords:
+    update:
+      failure: "No se pudo actualizar la contraseña: %{errors}"
+      success: Contraseña actualizada
   sessions:
     destroy:
       flash:
@@ -144,6 +175,15 @@ es:
       rss: RSS
       subtitle: Bienvenido de vuelta, amigo.
       title: Stringer habla
+  settings:
+    index:
+      description: Editar la configuración de toda la aplicación
+      heading: Configuración de la aplicación
+      signup:
+        disable: Desactivar
+        disabled: El registro de usuarios está desactivado
+        enable: Activar
+        enabled: El registro de usuarios está activado
   starred:
     next: Siguiente
     of: de
