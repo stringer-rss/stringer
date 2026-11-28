@@ -78,6 +78,7 @@ eo:
         next: Sekva
         password: Pasvorto
         password_confirmation: Konfirmi
+        username: Uzantnomo
       subtitle: 'Estas unu uzanto: vi.'
       title: Stringer estas
   flash:
@@ -170,9 +171,12 @@ eo:
       fields:
         password: Pasvorto
         submit: Ensaluti
+        unknown_username_html: <strong>Noto:</strong> se vi ne agordis uzantnomon kiam vi instalis vian Stringer, via uzantnomo estas "stringer". Vi povas ŝanĝi ĝin en via kontopaĝo post ensaluto.
+        username: Uzantnomo
       flash:
         wrong_password: Malĝusta pasvorto. Reprovu.
       rss: RSS
+      sign_up_html: Aŭ <a href=%{href}>registriĝu</a>.
       subtitle: Bonrevenon, amiko.
       title: Stringer parolas
   settings:

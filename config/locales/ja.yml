@@ -78,6 +78,7 @@ ja:
         next: 次へ
         password: パスワード
         password_confirmation: パスワード（確認）
+        username: ユーザー名
       subtitle: ユーザは「あなた」ただひとり
       title: Stringerは
   flash:
@@ -170,9 +171,12 @@ ja:
       fields:
         password: パスワード
         submit: ログイン
+        unknown_username_html: <strong>注意：</strong>Stringer の設定時にユーザー名を設定しなかった場合、ユーザー名は「stringer」です。ログイン後にアカウントページで変更できます。
+        username: ユーザー名
       flash:
         wrong_password: パスワードが違います。もう一度試して下さい
       rss: RSS
+      sign_up_html: または<a href=%{href}>新規登録</a>。
       subtitle: おかえり
       title: Stringer speaks
   settings:

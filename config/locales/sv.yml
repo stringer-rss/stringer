@@ -78,6 +78,7 @@ sv:
         next: Nästa
         password: Lösenord
         password_confirmation: Bekräfta
+        username: Användarnamn
       subtitle: 'Det finns bara en användare: du.'
       title: Stringer är
   flash:
@@ -170,9 +171,12 @@ sv:
       fields:
         password: Lösenord
         submit: Logga in
+        unknown_username_html: <strong>Obs!</strong> Om du inte valde ett användarnamn när du konfigurerade Stringer är ditt användarnamn "stringer". Du kan ändra det på din kontosida när du har loggat in.
+        username: Användarnamn
       flash:
         wrong_password: Det där är fel lösenord. Försök igen.
       rss: RSS
+      sign_up_html: Eller <a href=%{href}>registrera dig</a>.
       subtitle: Välkommen tillbaka, kompis.
       title: Stringer pratar
   settings:

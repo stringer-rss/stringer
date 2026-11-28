@@ -78,6 +78,7 @@ tr:
         next: Ileri
         password: Sifre
         password_confirmation: Tekrar
+        username: Kullanici adi
       subtitle: 'Sadece bir kullanici var: Sen!'
       title: Stringer is
   flash:
@@ -170,9 +171,12 @@ tr:
       fields:
         password: Sifre
         submit: Giris Yap
+        unknown_username_html: <strong>Not:</strong> Stringer'i kurarken bir kullanici adi belirlemediyseniz kullanici adiniz "stringer" olur. Giris yaptiktan sonra hesap sayfanizdan degistirebilirsiniz.
+        username: Kullanici adi
       flash:
         wrong_password: Sifre yanlis. Tekrar deneyiniz.
       rss: RSS
+      sign_up_html: Veya <a href=%{href}>kaydolun</a>.
       subtitle: Tekrar hosgeldin, dostum.
       title: Stringer diyoki
   settings:

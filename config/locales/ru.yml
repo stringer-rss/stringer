@@ -78,6 +78,7 @@ ru:
         next: Далее
         password: Пароль
         password_confirmation: Подтвердить
+        username: Имя пользователя
       subtitle: 'Существует только один пользователь: ВЫ.'
       title: Stringer это
   flash:
@@ -170,9 +171,12 @@ ru:
       fields:
         password: Пароль
         submit: Войти
+        unknown_username_html: <strong>Примечание:</strong> если вы не задали имя пользователя при настройке Stringer, ваше имя пользователя — «stringer». После входа его можно изменить на странице аккаунта.
+        username: Имя пользователя
       flash:
         wrong_password: Это неправильный пароль. Попробуйте еще раз.
       rss: RSS
+      sign_up_html: Или <a href=%{href}>зарегистрируйтесь</a>.
       subtitle: Добро пожаловать, друг.
       title: Stringer использует
   settings:

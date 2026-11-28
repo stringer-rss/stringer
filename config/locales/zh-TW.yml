@@ -164,8 +164,7 @@ zh-TW:
     new:
       fields:
         unknown_username_html:
-          <strong>注意：</strong>如果您在設定 Stringer 時沒有設定使用者名稱，
-          則您的使用者名稱將會是「stringer」。登入後您可以在帳戶頁面中修改。
+          <strong>注意：</strong>如果您在設定 Stringer 時沒有設定使用者名稱，則您的使用者名稱將會是「stringer」。登入後您可以在帳戶頁面中修改。
         username: 使用者名稱
         password: 密碼
         submit: 登入

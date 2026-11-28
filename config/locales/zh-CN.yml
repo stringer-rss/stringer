@@ -78,6 +78,7 @@ zh-CN:
         next: 下一步
         password: 密码
         password_confirmation: 确认密码
+        username: 用户名
       subtitle: 这里将只会有一个用户，那就是你
       title: Stringer是
   flash:
@@ -170,9 +171,12 @@ zh-CN:
       fields:
         password: 密码
         submit: 登录
+        unknown_username_html: <strong>注意：</strong>如果你在设置 Stringer 时没有设置用户名，你的用户名就是“stringer”。登录后可以在账户页面修改。
+        username: 用户名
       flash:
         wrong_password: 你输入的密码错误，麻烦重新输入啦
       rss: RSS
+      sign_up_html: 或<a href=%{href}>注册</a>。
       subtitle: 欢迎回来，我的朋友。
       title: Stringer speaks
   settings:

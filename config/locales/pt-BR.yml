@@ -78,6 +78,7 @@ pt-BR:
         next: Próximo
         password: Senha
         password_confirmation: Confirmar
+        username: Nome de usuário
       subtitle: 'Existe apenas um usuário: você.'
       title: Stringer é
   flash:
@@ -170,9 +171,12 @@ pt-BR:
       fields:
         password: Senha
         submit: Entrar
+        unknown_username_html: <strong>Observação:</strong> se você não definiu um nome de usuário ao configurar o Stringer, seu nome de usuário é "stringer". Você pode alterá-lo na página da sua conta depois de entrar.
+        username: Nome de usuário
       flash:
         wrong_password: Esta senha está incorreta. Tente novamente.
       rss: RSS
+      sign_up_html: Ou <a href=%{href}>cadastre-se</a>.
       subtitle: Bem vindo novamente, amigo.
       title: Stringer fala
   settings:

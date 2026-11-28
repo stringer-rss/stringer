@@ -78,6 +78,7 @@ he:
         next: הבא
         password: סיסמה
         password_confirmation: אימות סיסמא
+        username: שם משתמש
       subtitle: יש רק משתמש יחיד. אתה.
       title: סטרינגר זה
   flash:
@@ -170,9 +171,12 @@ he:
       fields:
         password: סיסמה
         submit: כניסה
+        unknown_username_html: <strong>הערה:</strong> אם לא הגדרת שם משתמש כשהתקנת את Stringer, שם המשתמש שלך הוא "stringer". אפשר לשנות אותו בדף החשבון אחרי הכניסה.
+        username: שם משתמש
       flash:
         wrong_password: סיסמה לא נכונה
       rss: RSS
+      sign_up_html: או <a href=%{href}>הירשם</a>.
       subtitle: ברוך שובך, חבר!
       title: סטרינגר עושה סדר ב
   settings:

@@ -14,6 +14,12 @@ RSpec.describe I18n do
     tree.leaves.map(&:full_key)
   end
 
+  it "has every key in every language" do
+    message = "Run `bundle exec i18n-tasks missing`"
+
+    expect(keys(i18n_tasks.missing_keys)).to be_empty, message
+  end
+
   it "has no unused keys" do
     message = "Run `bundle exec i18n-tasks unused`"
 
