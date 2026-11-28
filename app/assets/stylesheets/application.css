@@ -177,6 +177,17 @@ code {
     margin-left: 8px;
     margin-right: 8px;
   }
+
+  #action-bar nav {
+    flex-wrap: wrap;
+  }
+
+  #action-bar .logged-in-as {
+    order: -1;
+    width: 100%;
+    margin-bottom: 8px;
+    text-align: center;
+  }
 }
 
 ul#story-list, ul#feed-list {
