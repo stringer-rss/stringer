@@ -34,6 +34,7 @@ pt-BR:
       fields:
         feed_name: Nome do feed
         feed_url: URL do feed
+        group: Grupo
         submit: Salvar
       flash:
         updated_successfully: Feed atualizado!
@@ -57,17 +58,36 @@ pt-BR:
   import:
     description: Importe seus feeds de outro serviço.
     fields:
+      choose_file: Escolher arquivo
       import: Importar
       not_now: Agora não
     subtitle: Vamos configurar seus feeds.
     title: Bem vindo a bordo.
   layout:
+    account: Conta
+    admin_settings: Configurações de administração
     back_to_work: Volte ao trabalho, preguiçoso!
     export: Exportar
     hey: Hey!
     import: Importar
     logout: Sair
     support: Suporte
+  page_titles:
+    account: Conta
+    add_feed: Adicionar um feed
+    archived_stories: Arquivo de histórias
+    debug: Depuração
+    delete_account: Excluir conta
+    edit_feed: Editar feed
+    feeds: Feeds
+    heroku_setup: Configuração do Heroku
+    import_feeds: Importar feeds
+    log_in: Entrar
+    set_up_account: Configure sua conta
+    settings: Configurações do aplicativo
+    starred_stories: Histórias favoritas
+    stories: Histórias
+    tutorial: Tutorial
   partials:
     action_bar:
       add_feed: Adicionar um feed
@@ -131,6 +151,7 @@ pt-BR:
     sorry: Desculpe, você ainda não tem histórias com estrela!
   stories:
     keep_unread: Continue não lido
+    refresh: Atualizar a história a partir do feed
     star: Marcar com estrela
     unstar: Remover estrela
   time:

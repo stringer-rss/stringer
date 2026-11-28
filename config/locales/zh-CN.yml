@@ -34,6 +34,7 @@ zh-CN:
       fields:
         feed_name: 供稿名称
         feed_url: 供稿地址
+        group: 分组
         submit: 保存
       flash:
         updated_successfully: 你的订阅已经更新完毕，稍等一段时间就可以阅读啦
@@ -57,17 +58,36 @@ zh-CN:
   import:
     description: 从其他服务导入您的提要。
     fields:
+      choose_file: 选择文件
       import: 导入
       not_now: 稍后再说
     subtitle: 开始设置你的订阅吧
     title: 欢迎使用
   layout:
+    account: 账户
+    admin_settings: 管理员设置
     back_to_work: 懒鬼，还不赶紧去干活！
     export: 导出
     hey: 喂！
     import: 导入
     logout: 退出
     support: 支持
+  page_titles:
+    account: 账户
+    add_feed: 添加新订阅
+    archived_stories: 已读故事
+    debug: 调试
+    delete_account: 删除账户
+    edit_feed: 编辑订阅
+    feeds: 订阅列表
+    heroku_setup: Heroku 设置
+    import_feeds: 导入订阅
+    log_in: 登录
+    set_up_account: 设置你的账户
+    settings: 应用设置
+    starred_stories: 加星标的故事
+    stories: 故事
+    tutorial: 教程
   partials:
     action_bar:
       add_feed: 添加新订阅
@@ -131,6 +151,7 @@ zh-CN:
     sorry: 抱歉，你还没有为任何条目加注星标诶
   stories:
     keep_unread: 保持未读状态
+    refresh: 从订阅源刷新故事
     star: 加星标
     unstar: 取消星标
   time:

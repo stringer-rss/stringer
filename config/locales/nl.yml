@@ -34,6 +34,7 @@ nl:
       fields:
         feed_name: Feednaam
         feed_url: Feed-URL
+        group: Groep
         submit: Opslaan
       flash:
         updated_successfully: De feed is voor je bijgewerkt!
@@ -57,17 +58,36 @@ nl:
   import:
     description: Importeer uw feeds van een andere service.
     fields:
+      choose_file: Bestand kiezen
       import: Importeren
       not_now: Niet nu
     subtitle: Laten we je feeds instellen.
     title: Welkom aan boord.
   layout:
+    account: Account
+    admin_settings: Beheerinstellingen
     back_to_work: Ga weer aan het werk, luilak!
     export: Exporteren
     hey: Hé!
     import: Importeren
     logout: Uitloggen
     support: Ondersteuning
+  page_titles:
+    account: Account
+    add_feed: Een feed toevoegen
+    archived_stories: Gearchiveerde artikelen
+    debug: Debug
+    delete_account: Account verwijderen
+    edit_feed: Feed bewerken
+    feeds: Feeds
+    heroku_setup: Heroku-instellingen
+    import_feeds: Feeds importeren
+    log_in: Inloggen
+    set_up_account: Stel je account in
+    settings: Applicatie-instellingen
+    starred_stories: Artikelen met ster
+    stories: Artikelen
+    tutorial: Handleiding
   partials:
     action_bar:
       add_feed: Een feed toevoegen
@@ -131,6 +151,7 @@ nl:
     sorry: Sorry, je hebt nog geen artikelen met ster!
   stories:
     keep_unread: Behouden als ongelezen
+    refresh: Artikel vernieuwen vanuit de feed
     star: Ster toevoegen
     unstar: Ster verwijderen
   time:

@@ -34,6 +34,7 @@ sv:
       fields:
         feed_name: Feednamn
         feed_url: Feed-URL
+        group: Grupp
         submit: Spara
       flash:
         updated_successfully: Uppdaterade feeden åt dig!
@@ -57,17 +58,36 @@ sv:
   import:
     description: Importera dina flöden från en annan tjänst.
     fields:
+      choose_file: Välj fil
       import: Importera
       not_now: Inte nu
     subtitle: Nu ska vi fixa dina feeds.
     title: Välkommen ombord.
   layout:
+    account: Konto
+    admin_settings: Administratörsinställningar
     back_to_work: Tillbaks till arbetet, slöfock!
     export: Exportera
     hey: Hallå!
     import: Importera
     logout: Logga ut
     support: Hjälp
+  page_titles:
+    account: Konto
+    add_feed: Lägg till en feed
+    archived_stories: Arkiverade berättelser
+    debug: Felsökning
+    delete_account: Ta bort konto
+    edit_feed: Redigera feed
+    feeds: Feeds
+    heroku_setup: Heroku-inställningar
+    import_feeds: Importera feeds
+    log_in: Logga in
+    set_up_account: Konfigurera ditt konto
+    settings: Programinställningar
+    starred_stories: Stjärnmärkta berättelser
+    stories: Berättelser
+    tutorial: Introduktion
   partials:
     action_bar:
       add_feed: Lägg till en feed
@@ -131,6 +151,7 @@ sv:
     sorry: Tyvärr, du har inte stjärnmärkt några berättelser än!
   stories:
     keep_unread: Behåll oläst
+    refresh: Uppdatera berättelsen från feeden
     star: Stjärnmärk
     unstar: Ta bort stjärnmärkning
   time:

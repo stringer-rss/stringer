@@ -34,6 +34,7 @@ es:
       fields:
         feed_name: Nombre fuente
         feed_url: Fuente URL
+        group: Grupo
         submit: Guardar
       flash:
         updated_successfully: la fuente ha sido actualizada para ti!
@@ -57,17 +58,36 @@ es:
   import:
     description: Importa tus feeds desde otro servicio.
     fields:
+      choose_file: Elegir archivo
       import: Importar
       not_now: No ahora
     subtitle: Configuremos tus feeds.
     title: Bienvenido a bordo.
   layout:
+    account: Cuenta
+    admin_settings: Configuración de administración
     back_to_work: ¡Regresa a tu trabajo, holgazán!
     export: Exportar
     hey: ¡Oye!
     import: Importar
     logout: Salir
     support: Soporte
+  page_titles:
+    account: Cuenta
+    add_feed: Añadir feed
+    archived_stories: Historias archivadas
+    debug: Depuración
+    delete_account: Eliminar cuenta
+    edit_feed: Editar feed
+    feeds: Feeds
+    heroku_setup: Configuración de Heroku
+    import_feeds: Importar feeds
+    log_in: Iniciar sesión
+    set_up_account: Configura tu cuenta
+    settings: Configuración de la aplicación
+    starred_stories: Historias destacadas
+    stories: Historias
+    tutorial: Tutorial
   partials:
     action_bar:
       add_feed: Añadir feed
@@ -131,6 +151,7 @@ es:
     sorry: ¡Lo siento, aún no has destacado ninguna historia!
   stories:
     keep_unread: Dejar sin leer
+    refresh: Refrescar la historia desde el feed
     star: Destacar
     unstar: Quitar destacado
   time:

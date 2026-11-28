@@ -34,6 +34,7 @@ eo:
       fields:
         feed_name: Nomo de fluo
         feed_url: URL de fluo
+        group: Grupo
         submit: Konservi
       flash:
         updated_successfully: La fluo ĝisdatiĝis por vi.
@@ -57,17 +58,36 @@ eo:
   import:
     description: Importu viajn fluojn de alia servo.
     fields:
+      choose_file: Elekti dosieron
       import: Importi
       not_now: Ne nun
     subtitle: Ek agordas viajn fluojn.
     title: Bonvenon surŝipe.
   layout:
+    account: Konto
+    admin_settings: Agordoj de administranto
     back_to_work: Revenu al laboro, malviglanto!
     export: Eksporti
     hey: He!
     import: Importi
     logout: Elsaluti
     support: Subteno
+  page_titles:
+    account: Konto
+    add_feed: Aldoni fluon
+    archived_stories: Arĥivitaj rakontoj
+    debug: Sencimigo
+    delete_account: Forigi konton
+    edit_feed: Redakti fluon
+    feeds: Fluoj
+    heroku_setup: Agordo de Heroku
+    import_feeds: Importi fluojn
+    log_in: Ensaluti
+    set_up_account: Agordi vian konton
+    settings: Agordoj de la aplikaĵo
+    starred_stories: Stelitaj rakontoj
+    stories: Rakontoj
+    tutorial: Lernilo
   partials:
     action_bar:
       add_feed: Aldoni fluo
@@ -131,6 +151,7 @@ eo:
     sorry: Bedaŭrinde, vi ankoraŭ ne stelis rakontojn.
   stories:
     keep_unread: Preservi mallegita
+    refresh: Aktualigi la rakonton el la fluo
     star: Steligi
     unstar: Malsteligi
   time:

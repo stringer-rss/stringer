@@ -34,6 +34,7 @@ he:
       fields:
         feed_name: שם הפיד
         feed_url: כתובת הפיד
+        group: קבוצה
         submit: שמירה
       flash:
         updated_successfully: הפיד עודכן!
@@ -57,17 +58,36 @@ he:
   import:
     description: ייבא את העדכונים שלך משירות אחר.
     fields:
+      choose_file: בחירת קובץ
       import: יבוא
       not_now: לא עכשיו
     subtitle: נגדיר את רשימת הקריאה.
     title: ברוך הבא.
   layout:
+    account: חשבון
+    admin_settings: הגדרות ניהול
     back_to_work: תחזור לעבודה, בטלן!
     export: יצוא
     hey: הי!
     import: ייבוא
     logout: יציאה
     support: תמיכה
+  page_titles:
+    account: חשבון
+    add_feed: הוספת פיד
+    archived_stories: סיפורים ישנים
+    debug: ניפוי באגים
+    delete_account: מחיקת חשבון
+    edit_feed: עריכת פיד
+    feeds: פידים
+    heroku_setup: הגדרת Heroku
+    import_feeds: ייבוא פידים
+    log_in: כניסה
+    set_up_account: הגדרת החשבון שלך
+    settings: הגדרות האפליקציה
+    starred_stories: סיפורים מסומנים בכוכב
+    stories: סיפורים
+    tutorial: מדריך
   partials:
     action_bar:
       add_feed: הוסף פיד
@@ -131,6 +151,7 @@ he:
     sorry: טרם סימנת סיפורים בכוכב!
   stories:
     keep_unread: סמן כלא נקרא
+    refresh: רענון הסיפור מהפיד
     star: סימון בכוכב
     unstar: הסרת כוכב
   time:
