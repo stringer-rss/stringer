@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="500" height="300" viewBox="0 0 500 300">
+  <!-- A sample illustration for the tutorial page's example story. -->
+  <rect width="500" height="300" fill="#FAF2E5"/>
+  <circle cx="380" cy="90" r="42" fill="#F59745"/>
+  <circle cx="380" cy="90" r="28" fill="#F67100"/>
+  <path d="M0 230 L110 120 L190 200 L270 110 L400 230 L500 160 L500 300 L0 300 Z" fill="#7F8281"/>
+  <path d="M0 260 L90 190 L170 245 L260 180 L360 250 L440 205 L500 240 L500 300 L0 300 Z" fill="#484948"/>
+</svg>
