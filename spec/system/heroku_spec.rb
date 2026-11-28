@@ -10,7 +10,7 @@ RSpec.describe "heroku setup" do
   it "displays the scheduler task instructions" do
     visit("/heroku")
 
-    expect(page).to have_text("rake lazy_fetch")
+    expect(page).to have_text("rake fetch_feeds")
   end
 
   it "links to the home page" do

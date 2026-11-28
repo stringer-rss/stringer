@@ -9,20 +9,6 @@ task fetch_feeds: :environment do
   Feed::FetchAll.call
 end
 
-desc "Lazily fetch all feeds."
-task lazy_fetch: :environment do
-  if ENV["APP_URL"]
-    uri = URI(ENV["APP_URL"])
-
-    # warm up server by fetching the root path
-    Net::HTTP.get_response(uri)
-  end
-
-  FeedRepository.list.each do |feed|
-    CallableJob.perform_later(Feed::FetchOne, feed)
-  end
-end
-
 desc "Fetch single feed"
 task :fetch_feed, [:id] => :environment do |_t, args|
   Feed::FetchOne.call(Feed.find(args[:id]))

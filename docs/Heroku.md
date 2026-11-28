@@ -10,8 +10,6 @@ heroku config:set ENCRYPTION_KEY_DERIVATION_SALT=`openssl rand -hex 64`
 
 git push heroku main
 
-heroku config:set APP_URL=`heroku apps:info --shell | grep web_url | cut -d= -f2`
-
 heroku run rake db:migrate
 heroku restart
 
@@ -19,7 +17,7 @@ heroku addons:create scheduler
 heroku addons:open scheduler
 ```
 
-Add an hourly task that runs `rake lazy_fetch` (if you are not on Heroku you may want `rake fetch_feeds` instead).
+Add an hourly task that runs `rake fetch_feeds`.
 
 Load the app and follow the instructions to import your feeds and start using the app.
 
