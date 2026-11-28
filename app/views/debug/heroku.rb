@@ -2,7 +2,7 @@
 
 class Views::Debug::Heroku < Views::Base
   SCHEDULER_TASK = <<~TEXT
-    Task: rake lazy_fetch
+    Task: rake fetch_feeds
     Dyno Size: 1X
     Frequency: Hourly
   TEXT

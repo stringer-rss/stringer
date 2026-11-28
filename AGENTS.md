@@ -21,7 +21,7 @@ Toolchain versions (Ruby, Node, Postgres, pnpm) are pinned in `.tool-versions`; 
 - **Interactive console:** `rake console` (or `bin/rails console`).
 - **Asset build (one-off):** `pnpm build` (JS via esbuild) and `pnpm build:css` (CSS via esbuild).
 
-Feed operations are exposed as rake tasks: `rake fetch_feeds`, `rake fetch_feed[ID]`, `rake lazy_fetch`, `rake cleanup_old_stories[DAYS]` (default 30 days; removes read, unstarred stories).
+Feed operations are exposed as rake tasks: `rake fetch_feeds`, `rake fetch_feed[ID]`, `rake cleanup_old_stories[DAYS]` (default 30 days; removes read, unstarred stories).
 
 ## Architecture
 
@@ -63,6 +63,10 @@ Gotchas:
 ## Linting baselines
 
 ESLint, Stylelint, and RuboCop each use a generated "todo" baseline file (`.eslint_todo.ts`, `.stylelint_todo.yml`, `.rubocop_todo.yml`) that suppresses pre-existing offenses. The intent is to ratchet these down over time — fix offenses and remove their entries rather than adding new suppressions. Regenerate via `bundle exec exe/eslint_autogen` / `bundle exec exe/stylelint_autogen` (CI checks that the committed baseline matches). A custom RuboCop cop lives in `linters/rubocop/cop/`.
+
+## Changelog
+
+Stringer doesn't cut releases; people run whatever is on `main`. When a change matters to people running Stringer (a breaking change, a new or removed setting or rake task, a notable feature), add an entry to `CHANGELOG.md` under a heading for the date it lands on `main` (`## YYYY-MM-DD`, newest first). Reuse that day's heading if it already exists, and group entries under `### Breaking changes` etc. as needed. Skip internal changes like refactors, tests, and dependency bumps.
 
 ## CI
 
