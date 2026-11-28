@@ -27,13 +27,17 @@ Rails.application.configure do
   # Enable serving of images, stylesheets, and JavaScripts from an asset server.
   # config.asset_host = "http://assets.example.com"
 
+  # Set ENFORCE_SSL=false to serve the app over plain HTTP, for example to try
+  # it out locally without a reverse proxy.
+  enforce_ssl = ENV.fetch("ENFORCE_SSL", "true") != "false"
+
   # Assume all access to the app is happening through a SSL-terminating reverse
   # proxy.
-  config.assume_ssl = true
+  config.assume_ssl = enforce_ssl
 
   # Force all access to the app over SSL, use Strict-Transport-Security, and
   # use secure cookies.
-  config.force_ssl = true
+  config.force_ssl = enforce_ssl
 
   # Skip http-to-https redirect for the default health check endpoint.
   # config.ssl_options =

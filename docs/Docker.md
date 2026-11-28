@@ -8,7 +8,9 @@ Download [docker-compose.yml](../docker-compose.yml) and, in the same folder, ru
 touch .env && docker compose up -d
 ```
 
-Give it a minute and visit `localhost`!
+Stringer only accepts HTTPS by default, so put a reverse proxy with an SSL certificate in front of it (see [the examples below](#reverse-proxy)) and visit it there.
+
+To try it out locally without a proxy, add `ENFORCE_SSL=false` to `.env` before starting it, then give it a minute and visit `localhost`. If your browser already visited it while HTTPS was enforced, it may keep switching to `https://`. Clear the site's data in your browser to fix that.
 
 On its first boot Stringer writes its secret keys to `.env`. Keep this file, and back it up along with your database: without the keys, Stringer can't read the encrypted data it has stored.
 
@@ -107,7 +109,9 @@ docker compose up -d
 
 If you used the manual setup instead of docker-compose, run the same commands with `docker exec stringer-postgres` in place of `docker compose exec stringer-postgres`, and recreate the Postgres container with the new image and volume path in step 3.
 
-For production use it's recommended to put a reverse proxy in front of Stringer.
+## Reverse proxy
+
+For production use, put a reverse proxy with an SSL certificate in front of Stringer. The proxy handles HTTPS and passes requests to Stringer over plain HTTP.
 
 Caddy (https://caddyserver.com/):
 
