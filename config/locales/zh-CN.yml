@@ -50,8 +50,6 @@ zh-CN:
         next: 下一步
         password: 密码
         password_confirmation: 确认密码
-      flash:
-        passwords_dont_match: 两次输入的密码不同，麻烦你重新输入啦。
       subtitle: 这里将只会有一个用户，那就是你
       title: Stringer是
   flash:

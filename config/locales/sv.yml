@@ -50,8 +50,6 @@ sv:
         next: Nästa
         password: Lösenord
         password_confirmation: Bekräfta
-      flash:
-        passwords_dont_match: Din bekräftelse matchade inte. Försök igen.
       subtitle: 'Det finns bara en användare: du.'
       title: Stringer är
   flash:

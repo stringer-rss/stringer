@@ -55,6 +55,7 @@ group :development, :test do
   gem "debug"
   gem "factory_bot"
   gem "factory_bot_rails", require: false
+  gem "i18n-tasks", require: false
   gem "pry-byebug"
   gem "rspec"
   gem "rspec-rails"

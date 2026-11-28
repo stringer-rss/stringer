@@ -50,8 +50,6 @@ tr:
         next: Ileri
         password: Sifre
         password_confirmation: Tekrar
-      flash:
-        passwords_dont_match: Sifrelerin tekrari farkli. Tekrardan dene.
       subtitle: 'Sadece bir kullanici var: Sen!'
       title: Stringer is
   flash:

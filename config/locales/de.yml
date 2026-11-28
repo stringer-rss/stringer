@@ -50,8 +50,6 @@ de:
         next: Weiter
         password: Passwort
         password_confirmation: Bestätigung
-      flash:
-        passwords_dont_match: Hey, deine Passwortbestätigung stimmte nicht überein. Probiere es noch einmal.
       subtitle: 'Es gibt nur einen Benutzer: Dich.'
       title: Stringer ist
   flash:
