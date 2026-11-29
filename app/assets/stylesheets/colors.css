@@ -1,0 +1,31 @@
+/*
+ * Color variables, named for what each color is for rather than how it
+ * looks, so a dark theme can swap the values without renaming anything.
+ */
+
+:root {
+  --color-bg: #faf2e5;
+  --color-surface: #fff;
+  --color-text: #484948;
+  --color-text-hover: #7f8281;
+  --color-text-faint: #c5c5c5;
+  --color-border: #e5e5e5;
+  --color-link: #1abc9c;
+  --color-link-hover: #2ecc71;
+  --color-accent: #f67100;
+  --color-accent-hover: #f59745;
+  --color-on-accent: #fff;
+  --color-code: #d63384;
+  --color-success: #2ecc71;
+  --color-success-text: #0a3622;
+  --color-success-bg: #d1e7dd;
+  --color-success-border: #a3cfbb;
+  --color-warning: #f1c40f;
+  --color-danger: #e74c3c;
+  --color-danger-dark: #c0392b;
+  --color-danger-text: #58151c;
+  --color-danger-bg: #f8d7da;
+  --color-danger-border: #f1aeb5;
+  --color-shadow: #000;
+  --color-backdrop: rgb(0 0 0 / 50%);
+}
