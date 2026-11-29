@@ -46,6 +46,15 @@ nl:
     - okt
     - nov
     - dec
+  exports:
+    index:
+      download_feeds: Feeds downloaden
+      download_starred: Artikelen met ster downloaden
+      feeds: Feeds
+      feeds_description: Je feeds en groepen als OPML, dat de meeste feedlezers kunnen importeren.
+      starred: Artikelen met ster
+      starred_description: Je artikelen met ster als Google Reader-JSON, dat lezers zoals FreshRSS en Inoreader kunnen importeren.
+      title: Exporteren
   feeds:
     add:
       description: Plak de URL van de blog die je wilt lezen.
@@ -107,6 +116,7 @@ nl:
     debug: Debug
     delete_account: Account verwijderen
     edit_feed: Feed bewerken
+    export: Exporteren
     feeds: Feeds
     heroku_setup: Heroku-instellingen
     import_feeds: Feeds importeren

@@ -46,6 +46,15 @@ zh-CN:
     - 十月
     - 十一月
     - 十二月
+  exports:
+    index:
+      download_feeds: 下载订阅
+      download_starred: 下载加星标的故事
+      feeds: 订阅列表
+      feeds_description: 以 OPML 格式导出你的订阅和分组，大多数阅读器都可以导入。
+      starred: 加星标的故事
+      starred_description: 以 Google Reader JSON 格式导出你加星标的故事，FreshRSS 和 Inoreader 等阅读器可以导入。
+      title: 导出
   feeds:
     add:
       description: 请填入你想要订阅的供稿的地址
@@ -107,6 +116,7 @@ zh-CN:
     debug: 调试
     delete_account: 删除账户
     edit_feed: 编辑订阅
+    export: 导出
     feeds: 订阅列表
     heroku_setup: Heroku 设置
     import_feeds: 导入订阅

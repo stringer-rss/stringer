@@ -46,6 +46,15 @@ el-GR:
     - Οκτ
     - Νοε
     - Δεκ
+  exports:
+    index:
+      download_feeds: Λήψη ιστολογίων
+      download_starred: Λήψη αγαπημένων ειδήσεων
+      feeds: Ιστολόγια
+      feeds_description: Τα ιστολόγια και οι ομάδες σας σε μορφή OPML, που μπορούν να εισαγάγουν οι περισσότεροι αναγνώστες ειδήσεων.
+      starred: Αγαπημένες ειδήσεις
+      starred_description: Οι αγαπημένες σας ειδήσεις σε μορφή JSON του Google Reader, που μπορούν να εισαγάγουν αναγνώστες όπως το FreshRSS και το Inoreader.
+      title: Εξαγωγή
   feeds:
     add:
       description: Εισάγετε εδώ την διεύθυνση του ιστολογίου που θέλετε να διαβάσετε.
@@ -107,6 +116,7 @@ el-GR:
     debug: Αποσφαλμάτωση
     delete_account: Διαγραφή λογαριασμού
     edit_feed: Επεξεργασία ιστολογίου
+    export: Εξαγωγή
     feeds: Ιστολόγια
     heroku_setup: Ρύθμιση Heroku
     import_feeds: Εισαγωγή ιστολογίων

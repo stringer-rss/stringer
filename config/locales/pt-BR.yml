@@ -46,6 +46,15 @@ pt-BR:
     - Out
     - Nov
     - Dez
+  exports:
+    index:
+      download_feeds: Baixar feeds
+      download_starred: Baixar histórias favoritas
+      feeds: Feeds
+      feeds_description: Seus feeds e grupos em OPML, que a maioria dos leitores de feeds consegue importar.
+      starred: Histórias favoritas
+      starred_description: Suas histórias favoritas em JSON do Google Reader, que leitores como FreshRSS e Inoreader conseguem importar.
+      title: Exportar
   feeds:
     add:
       description: Cole a URL do blog que você quer ler.
@@ -107,6 +116,7 @@ pt-BR:
     debug: Depuração
     delete_account: Excluir conta
     edit_feed: Editar feed
+    export: Exportar
     feeds: Feeds
     heroku_setup: Configuração do Heroku
     import_feeds: Importar feeds

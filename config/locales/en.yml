@@ -44,6 +44,15 @@ en:
     - Oct
     - Nov
     - Dec
+  exports:
+    index:
+      download_feeds: Download feeds
+      download_starred: Download starred stories
+      feeds: Feeds
+      feeds_description: Your feeds and groups as OPML, which most feed readers can import.
+      starred: Starred stories
+      starred_description: Your starred stories as Google Reader JSON, which readers like FreshRSS and Inoreader can import.
+      title: Export
   feeds:
     add:
       description: Paste in the URL of the blog you want to read.
@@ -105,6 +114,7 @@ en:
     debug: Debug
     delete_account: Delete account
     edit_feed: Edit feed
+    export: Export
     feeds: Feeds
     heroku_setup: Heroku setup
     import_feeds: Import feeds

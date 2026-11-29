@@ -46,6 +46,15 @@ tr:
     - Ekim
     - Kasim
     - Aralik
+  exports:
+    index:
+      download_feeds: Beslemeleri indir
+      download_starred: Yildizli hikayeleri indir
+      feeds: Beslemeler
+      feeds_description: Beslemeleriniz ve gruplariniz OPML olarak; cogu besleme okuyucusu bunu ice aktarabilir.
+      starred: Yildizli hikayeler
+      starred_description: Yildizli hikayeleriniz Google Reader JSON olarak; FreshRSS ve Inoreader gibi okuyucular bunu ice aktarabilir.
+      title: Disa Aktar
   feeds:
     add:
       description: Okumak isteginiz blogun URL'sini yapistirin.
@@ -107,6 +116,7 @@ tr:
     debug: Hata ayiklama
     delete_account: Hesabi sil
     edit_feed: Beslemeyi duzenle
+    export: Disa Aktar
     feeds: Beslemeler
     heroku_setup: Heroku kurulumu
     import_feeds: Beslemeleri ice aktar

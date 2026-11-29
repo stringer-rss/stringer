@@ -46,6 +46,15 @@ sv:
     - okt
     - nov
     - dec
+  exports:
+    index:
+      download_feeds: Ladda ner feeds
+      download_starred: Ladda ner stjärnmärkta berättelser
+      feeds: Feeds
+      feeds_description: Dina feeds och grupper som OPML, som de flesta feedläsare kan importera.
+      starred: Stjärnmärkta berättelser
+      starred_description: Dina stjärnmärkta berättelser som Google Reader-JSON, som läsare som FreshRSS och Inoreader kan importera.
+      title: Exportera
   feeds:
     add:
       description: Klistra in URL:en till bloggen du vill läsa.
@@ -107,6 +116,7 @@ sv:
     debug: Felsökning
     delete_account: Ta bort konto
     edit_feed: Redigera feed
+    export: Exportera
     feeds: Feeds
     heroku_setup: Heroku-inställningar
     import_feeds: Importera feeds

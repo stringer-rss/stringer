@@ -46,6 +46,15 @@ fr:
     - oct.
     - nov.
     - déc.
+  exports:
+    index:
+      download_feeds: Télécharger les flux
+      download_starred: Télécharger les articles favoris
+      feeds: Flux
+      feeds_description: Vos flux et groupes au format OPML, que la plupart des lecteurs de flux peuvent importer.
+      starred: Articles favoris
+      starred_description: Vos articles favoris au format JSON de Google Reader, que des lecteurs comme FreshRSS et Inoreader peuvent importer.
+      title: Export
   feeds:
     add:
       description: Collez ici l'URL du blog que vous souhaitez lire.
@@ -107,6 +116,7 @@ fr:
     debug: Débogage
     delete_account: Supprimer le compte
     edit_feed: Modifier le flux
+    export: Export
     feeds: Flux
     heroku_setup: Configuration Heroku
     import_feeds: Importer des flux
