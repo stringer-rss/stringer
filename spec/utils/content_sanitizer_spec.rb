@@ -13,6 +13,13 @@ RSpec.describe ContentSanitizer do
     expect(result).to eq("<figure>some code</figure>")
   end
 
+  it "keeps YouTube embeds" do
+    src = "https://www.youtube.com/embed/abc"
+    result = described_class.call(%(<iframe src="#{src}"></iframe>))
+
+    expect(Loofah.fragment(result).at_css("iframe")["src"]).to eq(src)
+  end
+
   it "handles unprintable characters" do
     result = described_class.call("n\u2028\u2029")
 

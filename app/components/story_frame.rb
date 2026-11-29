@@ -8,14 +8,6 @@ class Components::StoryFrame < Components::Base
 
   register_element :turbo_frame
 
-  # Titles and bodies are cleaned by ContentSanitizer (Loofah) when stored.
-  # Rendering cleans them again with the same allowlist, so feed markup like
-  # tables, figures and video survives.
-  SAFE_LIST = {
-    tags: Loofah::HTML5::SafeList::ALLOWED_ELEMENTS,
-    attributes: Loofah::HTML5::SafeList::ALLOWED_ATTRIBUTES
-  }.freeze
-
   # Browsers send middle clicks as auxclick, which opens the story in a tab.
   PREVIEW_ACTIONS = [
     "click->story#previewClicked",
@@ -79,8 +71,11 @@ class Components::StoryFrame < Components::Base
     end
   end
 
-  # Returns safe HTML, which Phlex outputs as is when it is a block's content.
+  # Titles and bodies are cleaned by ContentSanitizer when stored. Rendering
+  # cleans them again with the same scrubber, so feed markup like tables,
+  # figures, video and YouTube embeds survives. Returns safe HTML, which Phlex
+  # outputs as is when it is a block's content.
   def stored_html(html)
-    sanitize(html, **SAFE_LIST)
+    sanitize(html, scrubber: ContentScrubber.new)
   end
 end
