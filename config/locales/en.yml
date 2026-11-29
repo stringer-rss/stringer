@@ -10,6 +10,15 @@ en:
         This will permanently delete the account for %{username}, along with
         all of its feeds and stories. This cannot be undone.
     show:
+      app_password:
+        title: "App password"
+        description:
+          A separate password for apps that use the Google Reader API, such as
+          Reeder or RSS Guard. Enter your username and this password in the app
+          instead of your main password.
+        server_url: "Server URL for apps: %{url}"
+        submit: "Set app password"
+        turn_off: "Turn off app password"
       change_password: Change password
       change_username: Change username
       delete_account: Delete account
@@ -24,6 +33,13 @@ en:
     update:
       success: Account updated
       failure: 'Unable to update account: %{errors}'
+  app_passwords:
+    destroy:
+      success: "App password turned off"
+    update:
+      blank: "App password can't be blank"
+      failure: "Unable to update app password: %{errors}"
+      success: "App password updated"
   archive:
     next: Next
     of: of
@@ -234,6 +250,8 @@ en:
   activerecord:
     attributes:
       user:
+        app_password: "App password"
+        app_password_confirmation: "Confirm app password"
         group_stories: "Group stories by feed"
         stories_order: "Stories feed order"
       user/stories_order:

@@ -8,6 +8,12 @@ ja:
       title: アカウントの削除
       warning: "%{username} のアカウントを、すべてのフィードとストーリーとともに完全に削除します。この操作は取り消せません。"
     show:
+      app_password:
+        title: "アプリ用パスワード"
+        description: "Reeder や RSS Guard など、Google Reader API を使うアプリ専用のパスワードです。アプリにはメインのパスワードではなく、ユーザー名とこのパスワードを入力してください。"
+        server_url: "アプリに入力するサーバー URL: %{url}"
+        submit: "アプリ用パスワードを設定"
+        turn_off: "アプリ用パスワードを無効にする"
       change_password: パスワードを変更
       change_username: ユーザー名を変更
       delete_account: アカウントの削除
@@ -21,11 +27,20 @@ ja:
   activerecord:
     attributes:
       user:
+        app_password: "アプリ用パスワード"
+        app_password_confirmation: "アプリ用パスワード（確認）"
         group_stories: フィードごとにストーリーをまとめる
         stories_order: ストーリーの並び順
       user/stories_order:
         asc: 古い順
         desc: 新しい順
+  app_passwords:
+    destroy:
+      success: "アプリ用パスワードを無効にしました"
+    update:
+      blank: "アプリ用パスワードを入力してください"
+      failure: "アプリ用パスワードを更新できませんでした: %{errors}"
+      success: "アプリ用パスワードを更新しました"
   archive:
     next: 次へ
     of: の

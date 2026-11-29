@@ -8,6 +8,12 @@ he:
       title: מחיקת חשבון
       warning: פעולה זו תמחק לצמיתות את החשבון של %{username}, יחד עם כל הפידים והסיפורים שלו. אי אפשר לבטל אותה.
     show:
+      app_password:
+        title: "סיסמת אפליקציות"
+        description: "סיסמה נפרדת לאפליקציות שמשתמשות ב־Google Reader API, כמו Reeder או RSS Guard. הזינו באפליקציה את שם המשתמש שלכם ואת הסיסמה הזו במקום הסיסמה הראשית."
+        server_url: "כתובת השרת לאפליקציות: %{url}"
+        submit: "הגדרת סיסמת אפליקציות"
+        turn_off: "ביטול סיסמת אפליקציות"
       change_password: שינוי סיסמה
       change_username: שינוי שם משתמש
       delete_account: מחיקת חשבון
@@ -21,11 +27,20 @@ he:
   activerecord:
     attributes:
       user:
+        app_password: "סיסמת אפליקציות"
+        app_password_confirmation: "אישור סיסמת אפליקציות"
         group_stories: קיבוץ סיפורים לפי פיד
         stories_order: סדר הסיפורים
       user/stories_order:
         asc: הישנים קודם
         desc: החדשים קודם
+  app_passwords:
+    destroy:
+      success: "סיסמת האפליקציות בוטלה"
+    update:
+      blank: "סיסמת האפליקציות לא יכולה להיות ריקה"
+      failure: "לא ניתן לעדכן את סיסמת האפליקציות: %{errors}"
+      success: "סיסמת האפליקציות עודכנה"
   archive:
     next: הבא
     of: של

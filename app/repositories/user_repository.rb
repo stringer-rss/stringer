@@ -7,6 +7,10 @@ class UserRepository
     User.find(id)
   end
 
+  def self.fetch_by_username(username)
+    User.find_by(username:)
+  end
+
   def self.setup_complete?
     User.any?
   end

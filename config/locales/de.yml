@@ -8,6 +8,12 @@ de:
       title: Konto löschen
       warning: Damit wird das Konto von %{username} mit allen Feeds und Geschichten endgültig gelöscht. Das kann nicht rückgängig gemacht werden.
     show:
+      app_password:
+        title: "App-Passwort"
+        description: "Ein eigenes Passwort für Apps, die die Google-Reader-API nutzen, etwa Reeder oder RSS Guard. Gib in der App deinen Benutzernamen und dieses Passwort statt deines Hauptpassworts ein."
+        server_url: "Server-URL für Apps: %{url}"
+        submit: "App-Passwort festlegen"
+        turn_off: "App-Passwort deaktivieren"
       change_password: Passwort ändern
       change_username: Benutzernamen ändern
       delete_account: Konto löschen
@@ -21,11 +27,20 @@ de:
   activerecord:
     attributes:
       user:
+        app_password: "App-Passwort"
+        app_password_confirmation: "App-Passwort bestätigen"
         group_stories: Geschichten nach Feed gruppieren
         stories_order: Reihenfolge der Geschichten
       user/stories_order:
         asc: Älteste zuerst
         desc: Neueste zuerst
+  app_passwords:
+    destroy:
+      success: "App-Passwort deaktiviert"
+    update:
+      blank: "App-Passwort darf nicht leer sein"
+      failure: "App-Passwort konnte nicht aktualisiert werden: %{errors}"
+      success: "App-Passwort aktualisiert"
   archive:
     next: Nächste
     of: von

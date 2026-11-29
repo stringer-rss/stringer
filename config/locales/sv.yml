@@ -8,6 +8,12 @@ sv:
       title: Ta bort konto
       warning: Detta tar permanent bort kontot för %{username}, tillsammans med alla dess feeds och berättelser. Det går inte att ångra.
     show:
+      app_password:
+        title: "App-lösenord"
+        description: "Ett separat lösenord för appar som använder Google Reader API, till exempel Reeder eller RSS Guard. Ange ditt användarnamn och det här lösenordet i appen i stället för ditt huvudlösenord."
+        server_url: "Server-URL för appar: %{url}"
+        submit: "Ange app-lösenord"
+        turn_off: "Stäng av app-lösenord"
       change_password: Byt lösenord
       change_username: Byt användarnamn
       delete_account: Ta bort konto
@@ -21,11 +27,20 @@ sv:
   activerecord:
     attributes:
       user:
+        app_password: "App-lösenord"
+        app_password_confirmation: "Bekräfta app-lösenord"
         group_stories: Gruppera berättelser per feed
         stories_order: Ordning för berättelser
       user/stories_order:
         asc: Äldsta först
         desc: Nyaste först
+  app_passwords:
+    destroy:
+      success: "App-lösenordet har stängts av"
+    update:
+      blank: "App-lösenordet får inte vara tomt"
+      failure: "Kunde inte uppdatera app-lösenordet: %{errors}"
+      success: "App-lösenordet har uppdaterats"
   archive:
     next: Nästa
     of: av

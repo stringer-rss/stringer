@@ -8,6 +8,12 @@ fr:
       title: Supprimer le compte
       warning: Le compte de %{username} sera supprimé définitivement, avec tous ses flux et articles. Cette action est irréversible.
     show:
+      app_password:
+        title: "Mot de passe d'application"
+        description: "Un mot de passe distinct pour les applications qui utilisent l'API Google Reader, comme Reeder ou RSS Guard. Saisissez dans l'application votre nom d'utilisateur et ce mot de passe au lieu de votre mot de passe principal."
+        server_url: "URL du serveur pour les applications : %{url}"
+        submit: "Définir le mot de passe d'application"
+        turn_off: "Désactiver le mot de passe d'application"
       change_password: Changer de mot de passe
       change_username: Changer de nom d'utilisateur
       delete_account: Supprimer le compte
@@ -21,11 +27,20 @@ fr:
   activerecord:
     attributes:
       user:
+        app_password: "Mot de passe d'application"
+        app_password_confirmation: "Confirmer le mot de passe d'application"
         group_stories: Grouper les articles par flux
         stories_order: Ordre des articles
       user/stories_order:
         asc: Les plus anciens d'abord
         desc: Les plus récents d'abord
+  app_passwords:
+    destroy:
+      success: "Mot de passe d'application désactivé"
+    update:
+      blank: "Le mot de passe d'application ne peut pas être vide"
+      failure: "Impossible de mettre à jour le mot de passe d'application : %{errors}"
+      success: "Mot de passe d'application mis à jour"
   archive:
     next: Suivant
     of: de
