@@ -36,8 +36,6 @@ RSpec.describe "stories/index" do
     visit news_path
 
     find_by_id("mark-all").click
-    # Bootstrap ignores Cancel until the modal has faded in and taken focus.
-    find("#mark-all-modal:focus")
     within("#mark-all-modal") { click_on("Cancel") }
 
     expect(page).to have_no_css("#mark-all-modal")

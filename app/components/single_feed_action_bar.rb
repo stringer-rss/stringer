@@ -69,10 +69,15 @@ class Components::SingleFeedActionBar < Components::Base
 
   def mark_all_button
     title = t("partials.action_bar.mark_all")
-    data = { **Components::MarkAllAsReadModal::TOGGLE_DATA, **hotkey("A") }
-    a(class: "btn", id: "mark-all", href: "#", title:, data:) do
-      i(class: "fa fa-check")
-    end
+    button(
+      type: "button",
+      class: "btn",
+      id: "mark-all",
+      title:,
+      aria_label: title,
+      data: hotkey("A"),
+      **Components::MarkAllAsReadModal::OPEN_ATTRS
+    ) { i(class: "fa fa-check") }
   end
 
   def refresh_button

@@ -23,7 +23,7 @@ RSpec.describe Components::MarkAllAsReadModal do
   end
 
   it "asks before marking stories as read" do
-    title = render_modal([]).find(".modal-title", visible: :all)
+    title = render_modal([]).find_by_id("mark-all-modal-title", visible: :all)
 
     expect(title.text(:all)).to eq("Mark all stories as read?")
   end
@@ -31,6 +31,8 @@ RSpec.describe Components::MarkAllAsReadModal do
   it "has a cancel button that closes the modal" do
     button = render_modal([]).find("button", text: "Cancel", visible: :all)
 
-    expect(button["data-bs-dismiss"]).to eq("modal")
+    attrs = { command: button[:command], commandfor: button[:commandfor] }
+
+    expect(attrs).to eq(command: "close", commandfor: "mark-all-modal")
   end
 end

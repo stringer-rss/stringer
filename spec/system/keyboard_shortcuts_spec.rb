@@ -190,6 +190,6 @@ RSpec.describe "keyboard shortcuts" do
 
     send_keys("?")
 
-    expect(page).to have_css("#shortcuts.show", visible: :visible)
+    expect(page).to have_css("#shortcuts[open]", visible: :visible)
   end
 end
