@@ -1,0 +1,149 @@
+/*
+ * Base element styles. These are the parts of Bootstrap's "reboot" that the
+ * app relied on, kept so pages look the same without Bootstrap.
+ */
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  line-height: 1.5;
+}
+
+h1, h2, h3, h4, h5, h6 {
+  margin-top: 0;
+  margin-bottom: 0.5rem;
+  font-weight: 500;
+  line-height: 1.2;
+}
+
+/* Headings shrink on narrow screens, reaching full size at 1200px wide. */
+h1 { font-size: min(calc(1.375rem + 1.5vw), 2.5rem); }
+h2 { font-size: min(calc(1.325rem + 0.9vw), 2rem); }
+h3 { font-size: min(calc(1.3rem + 0.6vw), 1.75rem); }
+h4 { font-size: min(calc(1.275rem + 0.3vw), 1.5rem); }
+h5 { font-size: 1.25rem; }
+h6 { font-size: 1rem; }
+
+hr {
+  color: inherit;
+  border: 0;
+  opacity: 0.25;
+}
+
+p, ol, ul, dl, pre, blockquote, figure {
+  margin-top: 0;
+  margin-bottom: 1rem;
+}
+
+ol, ul {
+  padding-left: 2rem;
+}
+
+ol ol, ul ul, ol ul, ul ol {
+  margin-bottom: 0;
+}
+
+blockquote, figure {
+  margin-right: 0;
+  margin-left: 0;
+}
+
+dt {
+  font-weight: 700;
+}
+
+dd {
+  margin-bottom: 0.5rem;
+  margin-left: 0;
+}
+
+b, strong {
+  font-weight: bolder;
+}
+
+small {
+  font-size: 0.875em;
+}
+
+pre, code, kbd, samp {
+  font-family: SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", "Courier New", monospace;
+  font-size: 0.875em;
+}
+
+pre {
+  display: block;
+  overflow: auto;
+}
+
+code {
+  color: #d63384;
+  overflow-wrap: break-word;
+}
+
+a > code, pre code {
+  color: inherit;
+}
+
+img, svg {
+  vertical-align: middle;
+}
+
+table {
+  border-collapse: collapse;
+}
+
+th {
+  text-align: inherit;
+}
+
+label {
+  display: inline-block;
+}
+
+input, button, select, optgroup, textarea {
+  margin: 0;
+  font-family: inherit;
+  font-size: inherit;
+  line-height: inherit;
+}
+
+button:not(:disabled), [type="button"]:not(:disabled), [type="submit"]:not(:disabled) {
+  cursor: pointer;
+}
+
+button:focus:not(:focus-visible) {
+  outline: 0;
+}
+
+textarea {
+  resize: vertical;
+}
+
+fieldset {
+  min-width: 0;
+  padding: 0;
+  margin: 0;
+  border: 0;
+}
+
+legend {
+  float: left;
+  width: 100%;
+  padding: 0;
+  margin-bottom: 0.5rem;
+  font-size: min(calc(1.275rem + 0.3vw), 1.5rem);
+  line-height: inherit;
+}
+
+legend + * {
+  clear: left;
+}
+
+[hidden] {
+  display: none !important;
+}

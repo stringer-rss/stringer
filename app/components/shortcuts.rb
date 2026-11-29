@@ -25,11 +25,11 @@ class Components::Shortcuts < Components::Base
       h4(id: "#{ID}-title") { t("partials.shortcuts.title") }
       button(
         type: "button",
-        class: "btn-close",
+        class: "dialog-close",
         command: "close",
         commandfor: ID,
         aria_label: "Close"
-      )
+      ) { i(class: "fa fa-times", aria_hidden: "true") }
     end
   end
 

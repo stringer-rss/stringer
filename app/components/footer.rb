@@ -10,11 +10,9 @@ class Components::Footer < Components::Base
   SHORTCUTS_DATA = { hotkeys_target: "click", hotkey: "?" }.freeze
 
   def view_template
-    div(class: "container") do
-      div(class: "row") do
-        div(class: "col-md-8") { links }
-        div(class: "col-md-4") { back_to_work }
-      end
+    div(class: "container footer-content") do
+      links
+      back_to_work
     end
   end
 
@@ -62,7 +60,7 @@ class Components::Footer < Components::Base
   end
 
   def back_to_work
-    p(class: "float-end") do
+    p(class: "back-to-work") do
       b { t("layout.hey") }
       plain(" #{t('layout.back_to_work')}")
     end

@@ -55,8 +55,6 @@ class Views::Layouts::Application < Components::Base
   def frame(&)
     render(Components::Flash.new)
     render(Components::Shortcuts.new) if current_user
-    div(class: "container") do
-      div(class: "row") { div(class: "col-md-12", &) }
-    end
+    div(class: "container", &)
   end
 end

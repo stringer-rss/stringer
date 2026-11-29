@@ -12,7 +12,6 @@
     "@hotwired/turbo-rails": "^8.0.23",
     "@rails/actioncable": "^8.1.401",
     "@rails/activestorage": "^8.1.401",
-    "bootstrap": "^5.3.9",
     "font-awesome": "4.7.0"
   },
   "devDependencies": {
