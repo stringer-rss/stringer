@@ -3,10 +3,11 @@ import { Controller } from "@hotwired/stimulus";
 import type StoryController from "controllers/story_controller";
 
 /*
- * Owns the story cursor and the accordion: one story target has the "cursor"
- * class, moved with the keyboard and wrapping at either end, and opening a
- * story closes the others. Shortcuts that click a button in the cursor story
- * (b, v, m, s) go through a hotkeys controller scoped to ".story.cursor".
+ * Owns the story cursor and the accordion: one story target has the
+ * "story--cursor" class, moved with the keyboard and wrapping at either end,
+ * and opening a story closes the others. Shortcuts that click a button in the
+ * cursor story (b, v, m, s) go through a hotkeys controller scoped to
+ * ".story--cursor".
  */
 export default class extends Controller {
   static override targets = ["story"];
@@ -58,7 +59,7 @@ export default class extends Controller {
 
   private cursorIndex(): number {
     return this.storyTargets.findIndex((target) => {
-      return target.classList.contains("cursor");
+      return target.classList.contains("story--cursor");
     });
   }
 
@@ -79,7 +80,7 @@ export default class extends Controller {
 
   private setCursor(story: HTMLElement): void {
     for (const target of this.storyTargets) {
-      target.classList.toggle("cursor", target === story);
+      target.classList.toggle("story--cursor", target === story);
     }
 
     requestAnimationFrame(() => {

@@ -12,9 +12,9 @@ class Components::StoryActions < Components::Base
   end
 
   def view_template
-    div(class: "story-actions-container") do
-      div { span(class: "story-published") { story.pretty_date } }
-      div(class: "story-actions") do
+    div(class: "story__footer") do
+      div { span(class: "story__published") { story.pretty_date } }
+      div(class: "story__actions") do
         render(Components::StoryKeepUnread.new(story:))
         render(Components::StoryStar.new(story:, placement: :actions))
         refresh_button
@@ -28,9 +28,9 @@ class Components::StoryActions < Components::Base
   # Submits inside the story's Turbo Frame; see Components::StoryFrame.
   def refresh_button
     url = "/stories/#{story.id}/refresh"
-    form_with(url:, class: "story-refresh-form") do
+    form_with(url:, class: "story__refresh-form") do
       title = t("stories.refresh")
-      button(type: "submit", class: "story-refresh", title:) do
+      button(type: "submit", class: "story__refresh", title:) do
         i(class: "fa fa-refresh")
       end
     end
@@ -39,7 +39,7 @@ class Components::StoryActions < Components::Base
   def permalink_link
     data = { story_target: "permalink", **hotkey("b v") }
     href = story.permalink
-    a(class: "story-permalink", target: "_blank", href:, data:) do
+    a(class: "story__permalink", target: "_blank", href:, data:) do
       i(class: "fa fa-external-link")
     end
   end

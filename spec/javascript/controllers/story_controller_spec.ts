@@ -22,7 +22,7 @@ describe("markAsRead", () => {
 
     controller().markAsRead();
 
-    expect([element().classList.contains("read"), listener.mock.calls])
+    expect([element().classList.contains("story--read"), listener.mock.calls])
       .toStrictEqual([false, []]);
   });
 
@@ -49,7 +49,8 @@ describe("readStateTargetConnected", () => {
 
     await replaceReadState({ isRead: false, keepUnread: true });
 
-    expect([...element().classList]).toStrictEqual(["story", "keepUnread"]);
+    expect([...element().classList])
+      .toStrictEqual(["story", "story--keep-unread"]);
   });
 
   it("announces the change", async () => {

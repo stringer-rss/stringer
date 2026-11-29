@@ -56,9 +56,9 @@ function keepUnread(form: HTMLFormElement): void {
 
 // Marks the story read through its keep unread form, like the read stream.
 function markRead(form: HTMLFormElement): void {
-  const story = form.closest("li.story");
+  const story = form.closest(".story");
   const keepUnreadForm =
-    story?.querySelector<HTMLFormElement>(".story-keep-unread-form");
+    story?.querySelector<HTMLFormElement>(".story__keep-unread-form");
   if (!keepUnreadForm) {
     return;
   }
@@ -97,13 +97,13 @@ export default class extends Controller {
 
     event.preventDefault();
 
-    if (form.classList.contains("story-star-form")) {
+    if (form.classList.contains("story__star-form")) {
       this.star(form);
-    } else if (form.classList.contains("story-keep-unread-form")) {
+    } else if (form.classList.contains("story__keep-unread-form")) {
       keepUnread(form);
-    } else if (form.classList.contains("story-mark-read-form")) {
+    } else if (form.classList.contains("story__mark-read-form")) {
       markRead(form);
-    } else if (form.classList.contains("story-refresh-form")) {
+    } else if (form.classList.contains("story__refresh-form")) {
       refresh(form);
     }
   }
@@ -111,8 +111,8 @@ export default class extends Controller {
   // Updates both of the story's star buttons, like the star stream does.
   private star(form: HTMLFormElement): void {
     const starred = hiddenValue(form, "starred").value === "true";
-    const story = form.closest("li.story") ?? form;
-    const forms = story.querySelectorAll<HTMLFormElement>(".story-star-form");
+    const story = form.closest(".story") ?? form;
+    const forms = story.querySelectorAll<HTMLFormElement>(".story__star-form");
 
     for (const starForm of forms) {
       hiddenValue(starForm, "starred").value = String(!starred);

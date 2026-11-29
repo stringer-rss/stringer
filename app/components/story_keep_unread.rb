@@ -25,7 +25,8 @@ class Components::StoryKeepUnread < Components::Base
 
   def view_template
     url = "/stories/#{story.id}/keep_unread"
-    form_with(url:, method: :patch, class: "story-keep-unread-form", **attrs) do
+    class_name = "story__keep-unread-form"
+    form_with(url:, method: :patch, class: class_name, **attrs) do
       value = (!story.keep_unread).to_s
       input(type: "hidden", name: "keep_unread", value:)
       keep_unread_button
@@ -47,7 +48,7 @@ class Components::StoryKeepUnread < Components::Base
 
   def keep_unread_button
     data = { hotkeys_target: "click", hotkey: "m" }
-    button(type: "submit", class: "story-keep-unread", data:) do
+    button(type: "submit", class: "story__keep-unread", data:) do
       i(class: "fa #{story.keep_unread ? 'fa-check' : 'fa-square-o'}")
       plain(" #{t('stories.keep_unread')}")
     end

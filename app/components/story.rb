@@ -21,7 +21,11 @@ class Components::Story < Components::Base
   private
 
   def classes
-    ["story", ("read" if story.is_read), ("keepUnread" if story.keep_unread)]
+    [
+      "story",
+      ("story--read" if story.is_read),
+      ("story--keep-unread" if story.keep_unread)
+    ]
   end
 
   def data

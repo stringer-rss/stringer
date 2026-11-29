@@ -5,7 +5,7 @@ import { ensure } from "helpers/ensure";
 // An unstarred star form, as the server renders it.
 function starForm(id: string): string {
   return [
-    `<form id='${id}' class='story-star-form'>`,
+    `<form id='${id}' class='story__star-form'>`,
     "  <input type='hidden' name='starred' value='true'>",
     "  <button><i class='fa fa-star-o'></i></button>",
     "</form>",
@@ -22,13 +22,13 @@ async function setupController(): Promise<void> {
     "  <li class='story'>",
     starForm("star-preview"),
     starForm("star-actions"),
-    "    <form class='story-keep-unread-form' data-is-read='true'",
+    "    <form class='story__keep-unread-form' data-is-read='true'",
     "          data-keep-unread='false'>",
     "      <input type='hidden' name='keep_unread' value='true'>",
     "      <button><i class='fa fa-square-o'></i> Keep unread</button>",
     "    </form>",
-    "    <form class='story-refresh-form'><button>Refresh</button></form>",
-    "    <form class='story-mark-read-form'></form>",
+    "    <form class='story__refresh-form'><button>Refresh</button></form>",
+    "    <form class='story__mark-read-form'></form>",
     "  </li>",
     "</div>",
   ].join("\n");
@@ -54,7 +54,7 @@ describe("submitted", () => {
   it("cancels the submit", async () => {
     await setupController();
 
-    expect(submit(".story-refresh-form").defaultPrevented).toBe(true);
+    expect(submit(".story__refresh-form").defaultPrevented).toBe(true);
   });
 });
 
@@ -93,11 +93,11 @@ describe("submitted for a star form", () => {
 describe("submitted for the keep unread form", () => {
   it("swaps in a copy with the kept unread state", async () => {
     await setupController();
-    const original = form(".story-keep-unread-form");
+    const original = form(".story__keep-unread-form");
 
-    submit(".story-keep-unread-form");
+    submit(".story__keep-unread-form");
 
-    const copy = form(".story-keep-unread-form");
+    const copy = form(".story__keep-unread-form");
     expect([copy === original, copy.dataset.isRead, copy.dataset.keepUnread])
       .toStrictEqual([false, "false", "true"]);
   });
@@ -105,11 +105,11 @@ describe("submitted for the keep unread form", () => {
   it("shows a check and asks to stop keeping it unread next", async () => {
     await setupController();
 
-    submit(".story-keep-unread-form");
+    submit(".story__keep-unread-form");
 
-    const copy = form(".story-keep-unread-form");
+    const copy = form(".story__keep-unread-form");
     const input = ensure(copy.querySelector("input"));
-    expect([icon(".story-keep-unread-form"), input.value])
+    expect([icon(".story__keep-unread-form"), input.value])
       .toStrictEqual(["fa fa-check", "false"]);
   });
 });
@@ -117,11 +117,11 @@ describe("submitted for the keep unread form", () => {
 describe("submitted for the mark read form", () => {
   it("swaps in a keep unread form that says the story is read", async () => {
     await setupController();
-    form(".story-keep-unread-form").dataset.isRead = "false";
+    form(".story__keep-unread-form").dataset.isRead = "false";
 
-    submit(".story-mark-read-form");
+    submit(".story__mark-read-form");
 
-    const copy = form(".story-keep-unread-form");
+    const copy = form(".story__keep-unread-form");
     expect([copy.dataset.isRead, copy.dataset.keepUnread])
       .toStrictEqual(["true", "false"]);
   });
@@ -132,11 +132,11 @@ describe("submitted for the refresh form", () => {
     vi.useFakeTimers();
     await setupController();
 
-    submit(".story-refresh-form");
-    const busy = form(".story-refresh-form").getAttribute("aria-busy");
+    submit(".story__refresh-form");
+    const busy = form(".story__refresh-form").getAttribute("aria-busy");
     vi.runAllTimers();
 
-    expect([busy, form(".story-refresh-form").hasAttribute("aria-busy")])
+    expect([busy, form(".story__refresh-form").hasAttribute("aria-busy")])
       .toStrictEqual(["true", false]);
   });
 });

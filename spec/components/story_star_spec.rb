@@ -32,7 +32,7 @@ RSpec.describe Components::StoryStar do
 
   it "shows a filled star for a starred story" do
     expect(render_star(create(:story, :starred), :preview))
-      .to have_css("button.story-starred .fa-star")
+      .to have_css("button.story__star .fa-star")
   end
 
   it "labels the button with what it will do" do

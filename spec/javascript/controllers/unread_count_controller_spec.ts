@@ -3,11 +3,12 @@ import UnreadCountController from "controllers/unread_count_controller";
 import {ensure} from "helpers/ensure";
 
 function storyItem(read: boolean): string {
+  const target = "data-unread-count-target='story'";
   if (read) {
-    return "<li class='story read' data-unread-count-target='story'></li>";
+    return `<li class='story story--read' ${target}></li>`;
   }
 
-  return "<li class='story' data-unread-count-target='story'></li>";
+  return `<li class='story' ${target}></li>`;
 }
 
 async function setupController(stories: boolean[]): Promise<void> {
@@ -35,7 +36,7 @@ async function targetsObserved(): Promise<void> {
 }
 
 function markRead(story: Element): void {
-  story.classList.add("read");
+  story.classList.add("story--read");
   story.dispatchEvent(new CustomEvent("story:read-changed", {bubbles: true}));
 }
 
@@ -55,7 +56,7 @@ describe("unread-count", () => {
   it("clears the count when a story announces read-changed", async () => {
     await setupController([false, true]);
 
-    markRead(ensure(storyList().querySelector(".story:not(.read)")));
+    markRead(ensure(storyList().querySelector(".story:not(.story--read)")));
 
     expect(document.title).toBe("Stringer");
   });

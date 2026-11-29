@@ -9,7 +9,7 @@ function storyHTML(title: string): string {
     "<li class='story'",
     "    data-controller='story'",
     "    data-story-list-target='story'>",
-    `  <span class='story-title'>${title}</span>`,
+    `  <span class='story__title'>${title}</span>`,
     "  <form data-story-target='markRead'></form>",
     "</li>",
   ].join("\n");
@@ -20,7 +20,7 @@ function setupDOM(): void {
   document.body.innerHTML = [
     "<div id='stories'",
     "     data-controller='story-list'",
-    "     data-story-list-story-outlet='li.story'",
+    "     data-story-list-story-outlet='.story'",
     "     data-action='story:opened->story-list#storyOpened'>",
     "  <ul>",
     storyHTML("First"),
@@ -40,7 +40,7 @@ async function setupController(): Promise<void> {
 }
 
 function stories(): HTMLElement[] {
-  return Array.from(document.querySelectorAll<HTMLElement>("li.story"));
+  return Array.from(document.querySelectorAll<HTMLElement>(".story"));
 }
 
 function story(index: number): HTMLElement {
@@ -67,11 +67,11 @@ function indexesWithClass(className: string): number[] {
 }
 
 function cursorIndexes(): number[] {
-  return indexesWithClass("cursor");
+  return indexesWithClass("story--cursor");
 }
 
 function openIndexes(): number[] {
-  return indexesWithClass("open");
+  return indexesWithClass("story--open");
 }
 
 describe("next", () => {
@@ -204,7 +204,7 @@ describe("storyOpened", () => {
     await setupController();
     controller().next();
 
-    const title = ensure(story(2).querySelector(".story-title"));
+    const title = ensure(story(2).querySelector(".story__title"));
     title.dispatchEvent(new CustomEvent("story:opened", { bubbles: true }));
 
     expect(cursorIndexes()).toStrictEqual([2]);
@@ -212,8 +212,8 @@ describe("storyOpened", () => {
 
   it("closes the other open stories", async () => {
     await setupController();
-    story(0).classList.add("open");
-    story(1).classList.add("open");
+    story(0).classList.add("story--open");
+    story(1).classList.add("story--open");
 
     story(2).dispatchEvent(new CustomEvent("story:opened", { bubbles: true }));
 
@@ -222,7 +222,7 @@ describe("storyOpened", () => {
 
   it("ignores events from outside any story", async () => {
     await setupController();
-    story(0).classList.add("open");
+    story(0).classList.add("story--open");
     const list = ensure(document.querySelector("ul"));
 
     list.dispatchEvent(new CustomEvent("story:opened", { bubbles: true }));
@@ -241,6 +241,6 @@ describe("with no stories", () => {
     list.next();
     list.toggleCurrent();
 
-    expect(element.querySelectorAll(".cursor")).toHaveLength(0);
+    expect(element.querySelectorAll(".story--cursor")).toHaveLength(0);
   });
 });

@@ -17,7 +17,7 @@ class Components::StoryMarkRead < Components::Base
     form_with(
       url: "/stories/#{story.id}/read",
       method: :patch,
-      class: "story-mark-read-form",
+      class: "story__mark-read-form",
       data: { story_target: "markRead" }
     ) { nil }
   end

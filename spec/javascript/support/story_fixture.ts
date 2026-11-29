@@ -12,7 +12,7 @@ interface ReadState { isRead: boolean; keepUnread: boolean }
 // The keep unread form, as the server renders it with the saved state.
 function readStateHTML({ isRead, keepUnread }: ReadState): string {
   return [
-    "<form class='story-keep-unread-form' data-story-target='readState'",
+    "<form class='story__keep-unread-form' data-story-target='readState'",
     `      data-is-read='${isRead}' data-keep-unread='${keepUnread}'>`,
     "  <button>Keep unread</button>",
     "</form>",
@@ -27,12 +27,13 @@ function setupDOM({ isRead = false, keepUnread = false }: Options): void {
     "    data-action='turbo:frame-missing->story#frameMissing'",
     `    data-story-is-read-value='${isRead}'`,
     `    data-story-keep-unread-value='${keepUnread}'>`,
-    "  <div class='story-preview'",
+    "  <div class='story__preview'",
     "       data-action='click->story#previewClicked",
     "                    auxclick->story#previewClicked'>",
     "    <form id='star'><button>Star</button></form>",
     "  </div>",
-    "  <form class='story-mark-read-form' data-story-target='markRead'></form>",
+    "  <form class='story__mark-read-form'",
+    "        data-story-target='markRead'></form>",
     "  <a href='http://example.com/story' data-story-target='permalink'></a>",
     "  <form action='/stories/refresh'><button>Refresh</button></form>",
     readStateHTML({ isRead, keepUnread }),
@@ -60,7 +61,7 @@ async function setupController(options: Options = {}): Promise<void> {
 }
 
 function element(): HTMLElement {
-  return ensure(document.querySelector<HTMLElement>("li.story"));
+  return ensure(document.querySelector<HTMLElement>(".story"));
 }
 
 function controller(): StoryController {
@@ -68,7 +69,7 @@ function controller(): StoryController {
 }
 
 function markReadForm(): HTMLFormElement {
-  const selector = ".story-mark-read-form";
+  const selector = ".story__mark-read-form";
 
   return ensure(element().querySelector<HTMLFormElement>(selector));
 }
@@ -85,7 +86,7 @@ function listenForReadChanged(): MockInstance {
 }
 
 function preview(): HTMLElement {
-  return ensure(element().querySelector<HTMLElement>(".story-preview"));
+  return ensure(element().querySelector<HTMLElement>(".story__preview"));
 }
 
 function clickPreview(options: MouseEventInit = {}, type = "click"): void {
@@ -94,13 +95,13 @@ function clickPreview(options: MouseEventInit = {}, type = "click"): void {
 
 // Swaps in a new keep unread form, as a Turbo Stream response would.
 async function replaceReadState(state: ReadState): Promise<void> {
-  const form = ensure(element().querySelector(".story-keep-unread-form"));
+  const form = ensure(element().querySelector(".story__keep-unread-form"));
   form.outerHTML = readStateHTML(state);
   await Promise.resolve();
 }
 
 function isOpen(): boolean {
-  return element().classList.contains("open");
+  return element().classList.contains("story--open");
 }
 
 export {

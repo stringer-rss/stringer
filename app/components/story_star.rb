@@ -31,7 +31,7 @@ class Components::StoryStar < Components::Base
   def view_template
     url = "/stories/#{story.id}/star"
     id = self.class.dom_id(story, placement)
-    form_with(url:, method: :patch, class: "story-star-form", id:) do
+    form_with(url:, method: :patch, class: "story__star-form", id:) do
       input(type: "hidden", name: "starred", value: (!story.is_starred).to_s)
       star_button
     end
@@ -41,7 +41,7 @@ class Components::StoryStar < Components::Base
 
   def star_button
     aria_label = t(story.is_starred ? "stories.unstar" : "stories.star")
-    button(type: "submit", class: "story-starred", aria_label:, data:) do
+    button(type: "submit", class: "story__star", aria_label:, data:) do
       i(class: "fa #{story.is_starred ? 'fa-star' : 'fa-star-o'}")
     end
   end
