@@ -34,6 +34,8 @@ Rails.application.routes.draw do
       get "stream/contents(/*stream)",
           action: :stream_contents,
           as: :stream_contents
+      post "edit-tag", action: :edit_tag
+      post "mark-all-as-read", action: :mark_all_as_read
     end
   end
 

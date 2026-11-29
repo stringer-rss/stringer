@@ -23,12 +23,10 @@ class GoogleReaderController < ApplicationController
     end
   end
 
-  # Apps fetch this before changing anything. Requests already carry the
-  # login token in a header, so it's returned again here.
   def token
     authorization.skip
 
-    render(plain: current_user.google_reader_token)
+    render(plain: GoogleReaderAPI::ActionToken.call(current_user))
   end
 
   def user_info
@@ -67,6 +65,27 @@ class GoogleReaderController < ApplicationController
     )
   end
 
+  def edit_tag
+    GoogleReaderAPI::EditTag.call(
+      item_ids: repeated_param("i"),
+      add: repeated_param("a"),
+      remove: repeated_param("r"),
+      authorization:
+    )
+
+    render(plain: "OK")
+  end
+
+  def mark_all_as_read
+    GoogleReaderAPI::MarkAllAsRead.call(
+      stream_id: params[:s],
+      fetched_until_usec: params[:ts],
+      authorization:
+    )
+
+    render(plain: "OK")
+  end
+
   private
 
   def authenticate_user
@@ -85,11 +104,15 @@ class GoogleReaderController < ApplicationController
     request.authorization.to_s[/\AGoogleLogin auth=(\S+)\z/, 1]
   end
 
-  # Apps repeat "i" once per story (i=1&i=2), which Rails' params would
-  # collapse to the last one, so read them from the raw query and body.
   def item_ids
+    repeated_param("i")
+  end
+
+  # Apps repeat some params once per value (i=1&i=2), which Rails' params
+  # would collapse to the last one, so read them from the raw query and body.
+  def repeated_param(name)
     [request.query_string, request.raw_post].flat_map do |query|
-      Array(Rack::Utils.parse_query(query)["i"])
+      Array(Rack::Utils.parse_query(query)[name])
     end
   end
 end

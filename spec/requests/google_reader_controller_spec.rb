@@ -5,6 +5,7 @@ RSpec.describe GoogleReaderController do
   def read = "user/-/state/com.google/read"
   def liked = "user/-/state/com.google/like"
   def reading_list = "user/-/state/com.google/reading-list"
+  def kept_unread = "user/-/state/com.google/kept-unread"
 
   def api_user
     default_user.tap do |user|
@@ -131,10 +132,19 @@ RSpec.describe GoogleReaderController do
   end
 
   describe "#token" do
-    it "returns the login token" do
+    it "returns a hash of the login token" do
       api_get(google_reader_token_path)
 
-      expect(response.body).to eq(api_user.google_reader_token)
+      expected = Digest::SHA256.hexdigest("action:#{api_user.google_reader_token}")
+      expect(response.body).to eq(expected)
+    end
+
+    it "returns a token that can't be used to log in" do
+      api_get(google_reader_token_path)
+
+      get(google_reader_user_info_path, headers: headers(response.body))
+
+      expect(response).to have_http_status(:unauthorized)
     end
   end
 
@@ -515,6 +525,177 @@ RSpec.describe GoogleReaderController do
       api_get(google_reader_stream_contents_path, n: 1)
 
       expect(json["continuation"]).to eq(stories.last.id.to_s)
+    end
+  end
+
+  describe "#edit_tag" do
+    # Takes stories, or ids in any form.
+    def edit_tag(stories, **params)
+      ids = stories.map { |story| "i=#{CGI.escape(item_id(story))}" }
+      tags = params.map { |key, tag| "#{key}=#{CGI.escape(tag)}" }
+      body = [*ids, *tags, "T=x"].join("&")
+      post(google_reader_edit_tag_path, params: body, headers:)
+    end
+
+    def item_id(story)
+      story.is_a?(Story) ? story.id.to_s : story
+    end
+
+    it "marks stories read" do
+      stories = create_list(:story, 2)
+
+      edit_tag(stories, a: read)
+
+      expect(stories.map { it.reload.is_read }).to eq([true, true])
+    end
+
+    it "responds with OK" do
+      story = create(:story)
+
+      edit_tag([story], a: read)
+
+      expect(response.body).to eq("OK")
+    end
+
+    it "clears keep unread when marking read" do
+      story = create(:story, keep_unread: true)
+
+      edit_tag([story], a: read)
+
+      expect(story.reload).to have_attributes(is_read: true, keep_unread: false)
+    end
+
+    it "marks stories unread" do
+      story = create(:story, :read)
+
+      expect { edit_tag([story], r: read) }
+        .to change_record(story, :is_read).to(false)
+    end
+
+    it "stars stories" do
+      story = create(:story)
+
+      expect { edit_tag([story], a: starred) }
+        .to change_record(story, :is_starred).to(true)
+    end
+
+    it "unstars stories" do
+      story = create(:story, :starred)
+
+      expect { edit_tag([story], r: starred) }
+        .to change_record(story, :is_starred).to(false)
+    end
+
+    it "keeps stories unread" do
+      story = create(:story, :read)
+
+      edit_tag([story], a: kept_unread)
+
+      expect(story.reload).to have_attributes(is_read: false, keep_unread: true)
+    end
+
+    it "stops keeping stories unread" do
+      story = create(:story, keep_unread: true)
+
+      expect { edit_tag([story], r: kept_unread) }
+        .to change_record(story, :keep_unread).to(false)
+    end
+
+    it "accepts the user's id in place of the dash" do
+      story = create(:story)
+
+      edit_tag([story], a: "user/#{api_user.id}/state/com.google/read")
+
+      expect(story.reload.is_read).to be(true)
+    end
+
+    it "ignores labels" do
+      story = create(:story)
+
+      expect { edit_tag([story], a: "user/-/label/Tech") }
+        .not_to change_record(story, :updated_at)
+    end
+
+    it "accepts ids in the long form" do
+      story = create(:story)
+
+      edit_tag([long_id(story)], a: read)
+
+      expect(story.reload.is_read).to be(true)
+    end
+
+    it "leaves other users' stories alone" do
+      story = other_users_story
+
+      expect { edit_tag([story], a: read) }
+        .not_to change_record(story, :is_read)
+    end
+  end
+
+  describe "#mark_all_as_read" do
+    def mark_all_as_read(**params)
+      post(
+        google_reader_mark_all_as_read_path,
+        params: { T: "x", **params },
+        headers:
+      )
+    end
+
+    it "marks every story read" do
+      stories = create_list(:story, 2)
+
+      mark_all_as_read(s: reading_list)
+
+      expect(stories.map { it.reload.is_read }).to eq([true, true])
+    end
+
+    it "responds with OK" do
+      api_user
+
+      mark_all_as_read(s: reading_list)
+
+      expect(response.body).to eq("OK")
+    end
+
+    it "marks a feed's stories read" do
+      story = create(:story)
+      other = create(:story)
+
+      mark_all_as_read(s: "feed/#{story.feed_id}")
+
+      expect([story, other].map { it.reload.is_read }).to eq([true, false])
+    end
+
+    it "marks a group's stories read" do
+      story = create(:story, :with_group)
+      other = create(:story)
+
+      mark_all_as_read(s: "user/-/label/#{story.feed.group.name}")
+
+      expect([story, other].map { it.reload.is_read }).to eq([true, false])
+    end
+
+    it "leaves stories fetched after the given time unread" do
+      older = create(:story, created_at: Time.zone.at(100))
+      newer = create(:story, created_at: Time.zone.at(200))
+
+      mark_all_as_read(s: reading_list, ts: "150000000")
+
+      expect([older, newer].map { it.reload.is_read }).to eq([true, false])
+    end
+
+    it "does nothing for an unknown stream" do
+      story = create(:story)
+
+      expect { mark_all_as_read(s: liked) }
+        .not_to change_record(story, :is_read)
+    end
+
+    it "leaves other users' stories alone" do
+      story = other_users_story
+
+      expect { mark_all_as_read(s: reading_list) }
+        .not_to change_record(story, :is_read)
     end
   end
 end

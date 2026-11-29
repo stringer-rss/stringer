@@ -13,6 +13,17 @@ the date the change landed on `main`.
   ([#647](https://github.com/stringer-rss/stringer/issues/647)). You can also
   remove the `APP_URL` setting.
 
+### New features
+
+- **Google Reader API.** Apps like Reeder and RSS Guard can now sync with
+  Stringer using the Google Reader API, alongside Fever
+  ([#512](https://github.com/stringer-rss/stringer/issues/512)). Set an app
+  password on your account page, then add a "Google Reader API" account in
+  the app with the server URL shown there (`https://your-server/greader`),
+  your username and the app password. Apps can read stories and mark them
+  read, unread or starred. Adding and removing feeds from apps isn't
+  supported yet.
+
 ### Changes
 
 - **Bootstrap removed.** Stringer now ships its own small set of styles

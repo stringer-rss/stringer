@@ -7,6 +7,7 @@ module GoogleReaderAPI::Stream
   READING_LIST = "user/-/state/com.google/reading-list"
   STARRED = GoogleReaderItem::STARRED
   READ = GoogleReaderItem::READ
+  KEPT_UNREAD = "user/-/state/com.google/kept-unread"
   LABEL_PREFIX = "user/-/label/"
 
   STATES = {
@@ -43,12 +44,12 @@ module GoogleReaderAPI::Stream
       end
     end
 
-    private
-
     # Apps may send the user's id in place of "-", as in "user/1/label/Tech".
     def normalize(stream_id)
       stream_id.to_s.sub(%r{\Auser/[^/]+/}, "user/-/")
     end
+
+    private
 
     def group_filters(name, authorization)
       group = authorization.scope(GroupRepository.list).find_by(name:)
