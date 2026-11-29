@@ -108,6 +108,10 @@ class StoryRepository
     )
   end
 
+  def self.update_all(stories, changes)
+    stories.update_all(changes)
+  end
+
   def self.feed(feed_id)
     Story.where(feed_id:).order(published: :desc).includes(:feed)
   end

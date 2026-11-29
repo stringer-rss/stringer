@@ -18,5 +18,8 @@ Rails.application.config.filter_parameters += [
   :otp,
   :ssn,
   :cvv,
-  :cvc
+  :cvc,
+  # The Google Reader API's action token. Matched exactly, since a partial
+  # match on "t" would hide almost every param.
+  /\AT\z/
 ]
