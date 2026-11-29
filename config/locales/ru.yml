@@ -8,6 +8,12 @@ ru:
       title: Удаление аккаунта
       warning: Аккаунт %{username} будет удалён навсегда вместе со всеми его фидами и историями. Это действие нельзя отменить.
     show:
+      app_password:
+        title: "Пароль для приложений"
+        description: "Отдельный пароль для приложений, которые используют Google Reader API, например Reeder или RSS Guard. Введите в приложении своё имя пользователя и этот пароль вместо основного пароля."
+        server_url: "Адрес сервера для приложений: %{url}"
+        submit: "Задать пароль для приложений"
+        turn_off: "Отключить пароль для приложений"
       change_password: Сменить пароль
       change_username: Сменить имя пользователя
       delete_account: Удалить аккаунт
@@ -21,11 +27,20 @@ ru:
   activerecord:
     attributes:
       user:
+        app_password: "Пароль для приложений"
+        app_password_confirmation: "Подтверждение пароля для приложений"
         group_stories: Группировать истории по фидам
         stories_order: Порядок историй
       user/stories_order:
         asc: Сначала старые
         desc: Сначала новые
+  app_passwords:
+    destroy:
+      success: "Пароль для приложений отключён"
+    update:
+      blank: "Пароль для приложений не может быть пустым"
+      failure: "Не удалось обновить пароль для приложений: %{errors}"
+      success: "Пароль для приложений обновлён"
   archive:
     next: Следующий
     of: из

@@ -13,6 +13,18 @@ RSpec.describe UserRepository do
     end
   end
 
+  describe ".fetch_by_username" do
+    it "returns the user with the given username" do
+      user = create(:user, username: "stringer")
+
+      expect(described_class.fetch_by_username("stringer")).to eq(user)
+    end
+
+    it "returns nil when no user has the given username" do
+      expect(described_class.fetch_by_username("nobody")).to be_nil
+    end
+  end
+
   describe ".setup_complete?" do
     it "returns false when there are no users" do
       expect(described_class.setup_complete?).to be(false)

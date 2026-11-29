@@ -8,6 +8,12 @@ zh-CN:
       title: 删除账户
       warning: 这将永久删除 %{username} 的账户，以及它的所有订阅和故事。此操作无法撤销。
     show:
+      app_password:
+        title: "应用密码"
+        description: "供使用 Google Reader API 的应用（如 Reeder 或 RSS Guard）使用的单独密码。请在应用中输入你的用户名和这个密码，而不是你的主密码。"
+        server_url: "应用使用的服务器地址：%{url}"
+        submit: "设置应用密码"
+        turn_off: "关闭应用密码"
       change_password: 修改密码
       change_username: 修改用户名
       delete_account: 删除账户
@@ -21,11 +27,20 @@ zh-CN:
   activerecord:
     attributes:
       user:
+        app_password: "应用密码"
+        app_password_confirmation: "确认应用密码"
         group_stories: 按订阅分组故事
         stories_order: 故事排序
       user/stories_order:
         asc: 最旧的在前
         desc: 最新的在前
+  app_passwords:
+    destroy:
+      success: "应用密码已关闭"
+    update:
+      blank: "应用密码不能为空"
+      failure: "无法更新应用密码：%{errors}"
+      success: "应用密码已更新"
   archive:
     next: 下一页
     of: of

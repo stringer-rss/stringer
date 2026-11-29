@@ -12,6 +12,15 @@ Rails.application.routes.draw do
 
   resource :account, only: [:show, :update, :remove, :destroy]
   resource :password, only: [:update]
+  resource :app_password, only: [:update, :destroy]
+
+  scope :greader, as: :google_reader do
+    post(
+      "accounts/ClientLogin",
+      to: "google_reader#client_login",
+      as: :client_login
+    )
+  end
 
   get "/", to: "stories#index"
   get "/fever", to: "fever#index"

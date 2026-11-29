@@ -2,8 +2,12 @@
 
 class User < ApplicationRecord
   has_secure_password
+  # A separate password for Google Reader API clients, so the main password
+  # never goes to third-party apps. Blank means the API is turned off.
+  has_secure_password :app_password, validations: false
 
   encrypts :api_key, deterministic: true
+  encrypts :google_reader_token, deterministic: true
 
   has_many :feeds, dependent: :destroy
   has_many :groups, dependent: :delete_all
@@ -11,8 +15,15 @@ class User < ApplicationRecord
 
   validates :username, presence: true, uniqueness: { case_sensitive: false }
   validate :password_challenge_matches
+  validates :app_password,
+            confirmation: true,
+            length: {
+              maximum: ActiveModel::SecurePassword::MAX_PASSWORD_LENGTH_ALLOWED
+            },
+            allow_nil: true
 
   before_save :update_api_key
+  before_save :update_google_reader_token
 
   enum :stories_order, { desc: "desc", asc: "asc" }, prefix: true
 
@@ -42,5 +53,12 @@ class User < ApplicationRecord
 
     # API key based on Fever spec: https://feedafever.com/api
     self.api_key = Digest::MD5.hexdigest("#{username}:#{password}")
+  end
+
+  # A new app password gets a new token, which logs out every app.
+  def update_google_reader_token
+    return unless app_password_digest_changed?
+
+    self.google_reader_token = app_password_digest && SecureRandom.hex(32)
   end
 end

@@ -8,6 +8,12 @@ nl:
       title: Account verwijderen
       warning: Hiermee wordt het account van %{username} definitief verwijderd, samen met alle feeds en artikelen. Dit kan niet ongedaan worden gemaakt.
     show:
+      app_password:
+        title: "App-wachtwoord"
+        description: "Een apart wachtwoord voor apps die de Google Reader API gebruiken, zoals Reeder of RSS Guard. Vul in de app je gebruikersnaam en dit wachtwoord in in plaats van je hoofdwachtwoord."
+        server_url: "Server-URL voor apps: %{url}"
+        submit: "App-wachtwoord instellen"
+        turn_off: "App-wachtwoord uitschakelen"
       change_password: Wachtwoord wijzigen
       change_username: Gebruikersnaam wijzigen
       delete_account: Account verwijderen
@@ -21,11 +27,20 @@ nl:
   activerecord:
     attributes:
       user:
+        app_password: "App-wachtwoord"
+        app_password_confirmation: "App-wachtwoord bevestigen"
         group_stories: Artikelen per feed groeperen
         stories_order: Volgorde van artikelen
       user/stories_order:
         asc: Oudste eerst
         desc: Nieuwste eerst
+  app_passwords:
+    destroy:
+      success: "App-wachtwoord uitgeschakeld"
+    update:
+      blank: "App-wachtwoord mag niet leeg zijn"
+      failure: "Kan app-wachtwoord niet bijwerken: %{errors}"
+      success: "App-wachtwoord bijgewerkt"
   archive:
     next: Volgende
     of: van

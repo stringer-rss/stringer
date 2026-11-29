@@ -8,6 +8,12 @@ tr:
       title: Hesabi sil
       warning: Bu islem %{username} hesabini tum beslemeleri ve hikayeleriyle birlikte kalici olarak siler. Geri alinamaz.
     show:
+      app_password:
+        title: "Uygulama parolasi"
+        description: "Reeder veya RSS Guard gibi Google Reader API kullanan uygulamalar icin ayri bir parola. Uygulamaya ana parolaniz yerine kullanici adinizi ve bu parolayi girin."
+        server_url: "Uygulamalar icin sunucu adresi: %{url}"
+        submit: "Uygulama parolasi belirle"
+        turn_off: "Uygulama parolasini kapat"
       change_password: Sifreyi degistir
       change_username: Kullanici adini degistir
       delete_account: Hesabi sil
@@ -21,11 +27,20 @@ tr:
   activerecord:
     attributes:
       user:
+        app_password: "Uygulama parolasi"
+        app_password_confirmation: "Uygulama parolasini onayla"
         group_stories: Hikayeleri beslemeye gore grupla
         stories_order: Hikaye sirasi
       user/stories_order:
         asc: Once en eski
         desc: Once en yeni
+  app_passwords:
+    destroy:
+      success: "Uygulama parolasi kapatildi"
+    update:
+      blank: "Uygulama parolasi bos olamaz"
+      failure: "Uygulama parolasi guncellenemedi: %{errors}"
+      success: "Uygulama parolasi guncellendi"
   archive:
     next: Ileri
     of: "/"

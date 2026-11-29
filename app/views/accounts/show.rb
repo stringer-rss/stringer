@@ -16,6 +16,7 @@ class Views::Accounts::Show < Views::Base
     stories_feed_form
     username_form
     password_form
+    render(Components::AppPasswordForm.new(user:))
     delete_account
   end
 

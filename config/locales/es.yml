@@ -8,6 +8,12 @@ es:
       title: Eliminar cuenta
       warning: Esto eliminará para siempre la cuenta de %{username}, junto con todos sus feeds e historias. No se puede deshacer.
     show:
+      app_password:
+        title: "Contraseña de aplicaciones"
+        description: "Una contraseña aparte para aplicaciones que usan la API de Google Reader, como Reeder o RSS Guard. Introduce en la aplicación tu nombre de usuario y esta contraseña en lugar de tu contraseña principal."
+        server_url: "URL del servidor para aplicaciones: %{url}"
+        submit: "Establecer contraseña de aplicaciones"
+        turn_off: "Desactivar contraseña de aplicaciones"
       change_password: Cambiar contraseña
       change_username: Cambiar nombre de usuario
       delete_account: Eliminar cuenta
@@ -21,11 +27,20 @@ es:
   activerecord:
     attributes:
       user:
+        app_password: "Contraseña de aplicaciones"
+        app_password_confirmation: "Confirmar contraseña de aplicaciones"
         group_stories: Agrupar historias por feed
         stories_order: Orden de las historias
       user/stories_order:
         asc: Más antiguas primero
         desc: Más recientes primero
+  app_passwords:
+    destroy:
+      success: "Contraseña de aplicaciones desactivada"
+    update:
+      blank: "La contraseña de aplicaciones no puede estar vacía"
+      failure: "No se pudo actualizar la contraseña de aplicaciones: %{errors}"
+      success: "Contraseña de aplicaciones actualizada"
   archive:
     next: Siguiente
     of: de

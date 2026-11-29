@@ -8,6 +8,12 @@ eo:
       title: Forigi konton
       warning: Tio definitive forigos la konton de %{username}, kune kun ĉiuj ĝiaj fluoj kaj rakontoj. Ĉi tio ne estas malfarebla.
     show:
+      app_password:
+        title: "Aplikaĵa pasvorto"
+        description: "Aparta pasvorto por aplikaĵoj, kiuj uzas la Google Reader API, ekzemple Reeder aŭ RSS Guard. Enigu en la aplikaĵon vian uzantnomon kaj ĉi tiun pasvorton anstataŭ via ĉefa pasvorto."
+        server_url: "Servila URL por aplikaĵoj: %{url}"
+        submit: "Agordi aplikaĵan pasvorton"
+        turn_off: "Malŝalti aplikaĵan pasvorton"
       change_password: Ŝanĝi pasvorton
       change_username: Ŝanĝi uzantnomon
       delete_account: Forigi konton
@@ -21,11 +27,20 @@ eo:
   activerecord:
     attributes:
       user:
+        app_password: "Aplikaĵa pasvorto"
+        app_password_confirmation: "Konfirmu aplikaĵan pasvorton"
         group_stories: Grupigi rakontojn laŭ fluo
         stories_order: Ordo de rakontoj
       user/stories_order:
         asc: Plej malnovaj unue
         desc: Plej novaj unue
+  app_passwords:
+    destroy:
+      success: "Aplikaĵa pasvorto malŝaltita"
+    update:
+      blank: "Aplikaĵa pasvorto ne povas esti malplena"
+      failure: "Ne eblis ĝisdatigi la aplikaĵan pasvorton: %{errors}"
+      success: "Aplikaĵa pasvorto ĝisdatigita"
   archive:
     next: Sekva
     of: de

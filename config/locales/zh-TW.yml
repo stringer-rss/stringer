@@ -8,6 +8,12 @@ zh-TW:
       title: 刪除帳戶
       warning: 這將永久刪除 %{username} 的帳戶，以及它的所有訂閱和文章。此操作無法復原。
     show:
+      app_password:
+        title: "應用程式密碼"
+        description: "供使用 Google Reader API 的應用程式（如 Reeder 或 RSS Guard）使用的獨立密碼。請在應用程式中輸入你的使用者名稱和這個密碼，而不是你的主要密碼。"
+        server_url: "應用程式使用的伺服器網址：%{url}"
+        submit: "設定應用程式密碼"
+        turn_off: "關閉應用程式密碼"
       change_password: 變更密碼
       change_username: 變更使用者名稱
       delete_account: 刪除帳戶
@@ -20,6 +26,13 @@ zh-TW:
     update:
       success: 帳戶已更新
       failure: '無法更新帳戶：%{errors}'
+  app_passwords:
+    destroy:
+      success: "應用程式密碼已關閉"
+    update:
+      blank: "應用程式密碼不能為空"
+      failure: "無法更新應用程式密碼：%{errors}"
+      success: "應用程式密碼已更新"
   archive:
     next: 下一頁
     of: 之
@@ -228,6 +241,8 @@ zh-TW:
   activerecord:
     attributes:
       user:
+        app_password: "應用程式密碼"
+        app_password_confirmation: "確認應用程式密碼"
         group_stories: "依來源分組文章"
         stories_order: "文章排序方式"
       user/stories_order:

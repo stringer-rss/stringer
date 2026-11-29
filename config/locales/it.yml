@@ -8,6 +8,12 @@ it:
       title: Elimina account
       warning: Questo eliminerà definitivamente l'account di %{username}, insieme a tutti i suoi feed e storie. L'operazione non può essere annullata.
     show:
+      app_password:
+        title: "Password per le app"
+        description: "Una password separata per le app che usano l'API di Google Reader, come Reeder o RSS Guard. Inserisci nell'app il tuo nome utente e questa password invece della password principale."
+        server_url: "URL del server per le app: %{url}"
+        submit: "Imposta password per le app"
+        turn_off: "Disattiva password per le app"
       change_password: Cambia password
       change_username: Cambia nome utente
       delete_account: Elimina account
@@ -21,11 +27,20 @@ it:
   activerecord:
     attributes:
       user:
+        app_password: "Password per le app"
+        app_password_confirmation: "Conferma password per le app"
         group_stories: Raggruppa le storie per feed
         stories_order: Ordine delle storie
       user/stories_order:
         asc: Prima le meno recenti
         desc: Prima le più recenti
+  app_passwords:
+    destroy:
+      success: "Password per le app disattivata"
+    update:
+      blank: "La password per le app non può essere vuota"
+      failure: "Impossibile aggiornare la password per le app: %{errors}"
+      success: "Password per le app aggiornata"
   archive:
     next: Successivo
     of: di

@@ -11,6 +11,31 @@ RSpec.describe AccountsController do
         .and have_field("Username", with: default_user.username)
         .and have_link("Delete account", href: remove_account_path)
     end
+
+    it "shows the server URL for Google Reader apps" do
+      login_as(default_user)
+
+      get(account_path)
+
+      expect(rendered)
+        .to have_text("Server URL for apps: http://www.example.com/greader")
+    end
+
+    it "hides the turn off button when there's no app password" do
+      login_as(default_user)
+
+      get(account_path)
+
+      expect(rendered).to have_no_button("Turn off app password")
+    end
+
+    it "shows the turn off button when there's an app password" do
+      login_as(create(:user, app_password: "app-secret"))
+
+      get(account_path)
+
+      expect(rendered).to have_button("Turn off app password")
+    end
   end
 
   describe "#update" do

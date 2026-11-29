@@ -1,6 +1,46 @@
 # frozen_string_literal: true
 
 RSpec.describe User do
+  describe "#update_google_reader_token" do
+    it "sets a token when the app password is set" do
+      user = create(:user)
+
+      user.update!(app_password: "app-secret")
+
+      expect(user.google_reader_token).to match(/\A\h{64}\z/)
+    end
+
+    it "changes the token when the app password changes" do
+      user = create(:user, app_password: "app-secret")
+
+      expect { user.update!(app_password: "new-app-secret") }
+        .to change(user, :google_reader_token)
+    end
+
+    it "clears the token when the app password is removed" do
+      user = create(:user, app_password: "app-secret")
+
+      user.update!(app_password: nil)
+
+      expect(user.google_reader_token).to be_nil
+    end
+
+    it "keeps the token when other fields change" do
+      user = create(:user, app_password: "app-secret")
+
+      expect { user.update!(stories_order: "asc") }
+        .not_to change(user, :google_reader_token)
+    end
+  end
+
+  describe "app password validation" do
+    it "requires the confirmation to match" do
+      user = build(:user, app_password: "a", app_password_confirmation: "b")
+
+      expect(user).not_to be_valid
+    end
+  end
+
   describe "#update_api_key" do
     it "updates the api key when the username changed" do
       user = create(:user, username: "stringer", password: "super-secret")
