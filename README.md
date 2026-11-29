@@ -53,6 +53,26 @@ Target: your-heroku-instance.herokuapp.com
 
 Wait a few minutes for changes to propagate.
 
+### Google Reader API
+
+Stringer supports the Google Reader API, which apps like Reeder, NetNewsWire and RSS Guard can use to sync. Apps can read stories, mark them read, unread or starred, add, remove and rename feeds, and manage folders (Stringer's groups).
+
+First, set an app password on your account page. Apps log in with it instead of your main password, so your main password never goes to them. Changing the app password logs out every app, and turning it off disables the API.
+
+Then add a Google Reader account in your app with these settings:
+
+```
+Server: {path-to-stringer}/greader (e.g. http://reader.example.com/greader)
+
+Username: {your-stringer-username}
+Password: {your-app-password}
+```
+
+The account page shows the exact server URL. Some apps name the account type differently:
+
+- **RSS Guard:** choose "Google Reader API", then "Other services". Its "FreshRSS" option adds `/api/greader.php` to the URL, which Stringer doesn't use.
+- **NetNewsWire:** choose "FreshRSS" and enter the server URL above.
+
 ### Fever API
 
 Stringer implements a clone of [Fever's API](http://www.feedafever.com/api) so it can be used with any mobile client that supports Fever.
@@ -64,7 +84,7 @@ Use the following settings:
 ```
 Server: {path-to-stringer}/fever (e.g. http://reader.example.com/fever)
 
-Email: stringer (case-sensitive)
+Email: {your-stringer-username} (case-sensitive)
 Password: {your-stringer-password}
 ```
 
