@@ -20,9 +20,9 @@ the date the change landed on `main`.
   ([#512](https://github.com/stringer-rss/stringer/issues/512)). Set an app
   password on your account page, then add a "Google Reader API" account in
   the app with the server URL shown there (`https://your-server/greader`),
-  your username and the app password. Apps can read stories and mark them
-  read, unread or starred. Adding and removing feeds from apps isn't
-  supported yet.
+  your username and the app password. Apps can read stories, mark them read,
+  unread or starred, add, remove and rename feeds, and manage folders, which
+  are Stringer's groups.
 
 ### Changes
 

@@ -36,6 +36,12 @@ Rails.application.routes.draw do
           as: :stream_contents
       post "edit-tag", action: :edit_tag
       post "mark-all-as-read", action: :mark_all_as_read
+      post "subscription/quickadd", action: :quick_add, as: :quick_add
+      post "subscription/edit",
+           action: :subscription_edit,
+           as: :subscription_edit
+      post "rename-tag", action: :rename_tag, as: :rename_tag
+      post "disable-tag", action: :disable_tag, as: :disable_tag
     end
   end
 
