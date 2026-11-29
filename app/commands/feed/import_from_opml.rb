@@ -24,7 +24,7 @@ module Feed::ImportFromOpml
     def find_or_create_group(group_name, user)
       return if group_name == "Ungrouped"
 
-      user.groups.create_or_find_by(name: group_name)
+      GroupRepository.find_or_create(user, group_name)
     end
 
     def create_feed(parsed_feed, group, user)

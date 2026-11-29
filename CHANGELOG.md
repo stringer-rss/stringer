@@ -9,6 +9,14 @@ the date the change landed on `main`.
 
 - **Dark mode.** Stringer now follows your system's light or dark setting.
 
+### Fixes
+
+- **OPML import keeps existing groups.** Importing an OPML file with a group
+  that already existed in Stringer, such as re-importing a backup, removed
+  that group's feeds from it and left new feeds ungrouped. Feeds now go into
+  the existing group. If an earlier import ungrouped your feeds, importing
+  the file again puts them back.
+
 ## 2026-11-28
 
 ### Breaking changes

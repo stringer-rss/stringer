@@ -104,6 +104,24 @@ RSpec.describe Feed::ImportFromOpml do
     end
   end
 
+  context "when the groups already exist" do
+    it "keeps existing feeds in their group" do
+      group = create(:group, name: "Football News")
+      feed = create_feed(tmw_football.merge(group:))
+
+      expect { described_class.call(read_subscriptions, user: default_user) }
+        .not_to change_record(feed, :group_id).from(group.id)
+    end
+
+    it "puts new feeds in the existing group" do
+      group = create(:group, name: "Football News")
+
+      described_class.call(read_subscriptions, user: default_user)
+
+      expect(find_feed(tmw_football).sole.group).to eq(group)
+    end
+  end
+
   context "creates new feeds with groups" do
     it "creates groups" do
       described_class.call(read_subscriptions, user: default_user)
