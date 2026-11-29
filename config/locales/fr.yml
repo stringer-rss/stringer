@@ -121,6 +121,8 @@ fr:
       add_feed: Ajouter un flux
       archived_stories: Articles archivés
       mark_all: Tout marquer comme lu
+      mark_all_cancel: Annuler
+      mark_all_confirm: Marquer tous les articles comme lus ?
       refresh: Rafraîchir
       starred_stories: Articles favoris
       view_feeds: Voir vos flux

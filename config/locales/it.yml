@@ -121,6 +121,8 @@ it:
       add_feed: Aggiungi un feed
       archived_stories: Storie archiviate
       mark_all: Segna tutte come lette
+      mark_all_cancel: Annulla
+      mark_all_confirm: Segnare tutti gli articoli come letti?
       refresh: Aggiorna
       starred_stories: Storie preferite
       view_feeds: Mostra i feed

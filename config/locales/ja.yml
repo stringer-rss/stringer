@@ -121,6 +121,8 @@ ja:
       add_feed: フィードを追加する
       archived_stories: アーカイブ
       mark_all: すべて既読にする
+      mark_all_cancel: キャンセル
+      mark_all_confirm: すべての記事を既読にしますか？
       refresh: リフレッシュ
       starred_stories: スター付きストーリー
       view_feeds: フィード一覧

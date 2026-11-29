@@ -29,6 +29,7 @@ RSpec.describe "feeds/show" do
     create_and_visit_feed(story_title: "My Story")
 
     find_by_id("mark-all").click
+    confirm_mark_all
 
     expect(page).to have_text("You've reached RSS Zero")
   end
@@ -48,6 +49,7 @@ RSpec.describe "feeds/show" do
     create_and_visit_feed(story_title: "My Story")
 
     send_keys("A")
+    confirm_mark_all
 
     expect(page).to have_text("You've reached RSS Zero")
   end
@@ -104,6 +106,7 @@ RSpec.describe "feeds/show" do
     create_and_visit_feed(story_title: "Feed Story")
 
     find_by_id("mark-all").click
+    confirm_mark_all
     visit(news_path)
 
     expect(page).to have_text("Other Story")

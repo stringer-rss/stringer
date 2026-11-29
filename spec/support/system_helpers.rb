@@ -7,4 +7,8 @@ module SystemHelpers
     fill_in("Password", with: user.password)
     click_on("Login")
   end
+
+  def confirm_mark_all
+    within("#mark-all-modal") { click_on("Mark all as read") }
+  end
 end

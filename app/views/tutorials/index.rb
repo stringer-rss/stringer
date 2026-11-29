@@ -26,9 +26,7 @@ class Views::Tutorials::Index < Views::Base
   def view_template
     instructions
 
-    div(id: "action-bar") do
-      render(Components::TutorialActionBar.new(stories:))
-    end
+    div(id: "action-bar") { render(Components::TutorialActionBar.new) }
 
     div(data: stories_data) do
       render(Components::StoryList.new(stories:, title: site_title))

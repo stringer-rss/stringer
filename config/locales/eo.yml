@@ -121,6 +121,8 @@ eo:
       add_feed: Aldoni fluo
       archived_stories: Arĥivitaj rakontoj
       mark_all: Marki ĉiu kiel legita
+      mark_all_cancel: Nuligi
+      mark_all_confirm: Ĉu marki ĉiujn artikolojn kiel legitajn?
       refresh: Aktualigi
       starred_stories: Stelitaj rakontoj
       view_feeds: Montri fluojn

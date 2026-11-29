@@ -2,7 +2,7 @@
 
 class Components::SingleFeedActionBar < Components::Base
   ROW_DATA = {
-    controller: "hotkeys mark-all-as-read",
+    controller: "hotkeys",
     action: "keydown@document->hotkeys#handleKeydown"
   }.freeze
 
@@ -34,12 +34,11 @@ class Components::SingleFeedActionBar < Components::Base
     }
   ].freeze
 
-  attr_accessor :feed, :stories
+  attr_accessor :feed
 
-  def initialize(feed:, stories:)
+  def initialize(feed:)
     super()
     self.feed = feed
-    self.stories = stories
   end
 
   def view_template
@@ -70,10 +69,9 @@ class Components::SingleFeedActionBar < Components::Base
 
   def mark_all_button
     title = t("partials.action_bar.mark_all")
-    data = { action: "click->mark-all-as-read#submit", **hotkey("A") }
-    a(class: "btn", id: "mark-all", title:, data:) do
+    data = { **Components::MarkAllAsReadModal::TOGGLE_DATA, **hotkey("A") }
+    a(class: "btn", id: "mark-all", href: "#", title:, data:) do
       i(class: "fa fa-check")
-      render(Components::MarkAllAsReadForm.new(stories:))
     end
   end
 

@@ -141,6 +141,7 @@ RSpec.describe "keyboard shortcuts" do
     create_story_and_visit(title: "My Story")
 
     send_keys("A")
+    confirm_mark_all
 
     expect(page).to have_text("You've reached RSS Zero")
   end

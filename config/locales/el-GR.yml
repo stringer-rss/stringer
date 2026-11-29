@@ -121,6 +121,8 @@ el-GR:
       add_feed: Προσθήκη ιστολογίου
       archived_stories: Αποθηκευμένες ιστοσελίδες
       mark_all: Επισήμανση όλων ως αναγνωσμένα
+      mark_all_cancel: Ακύρωση
+      mark_all_confirm: Επισήμανση όλων των άρθρων ως αναγνωσμένα;
       refresh: Ανανέωση
       starred_stories: Αγαπημένες ειδήσεις
       view_feeds: Εμφάνιση ιστολογίων

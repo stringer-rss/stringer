@@ -121,6 +121,8 @@ nl:
       add_feed: Een feed toevoegen
       archived_stories: Gearchiveerde artikelen
       mark_all: Alles als gelezen markeren
+      mark_all_cancel: Annuleren
+      mark_all_confirm: Alle artikelen als gelezen markeren?
       refresh: Vernieuwen
       starred_stories: Artikelen met ster
       view_feeds: Feeds bekijken

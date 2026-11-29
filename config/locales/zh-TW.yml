@@ -115,6 +115,8 @@ zh-TW:
       add_feed: 新增訂閱
       archived_stories: 已封存的文章
       mark_all: 全部標示為已讀
+      mark_all_cancel: 取消
+      mark_all_confirm: 要將所有文章標示為已讀嗎？
       refresh: 重新整理
       starred_stories: 星號標記的文章
       view_feeds: 檢視訂閱列表
