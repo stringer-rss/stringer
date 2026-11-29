@@ -121,6 +121,8 @@ ru:
       add_feed: Добавить фид канал
       archived_stories: Архив историй
       mark_all: Отметить всё как прочитанное
+      mark_all_cancel: Отмена
+      mark_all_confirm: Отметить все статьи как прочитанные?
       refresh: Обновить
       starred_stories: Избранные истории
       view_feeds: Посмотреть фид каналы

@@ -15,11 +15,8 @@ class Views::Feeds::Show < Views::Base
   def unread_count = unread_stories.count
 
   def view_template
-    div(id: "action-bar") do
-      render(
-        Components::SingleFeedActionBar.new(feed:, stories: unread_stories)
-      )
-    end
+    div(id: "action-bar") { render(Components::SingleFeedActionBar.new(feed:)) }
+    render(Components::MarkAllAsReadModal.new(stories: unread_stories))
 
     div(id: "feed-title") { feed.name }
 

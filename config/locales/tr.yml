@@ -121,6 +121,8 @@ tr:
       add_feed: Besleme Ekle
       archived_stories: Arsivlenen hikayeler
       mark_all: Hepsini okunmus olarak isaretle
+      mark_all_cancel: Iptal
+      mark_all_confirm: Tum haberler okunmus olarak isaretlensin mi?
       refresh: Yenile
       starred_stories: Yildizli hikayeler
       view_feeds: Beslemeleri Goruntule

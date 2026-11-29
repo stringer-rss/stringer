@@ -121,6 +121,8 @@ he:
       add_feed: הוסף פיד
       archived_stories: סיפורים ישנים
       mark_all: סמן הכל כנקרא
+      mark_all_cancel: ביטול
+      mark_all_confirm: לסמן את כל הכתבות כנקראו?
       refresh: רענון
       starred_stories: סיפורים מסומנים בכוכב
       view_feeds: בדוק את הפיד

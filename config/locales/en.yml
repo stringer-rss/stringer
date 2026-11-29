@@ -119,6 +119,8 @@ en:
       add_feed: Add a feed
       archived_stories: Archived stories
       mark_all: Mark all as read
+      mark_all_cancel: Cancel
+      mark_all_confirm: Mark all stories as read?
       refresh: Refresh
       starred_stories: Starred stories
       view_feeds: View feeds

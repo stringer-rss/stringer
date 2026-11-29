@@ -13,9 +13,8 @@ class Views::Stories::Index < Views::Base
   def unread_count = stories.count
 
   def view_template
-    div(id: "action-bar") do
-      render(Components::StoriesActionBar.new(stories:))
-    end
+    div(id: "action-bar") { render(Components::StoriesActionBar.new) }
+    render(Components::MarkAllAsReadModal.new(stories:))
 
     if stories.empty?
       render(Components::Zen.new)

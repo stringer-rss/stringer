@@ -121,6 +121,8 @@ zh-CN:
       add_feed: 添加新订阅
       archived_stories: 已读故事
       mark_all: 全部标为已读
+      mark_all_cancel: 取消
+      mark_all_confirm: 要将所有文章标为已读吗？
       refresh: 刷新
       starred_stories: 加星标的故事
       view_feeds: 查看订阅列表

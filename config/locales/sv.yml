@@ -121,6 +121,8 @@ sv:
       add_feed: Lägg till en feed
       archived_stories: Arkiverade berättelser
       mark_all: Markera alla som lästa
+      mark_all_cancel: Avbryt
+      mark_all_confirm: Markera alla artiklar som lästa?
       refresh: Uppdatera
       starred_stories: Stjärnmärkta berättelser
       view_feeds: Visa feeds

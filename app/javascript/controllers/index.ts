@@ -12,9 +12,6 @@ application.register("dialog", DialogController);
 import HotkeysController from "./hotkeys_controller";
 application.register("hotkeys", HotkeysController);
 
-import MarkAllAsReadController from "./mark_all_as_read_controller";
-application.register("mark-all-as-read", MarkAllAsReadController);
-
 import StoryController from "./story_controller";
 application.register("story", StoryController);
 

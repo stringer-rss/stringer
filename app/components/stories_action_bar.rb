@@ -2,7 +2,7 @@
 
 class Components::StoriesActionBar < Components::Base
   NAV_DATA = {
-    controller: "hotkeys mark-all-as-read",
+    controller: "hotkeys",
     action: "keydown@document->hotkeys#handleKeydown"
   }.freeze
 
@@ -35,13 +35,6 @@ class Components::StoriesActionBar < Components::Base
     }
   ].freeze
 
-  attr_accessor :stories
-
-  def initialize(stories:)
-    super()
-    self.stories = stories
-  end
-
   def view_template
     nav(data: NAV_DATA) do
       div do
@@ -58,10 +51,9 @@ class Components::StoriesActionBar < Components::Base
 
   def mark_all_button
     title = t("partials.action_bar.mark_all")
-    data = { action: "click->mark-all-as-read#submit", **hotkey("A") }
+    data = { **Components::MarkAllAsReadModal::TOGGLE_DATA, **hotkey("A") }
     button(class: "btn", id: "mark-all", title:, aria_label: title, data:) do
       i(class: "fa fa-check")
-      render(Components::MarkAllAsReadForm.new(stories:))
     end
   end
 

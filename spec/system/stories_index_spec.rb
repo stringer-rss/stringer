@@ -24,9 +24,23 @@ RSpec.describe "stories/index" do
     login_as(default_user)
     visit news_path
 
-    click_on "Mark all as read"
+    find_by_id("mark-all").click
+    confirm_mark_all
 
     expect(page).to have_text("You've reached RSS Zero")
+  end
+
+  it "keeps stories unread when mark all is cancelled" do
+    create(:story, title: "My Story")
+    login_as(default_user)
+    visit news_path
+
+    find_by_id("mark-all").click
+    # Bootstrap ignores Cancel until the modal has faded in and taken focus.
+    find("#mark-all-modal:focus")
+    within("#mark-all-modal") { click_on("Cancel") }
+
+    expect(page).to have_no_css("#mark-all-modal")
   end
 
   it "refreshes the page" do
