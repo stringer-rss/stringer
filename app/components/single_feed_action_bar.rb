@@ -1,7 +1,7 @@
 # frozen_string_literal: true
 
 class Components::SingleFeedActionBar < Components::Base
-  ROW_DATA = {
+  NAV_DATA = {
     controller: "hotkeys",
     action: "keydown@document->hotkeys#handleKeydown"
   }.freeze
@@ -42,11 +42,9 @@ class Components::SingleFeedActionBar < Components::Base
   end
 
   def view_template
-    div(class: "row", data: ROW_DATA) do
-      div(class: "float-start") { left_buttons }
-      div(class: "float-end") do
-        PRIMARY_BUTTONS.each { |button| primary_button(**button) }
-      end
+    nav(data: NAV_DATA) do
+      div { left_buttons }
+      div { PRIMARY_BUTTONS.each { |button| primary_button(**button) } }
     end
   end
 

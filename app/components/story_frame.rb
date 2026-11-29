@@ -36,12 +36,12 @@ class Components::StoryFrame < Components::Base
 
   def preview
     data = { action: PREVIEW_ACTIONS }
-    div(class: "row story-preview", data:) do
-      div(class: "col-md-3") do
+    div(class: "story-preview", data:) do
+      div(class: "story-preview-source") do
         render(Components::StoryStar.new(story:, placement: :preview))
         p(class: "blog-title") { story.source }
       end
-      div(class: "col-md-9") { details }
+      div(class: "story-preview-details") { details }
     end
   end
 

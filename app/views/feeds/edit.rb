@@ -59,7 +59,7 @@ class Views::Feeds::Edit < Views::Base
   end
 
   def group_field
-    div do
+    div(class: "setup-field") do
       input(type: "text", class: "form-control", tabindex: "-1")
       group_select
       label(id: "group_id-label", class: "field-label", for: "group_id") do

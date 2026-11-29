@@ -79,7 +79,7 @@ class Components::FeedItem < Components::Base
   end
 
   def delete_button
-    options = { method: :delete, class: "remove-feed btn-link" }
+    options = { method: :delete, class: "remove-feed" }
     button_to("/feeds/#{feed.id}", **options, aria: { label: "Delete" }) do
       a(class: "fa fa-times")
     end
