@@ -81,7 +81,7 @@ pre {
 }
 
 code {
-  color: #d63384;
+  color: var(--color-code);
   overflow-wrap: break-word;
 }
 
