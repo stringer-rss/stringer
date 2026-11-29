@@ -1,31 +1,39 @@
 /*
  * Color variables, named for what each color is for rather than how it
- * looks, so a dark theme can swap the values without renaming anything.
+ * looks. Each holds a light and a dark value; `color-scheme` picks one,
+ * following the system setting. Use these rather than
+ * `prefers-color-scheme` media queries, so that setting `color-scheme`
+ * on the page can force one theme.
  */
 
 :root {
-  --color-bg: #faf2e5;
-  --color-surface: #fff;
-  --color-text: #484948;
-  --color-text-hover: #7f8281;
-  --color-text-faint: #c5c5c5;
-  --color-border: #e5e5e5;
+  color-scheme: light dark;
+
+  --color-bg: light-dark(#faf2e5, #1f1b16);
+  --color-surface: light-dark(#fff, #2b2620);
+  --color-text: light-dark(#484948, #e6dfd3);
+  --color-text-hover: light-dark(#7f8281, #a8a29a);
+  --color-text-faint: light-dark(#c5c5c5, #6b655d);
+  --color-border: light-dark(#e5e5e5, #403a32);
+  --color-frame: light-dark(#484948, #57514a);
+  --color-button: light-dark(#484948, #57514a);
+  --color-button-hover: light-dark(#7f8281, #6f6960);
   --color-link: #1abc9c;
   --color-link-hover: #2ecc71;
   --color-accent: #f67100;
   --color-accent-hover: #f59745;
   --color-on-accent: #fff;
-  --color-code: #d63384;
+  --color-code: light-dark(#d63384, #e685b5);
   --color-success: #2ecc71;
-  --color-success-text: #0a3622;
-  --color-success-bg: #d1e7dd;
-  --color-success-border: #a3cfbb;
+  --color-success-text: light-dark(#0a3622, #75b798);
+  --color-success-bg: light-dark(#d1e7dd, #051b11);
+  --color-success-border: light-dark(#a3cfbb, #0f5132);
   --color-warning: #f1c40f;
   --color-danger: #e74c3c;
   --color-danger-dark: #c0392b;
-  --color-danger-text: #58151c;
-  --color-danger-bg: #f8d7da;
-  --color-danger-border: #f1aeb5;
+  --color-danger-text: light-dark(#58151c, #ea868f);
+  --color-danger-bg: light-dark(#f8d7da, #2c0b0e);
+  --color-danger-border: light-dark(#f1aeb5, #842029);
   --color-shadow: #000;
   --color-backdrop: rgb(0 0 0 / 50%);
 }

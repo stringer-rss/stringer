@@ -3,6 +3,12 @@
 Changes that matter to people running Stringer, newest first. Each heading is
 the date the change landed on `main`.
 
+## 2026-11-29
+
+### New features
+
+- **Dark mode.** Stringer now follows your system's light or dark setting.
+
 ## 2026-11-28
 
 ### Breaking changes
