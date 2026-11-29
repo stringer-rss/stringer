@@ -76,6 +76,38 @@ class StoryRepository
     unread.where(Story.arel_table[:id].gt(since_id))
   end
 
+  # Stories for the Google Reader API. `fetched` is a range of times compared
+  # against when Stringer fetched each story, so a sync that asks for anything
+  # newer than its last run doesn't miss old posts fetched since.
+  def self.stream(group_id: nil, fetched: nil, **conditions)
+    stories = Story.where(conditions)
+    stories = stories.where(created_at: fetched) if fetched
+    return stories unless group_id
+
+    stories.where(feed_id: Feed.where(group_id:).select(:id))
+  end
+
+  # One page of stories in id order, which is the order Stringer fetched them.
+  # `after_id` is the previous page's last story, which stays a stable place
+  # to continue from as new stories arrive.
+  def self.page_by_id(stories, order:, after_id:, limit:)
+    stories = stories.order(id: order).limit(limit)
+    return stories unless after_id
+
+    id = Story.arel_table[:id]
+    stories.where(order == :asc ? id.gt(after_id) : id.lt(after_id))
+  end
+
+  # [feed_id, unread count, newest fetch time] for each feed with unread
+  # stories.
+  def self.unread_counts_by_feed(stories)
+    stories.unread.group(:feed_id).pluck(
+      :feed_id,
+      Arel.sql("count(*)"),
+      Arel.sql("max(stories.created_at)")
+    )
+  end
+
   def self.feed(feed_id)
     Story.where(feed_id:).order(published: :desc).includes(:feed)
   end

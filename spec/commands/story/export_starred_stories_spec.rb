@@ -56,7 +56,7 @@ RSpec.describe ExportStarredStories do
   end
 
   it "marks unread stories as starred only" do
-    categories = item_for(build(:story))["categories"]
+    categories = item_for(build(:story, :starred))["categories"]
 
     expect(categories).to eq(["user/-/state/com.google/starred"])
   end

@@ -20,6 +20,21 @@ Rails.application.routes.draw do
       to: "google_reader#client_login",
       as: :client_login
     )
+
+    scope "reader/api/0", controller: :google_reader, format: false do
+      match "token", action: :token, via: [:get, :post]
+      get "user-info", action: :user_info
+      get "subscription/list", action: :subscription_list
+      get "tag/list", action: :tag_list
+      get "unread-count", action: :unread_count
+      get "stream/items/ids", action: :stream_item_ids
+      match "stream/items/contents",
+            action: :stream_item_contents,
+            via: [:get, :post]
+      get "stream/contents(/*stream)",
+          action: :stream_contents,
+          as: :stream_contents
+    end
   end
 
   get "/", to: "stories#index"
