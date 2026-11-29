@@ -1,9 +1,11 @@
 # frozen_string_literal: true
 
 # Google Reader API for third-party apps. Apps log in with the username and
-# app password, then send the returned token with each request in an
-# "Authorization: GoogleLogin auth=<token>" header.
+# app password, then send the returned token with each request (see
+# GoogleReaderRequests).
 class GoogleReaderController < ApplicationController
+  include GoogleReaderRequests
+
   skip_before_action :complete_setup
   skip_before_action :authenticate_user, only: [:client_login]
   skip_forgery_protection
@@ -86,33 +88,38 @@ class GoogleReaderController < ApplicationController
     render(plain: "OK")
   end
 
+  def quick_add
+    added = GoogleReaderAPI::QuickAdd.call(params[:quickadd], authorization)
+
+    render(json: added)
+  end
+
+  def subscription_edit
+    edited = GoogleReaderAPI::SubscriptionEdit.call(
+      params,
+      repeated_param("s"),
+      authorization
+    )
+
+    render_ok_or_bad_request(edited)
+  end
+
+  def rename_tag
+    renamed =
+      GoogleReaderAPI::RenameTag.call(params[:s], params[:dest], authorization)
+
+    render_ok_or_bad_request(renamed)
+  end
+
+  def disable_tag
+    disabled = GoogleReaderAPI::DisableTag.call(params[:s], authorization)
+
+    render_ok_or_bad_request(disabled)
+  end
+
   private
-
-  def authenticate_user
-    return if current_user
-
-    render(plain: "Unauthorized\n", status: :unauthorized)
-  end
-
-  def current_user
-    return @current_user if defined?(@current_user)
-
-    @current_user = UserRepository.fetch_by_google_reader_token(header_token)
-  end
-
-  def header_token
-    request.authorization.to_s[/\AGoogleLogin auth=(\S+)\z/, 1]
-  end
 
   def item_ids
     repeated_param("i")
-  end
-
-  # Apps repeat some params once per value (i=1&i=2), which Rails' params
-  # would collapse to the last one, so read them from the raw query and body.
-  def repeated_param(name)
-    [request.query_string, request.raw_post].flat_map do |query|
-      Array(Rack::Utils.parse_query(query)[name])
-    end
   end
 end

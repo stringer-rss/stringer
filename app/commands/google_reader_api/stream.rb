@@ -16,44 +16,56 @@ module GoogleReaderAPI::Stream
     READ => { is_read: true }
   }.freeze
 
-  class << self
-    def feed_id(feed) = "feed/#{feed.id}"
+  def self.feed_id(feed) = "feed/#{feed.id}"
 
-    def label(group) = "#{LABEL_PREFIX}#{group.name}"
+  def self.label(group) = "#{LABEL_PREFIX}#{group.name}"
 
-    # The filters for a stream, or nil when Stringer has no such stream.
-    def filters(stream_id, authorization)
-      stream_id = normalize(stream_id)
+  # The filters for a stream, or nil when Stringer has no such stream.
+  def self.filters(stream_id, authorization)
+    stream_id = normalize(stream_id)
 
-      if STATES.key?(stream_id)
-        STATES[stream_id]
-      elsif (feed_id = stream_id[%r{\Afeed/(\d+)\z}, 1])
-        { feed_id: Integer(feed_id) }
-      elsif stream_id.start_with?(LABEL_PREFIX)
-        group_filters(stream_id.delete_prefix(LABEL_PREFIX), authorization)
-      end
-    end
-
-    # The filters that leave out a stream's stories, as used by the "xt"
-    # param. Only read and starred can be left out.
-    def exclude_filters(stream_id)
-      case normalize(stream_id)
-      when READ then { is_read: false }
-      when STARRED then { is_starred: false }
-      else {}
-      end
-    end
-
-    # Apps may send the user's id in place of "-", as in "user/1/label/Tech".
-    def normalize(stream_id)
-      stream_id.to_s.sub(%r{\Auser/[^/]+/}, "user/-/")
-    end
-
-    private
-
-    def group_filters(name, authorization)
-      group = authorization.scope(GroupRepository.list).find_by(name:)
+    if STATES.key?(stream_id)
+      STATES[stream_id]
+    elsif (feed_id = stream_id[%r{\Afeed/(\d+)\z}, 1])
+      { feed_id: Integer(feed_id) }
+    elsif stream_id.start_with?(LABEL_PREFIX)
+      group = group(stream_id, authorization)
       { group_id: group.id } if group
     end
+  end
+
+  # The group name in a label stream id, or nil for other streams.
+  def self.label_name(stream_id)
+    stream_id = normalize(stream_id)
+    return unless stream_id.start_with?(LABEL_PREFIX)
+
+    stream_id.delete_prefix(LABEL_PREFIX).presence
+  end
+
+  # The user's group for a label stream id, or nil.
+  def self.group(stream_id, authorization)
+    groups = authorization.scope(GroupRepository.list)
+    name = label_name(stream_id)
+    groups.find_by(name:) if name
+  end
+
+  # The feed ids in "feed/<id>" stream ids, leaving out anything else.
+  def self.feed_ids(stream_ids)
+    stream_ids.grep(%r{\Afeed/(\d+)\z}) { Integer(Regexp.last_match(1), 10) }
+  end
+
+  # The filters that leave out a stream's stories, as used by the "xt"
+  # param. Only read and starred can be left out.
+  def self.exclude_filters(stream_id)
+    case normalize(stream_id)
+    when READ then { is_read: false }
+    when STARRED then { is_starred: false }
+    else {}
+    end
+  end
+
+  # Apps may send the user's id in place of "-", as in "user/1/label/Tech".
+  def self.normalize(stream_id)
+    stream_id.to_s.sub(%r{\Auser/[^/]+/}, "user/-/")
   end
 end

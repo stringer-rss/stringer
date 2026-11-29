@@ -18,6 +18,10 @@ class FeedRepository
     feed.save
   end
 
+  def self.update(feed, attributes)
+    feed.update(attributes)
+  end
+
   def self.update_last_fetched(feed, timestamp)
     return unless valid_timestamp?(timestamp, feed.last_fetched)
 
