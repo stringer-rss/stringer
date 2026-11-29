@@ -3,11 +3,14 @@
 @import "./custom.css";
 
 html, body {
-  height: 100%;
   color: var(--color-text);
 }
 
+/* The page content grows to fill the screen, keeping the footer at the bottom. */
 body {
+  display: flex;
+  flex-direction: column;
+  min-height: 100vh;
   background-color: var(--color-bg);
   overflow-x: hidden;
   font: 14px/1.231 "Lato", sans-serif;
@@ -73,10 +76,6 @@ code {
   margin: 0 auto;
 }
 
-.float-start {
-  float: left !important;
-}
-
 .float-end {
   float: right !important;
 }
@@ -85,25 +84,8 @@ code {
   color: color-mix(in srgb, var(--color-text) 75%, transparent) !important;
 }
 
-.hidden {
-  display: none !important;
-}
-
-/* Wrapper for page content to push down footer */
-#wrap {
-  min-height: 100%;
-  height: auto !important;
-  height: 100%;
-  /* Negative indent footer by it's height */
-  margin: 0 auto -30px;
-}
-
-/* Set the fixed height of the footer here */
-#push, #footer {
-  height: 30px;
-}
-
 #frame {
+  flex-grow: 1;
   border-top: 7px solid var(--color-frame);
 }
 
@@ -112,7 +94,7 @@ code {
   justify-content: space-between;
 }
 
-@media (max-width: 768px) {
+@media (width <= 768px) {
   .footer-content .back-to-work {
     display: none;
   }
@@ -195,18 +177,9 @@ code {
   background-color: var(--color-button-hover);
 }
 
-.btn:focus {
-  outline: 0px !important;
-  -webkit-appearance:none;
-}
-
 #action-bar i {
   color: var(--color-on-accent);
   line-height: 18px;
-}
-
-.no-margin {
-  margin-left: 0px !important;
 }
 
 #action-bar {
@@ -214,7 +187,7 @@ code {
   margin-bottom: 14px;
 }
 
-@media (max-width: 768px) {
+@media (width <= 768px) {
   #action-bar {
     margin-left: 8px;
     margin-right: 8px;
@@ -242,8 +215,6 @@ li.story, li.feed {
   background-color: var(--color-surface);
   border-radius: 5px;
   border: 3px solid var(--color-surface);
-  -webkit-transform: rotate(0);
-  -moz-transform: rotate(0);
   transform: rotate(0);
   color: var(--color-text);
 }
@@ -274,7 +245,7 @@ a.btn, a.btn:hover {
   width: 100%;
 }
 
-@media (width >= 768px) {
+@media (width > 768px) {
   .story-preview-source {
     width: 25%;
   }
@@ -338,10 +309,6 @@ li.story.open .story-lead {
   margin-right: 20px;
   color: inherit;
   cursor: pointer;
-  -webkit-user-select: none;
-  -khtml-user-select: none;
-  -moz-user-select: none;
-  -ms-user-select: none;
   user-select: none;
   background: none;
   border: 0;
@@ -556,7 +523,7 @@ li.feed .feed-last-updated {
   text-align: right;
 }
 
-@media (max-width: 768px) {
+@media (width <= 768px) {
   li.feed .feed-last-updated {
     display: none;
   }
@@ -657,9 +624,6 @@ li.feed .remove-feed a:hover {
   position: absolute;
   right: 13px;
   top: 8px;
-  -webkit-transition: 0.25s;
-  -moz-transition: 0.25s;
-  -o-transition: 0.25s;
   transition: 0.25s;
 }
 
@@ -677,9 +641,6 @@ li.feed .remove-feed a:hover {
   position: absolute;
   left: 13px;
   top: 10px;
-  -webkit-transition: 0.25s;
-  -moz-transition: 0.25s;
-  -o-transition: 0.25s;
   transition: 0.25s;
 }
 
@@ -792,11 +753,7 @@ kbd {
   border: 1px solid var(--color-border);
   font-family: Arial,Helvetica,sans-serif;
   color: var(--color-text);
-  -moz-box-shadow: 0 1px 0px color-mix(in srgb, var(--color-shadow) 20%, transparent),0 0 0 2px var(--color-surface) inset;
-  -webkit-box-shadow: 0 1px 0px color-mix(in srgb, var(--color-shadow) 20%, transparent),0 0 0 2px var(--color-surface) inset;
   box-shadow: 0 1px 0px color-mix(in srgb, var(--color-shadow) 20%, transparent),0 0 0 2px var(--color-surface) inset;
-  -moz-border-radius: 3px;
-  -webkit-border-radius: 3px;
   border-radius: 3px;
   display: inline-block;
   margin: 0 0.1em;
