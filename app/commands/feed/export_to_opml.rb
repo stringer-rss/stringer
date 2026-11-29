@@ -7,7 +7,7 @@ module Feed::ExportToOpml
         Nokogiri::XML::Builder.new do |xml|
           xml.opml(version: "1.0") do
             xml.head { xml.title("Feeds from Stringer") }
-            xml.body { feeds.each { |feed| feed_outline(xml, feed) } }
+            xml.body { body(xml, feeds) }
           end
         end
 
@@ -15,6 +15,21 @@ module Feed::ExportToOpml
     end
 
     private
+
+    def body(xml, feeds)
+      grouped, ungrouped = feeds.partition(&:group)
+
+      groups = grouped.group_by(&:group).sort_by { |group, _| group.name }
+      groups.each { |group, members| group_outline(xml, group, members) }
+
+      ungrouped.each { |feed| feed_outline(xml, feed) }
+    end
+
+    def group_outline(xml, group, feeds)
+      xml.outline(text: group.name, title: group.name) do
+        feeds.each { |feed| feed_outline(xml, feed) }
+      end
+    end
 
     def feed_outline(xml, feed)
       xml.outline(
