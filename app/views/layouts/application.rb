@@ -24,10 +24,7 @@ class Views::Layouts::Application < Components::Base
   private
 
   def page_body(&)
-    div(id: "wrap") do
-      div(id: "frame") { frame(&) }
-      div(id: "push")
-    end
+    div(id: "frame") { frame(&) }
     div(id: "footer") { render(Components::Footer.new) }
   end
 
