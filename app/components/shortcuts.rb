@@ -2,26 +2,32 @@
 
 # The keyboard shortcuts dialog, opened from the footer.
 class Components::Shortcuts < Components::Base
+  ID = "shortcuts"
+  OPEN_ATTRS = { command: "show-modal", commandfor: ID }.freeze
+
+  DIALOG_ATTRS = {
+    id: ID,
+    closedby: "any",
+    aria_labelledby: "#{ID}-title"
+  }.freeze
+
   def view_template
-    div(id: "shortcuts", class: "modal fade", tabindex: "-1", role: "dialog") do
-      div(class: "modal-dialog") do
-        div(class: "modal-content") do
-          modal_header
-          div(class: "modal-body") { ul(class: "shortcut-legend") { keys } }
-        end
-      end
+    dialog(**DIALOG_ATTRS) do
+      modal_header
+      div(class: "dialog-body") { ul(class: "shortcut-legend") { keys } }
     end
   end
 
   private
 
   def modal_header
-    div(class: "modal-header") do
-      h4(id: "myModalLabel") { t("partials.shortcuts.title") }
+    div(class: "dialog-header") do
+      h4(id: "#{ID}-title") { t("partials.shortcuts.title") }
       button(
         type: "button",
         class: "btn-close",
-        data: { bs_dismiss: "modal" },
+        command: "close",
+        commandfor: ID,
         aria_label: "Close"
       )
     end

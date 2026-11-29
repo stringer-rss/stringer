@@ -247,10 +247,6 @@ li.story.open .story-preview {
   white-space: nowrap;
 }
 
-.tooltip {
-  white-space: pre-wrap;
-}
-
 .blog-title, .feed-title {
   text-align: left;
   margin-left: 10px;
@@ -724,8 +720,48 @@ kbd {
 }
 
 
-#shortcuts .modal-body {
+dialog {
+  border: none;
+  border-radius: 6px;
+  padding: 0;
+  width: min(500px, calc(100% - 32px));
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.3);
+}
+
+dialog::backdrop {
+  background: rgba(0, 0, 0, 0.5);
+}
+
+.dialog-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 16px;
+  border-bottom: 1px solid #dee2e6;
+}
+
+.dialog-header h4, .dialog-header h5 {
+  margin: 0;
+}
+
+.dialog-body {
+  padding: 16px;
   max-height: 500px;
+  overflow-y: auto;
+}
+
+.dialog-footer {
+  display: flex;
+  justify-content: flex-end;
+  gap: 8px;
+  padding: 12px 16px;
+}
+
+.footer-links button {
+  background: none;
+  border: none;
+  padding: 0;
+  color: #F67100;
 }
 
 ul.shortcut-legend li {

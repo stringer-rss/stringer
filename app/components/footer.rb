@@ -6,13 +6,8 @@ class Components::Footer < Components::Base
     action: "keydown@document->hotkeys#handleKeydown"
   }.freeze
 
-  # The ? key clicks the shortcuts link, through the hotkeys controller above.
-  SHORTCUTS_DATA = {
-    bs_toggle: "modal",
-    bs_target: "#shortcuts",
-    hotkeys_target: "click",
-    hotkey: "?"
-  }.freeze
+  # The ? key clicks the shortcuts button, through the hotkeys controller above.
+  SHORTCUTS_DATA = { hotkeys_target: "click", hotkey: "?" }.freeze
 
   def view_template
     div(class: "container") do
@@ -48,9 +43,12 @@ class Components::Footer < Components::Base
 
   def shortcuts_link
     li do
-      a(href: "#shortcuts", data: SHORTCUTS_DATA, aria_label: "shortcuts") do
-        i(aria_hidden: "true", class: "fa fa-keyboard-o")
-      end
+      button(
+        type: "button",
+        **Components::Shortcuts::OPEN_ATTRS,
+        data: SHORTCUTS_DATA,
+        aria_label: "shortcuts"
+      ) { i(aria_hidden: "true", class: "fa fa-keyboard-o") }
     end
     separator
   end
