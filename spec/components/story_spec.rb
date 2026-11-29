@@ -112,6 +112,15 @@ RSpec.describe Components::Story do
       .and have_css(".story-content video[src='v.mp4']", visible: :all)
   end
 
+  it "keeps YouTube embeds in the body" do
+    src = "https://www.youtube.com/embed/abc"
+    body = %(<iframe src="#{src}"></iframe><iframe src="https://x.com"></iframe>)
+
+    expect(render_story(create(:story, body:)))
+      .to have_css(".story-content iframe", count: 1, visible: :all)
+      .and have_css(".story-content iframe[src='#{src}']", visible: :all)
+  end
+
   it "strips scripts from the body when rendering" do
     body = "<p>Text</p><script>alert(1)</script>"
 
