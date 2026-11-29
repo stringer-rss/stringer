@@ -43,6 +43,8 @@ Assets are bundled with **esbuild**, not Rails' asset pipeline compilation (Prop
 
 Pages are rendered on the server with **Phlex** components (`app/components/`, `app/views/`), and interactive behavior lives in **Stimulus controllers** (`app/javascript/controllers/`). The story list, for example, is `Components::StoryList` plus the `story`, `story-list` and `hotkeys` controllers. Keyboard shortcuts either use Stimulus key filters or the `hotkeys` controller, which clicks a button marked with `data-hotkey`.
 
+CSS is moving to **BEM** class names (`block__element--modifier`), one block per file in `app/assets/stylesheets/components/`, starting with `/** @define block; weak */` so Stylelint checks the names. State classes the JS toggles are modifiers too (`story--open`). Colors come from the variables in `colors.css`, which use `light-dark()` for dark mode.
+
 Turbo Drive is explicitly **disabled** (`session.drive = false` in `app/javascript/application.ts`). Turbo Frames and Streams still work, and forms inside a `<turbo-frame>` are submitted by Turbo.
 
 **Saving goes through forms, not JS requests.** Stimulus controllers only change what's on the page; they don't call the server. Each story's contents sit in a `<turbo-frame>` (`Components::StoryFrame`), and every change to a story is a small form inside it:

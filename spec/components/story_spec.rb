@@ -8,7 +8,7 @@ RSpec.describe Components::Story do
   end
 
   def story_li(story)
-    render_story(story).find("li.story")
+    render_story(story).find(".story")
   end
 
   it "sets the Stimulus controllers on the li" do
@@ -30,7 +30,7 @@ RSpec.describe Components::Story do
 
   it "includes a hidden form for marking the story read" do
     story = create(:story)
-    form = render_story(story).find("form.story-mark-read-form", visible: :all)
+    form = render_story(story).find("form.story__mark-read-form", visible: :all)
 
     expect([form[:action], form["data-story-target"]])
       .to eq(["/stories/#{story.id}/read", "markRead"])
@@ -40,7 +40,7 @@ RSpec.describe Components::Story do
     rendered = render_story(create(:story))
 
     expect(rendered).to have_no_css(
-      "form.story-mark-read-form form",
+      "form.story__mark-read-form form",
       visible: :all
     )
   end
@@ -61,7 +61,7 @@ RSpec.describe Components::Story do
   it "adds the read and keepUnread classes from the story's state" do
     li = story_li(create(:story, :read, keep_unread: true))
 
-    expect(li[:class]).to eq("story read keepUnread")
+    expect(li[:class]).to eq("story story--read story--keep-unread")
   end
 
   it "leaves off the state classes for an unread story" do
@@ -78,38 +78,38 @@ RSpec.describe Components::Story do
   it "separates the headline from the lead with a space" do
     story = create(:story, title: "Headline", body: "Lead")
 
-    expect(render_story(story).find(".story-details").text)
+    expect(render_story(story).find(".story__details").text)
       .to eq("Headline — Lead")
   end
 
   it "escapes the headline" do
     story = create(:story, title: "&lt;b&gt;Bold&lt;/b&gt; &amp; more")
 
-    expect(render_story(story)).to have_no_css(".story-details b")
-      .and have_css(".story-title", text: "<b>Bold</b> & more")
+    expect(render_story(story)).to have_no_css(".story__details b")
+      .and have_css(".story__title", text: "<b>Bold</b> & more")
   end
 
   it "escapes the lead" do
     story = create(:story, body: "&lt;i&gt;x&lt;/i&gt;")
 
-    expect(render_story(story)).to have_no_css(".story-details i")
-      .and have_css(".story-lead", text: "<i>x</i>")
+    expect(render_story(story)).to have_no_css(".story__details i")
+      .and have_css(".story__lead", text: "<i>x</i>")
   end
 
   it "renders the stored title and body as HTML" do
     story = create(:story, title: "<em>Title</em>", body: "<p>Body text</p>")
 
     expect(render_story(story))
-      .to have_css(".story-body h1 a em", text: "Title")
-      .and have_css(".story-body p", text: "Body text")
+      .to have_css(".story__body h1 a em", text: "Title")
+      .and have_css(".story__body p", text: "Body text")
   end
 
   it "keeps feed markup beyond Rails' default allowlist" do
     body = "<table><tr><td>Cell</td></tr></table><video src='v.mp4'></video>"
 
     expect(render_story(create(:story, body:)))
-      .to have_css(".story-content table td", text: "Cell")
-      .and have_css(".story-content video[src='v.mp4']", visible: :all)
+      .to have_css(".story__content table td", text: "Cell")
+      .and have_css(".story__content video[src='v.mp4']", visible: :all)
   end
 
   it "keeps YouTube embeds in the body" do
@@ -117,33 +117,33 @@ RSpec.describe Components::Story do
     body = %(<iframe src="#{src}"></iframe><iframe src="https://x.com"></iframe>)
 
     expect(render_story(create(:story, body:)))
-      .to have_css(".story-content iframe", count: 1, visible: :all)
-      .and have_css(".story-content iframe[src='#{src}']", visible: :all)
+      .to have_css(".story__content iframe", count: 1, visible: :all)
+      .and have_css(".story__content iframe[src='#{src}']", visible: :all)
   end
 
   it "strips scripts from the body when rendering" do
     body = "<p>Text</p><script>alert(1)</script>"
 
     expect(render_story(create(:story, body:)))
-      .to have_no_css(".story-content script", visible: :all)
+      .to have_no_css(".story__content script", visible: :all)
   end
 
   it "links to the permalink as the b and v hotkey target" do
     story = create(:story, permalink: "https://example.com/post")
-    link = render_story(story).find("a.story-permalink")
+    link = render_story(story).find("a.story__permalink")
 
     expect([link[:href], link["data-hotkey"], link["data-story-target"]])
       .to eq(["https://example.com/post", "b v", "permalink"])
   end
 
   it "gives the keep unread button the m hotkey" do
-    button = render_story(create(:story)).find(".story-keep-unread")
+    button = render_story(create(:story)).find(".story__keep-unread")
 
     expect(button["data-hotkey"]).to eq("m")
   end
 
   it "gives the action bar star button the s hotkey" do
-    button = render_story(create(:story)).find(".story-actions .story-starred")
+    button = render_story(create(:story)).find(".story__actions .story__star")
 
     expect(button["data-hotkey"]).to eq("s")
   end
@@ -155,26 +155,26 @@ RSpec.describe Components::Story do
   end
 
   it "shows no download link without an enclosure" do
-    expect(render_story(create(:story))).to have_no_css(".story-enclosure")
+    expect(render_story(create(:story))).to have_no_css(".story__enclosure")
   end
 
   it "fills in the star and keep unread icons from the story" do
     story = create(:story, is_starred: true, keep_unread: true)
 
     expect(render_story(story))
-      .to have_css(".story-starred .fa-star", count: 2)
-      .and have_css(".story-keep-unread .fa-check")
+      .to have_css(".story__star .fa-star", count: 2)
+      .and have_css(".story__keep-unread .fa-check")
   end
 
   it "shows empty star and keep unread icons by default" do
     expect(render_story(create(:story)))
-      .to have_css(".story-starred .fa-star-o", count: 2)
-      .and have_css(".story-keep-unread .fa-square-o")
+      .to have_css(".story__star .fa-star-o", count: 2)
+      .and have_css(".story__keep-unread .fa-square-o")
   end
 
   it "posts the refresh form to the story's refresh path" do
     story = create(:story)
-    form = render_story(story).find("form.story-refresh-form")
+    form = render_story(story).find("form.story__refresh-form")
 
     expect(form[:action]).to eq("/stories/#{story.id}/refresh")
   end
@@ -187,6 +187,6 @@ RSpec.describe Components::Story do
 
     expect(render_story(sample))
       .to have_css("turbo-frame#story_#{sample.id}")
-      .and have_css(".story-published", text: "Monday, June 15")
+      .and have_css(".story__published", text: "Monday, June 15")
   end
 end

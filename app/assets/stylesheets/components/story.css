@@ -1,0 +1,258 @@
+/** @define story; weak */
+
+/*
+ * One story in the story list (Components::Story). Tags and classes inside
+ * `.story__body` come from the feed, so they're styled by tag.
+ */
+
+.story {
+  margin-bottom: 7px;
+  color: var(--color-text);
+  background-color: var(--color-surface);
+  border: 3px solid var(--color-surface);
+  border-radius: 5px;
+  transform: rotate(0);
+}
+
+.story--cursor {
+  border-color: var(--color-text);
+}
+
+.story--read {
+  opacity: 0.5;
+}
+
+.story--open {
+  opacity: 1;
+}
+
+.story > turbo-frame {
+  display: block;
+}
+
+/* Preview: the one-line summary that opens the story when clicked. */
+
+.story__preview {
+  display: flex;
+  flex-wrap: wrap;
+  height: 30px;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  line-height: 30px;
+  white-space: nowrap;
+  cursor: pointer;
+}
+
+.story--keep-unread .story__preview {
+  font-weight: bold;
+}
+
+.story--open .story__preview {
+  border-bottom: 2px solid var(--color-bg);
+}
+
+/* On narrow screens the details wrap below the source and are cut off. */
+.story__preview-source, .story__preview-details {
+  width: 100%;
+}
+
+@media (width > 768px) {
+  .story__preview-source {
+    width: 25%;
+  }
+
+  .story__preview-details {
+    width: 75%;
+    padding-left: 12px;
+  }
+}
+
+.story__source {
+  margin-left: 10px;
+  overflow: hidden;
+  text-align: left;
+}
+
+.story__details {
+  margin-right: 14px;
+  overflow: hidden;
+}
+
+.story__lead {
+  color: var(--color-text-faint);
+}
+
+.story--open .story__lead {
+  display: none;
+}
+
+/* Buttons: star, keep unread and refresh, each in its own small form. */
+
+.story__star-form, .story__keep-unread-form, .story__refresh-form {
+  display: inline;
+}
+
+.story__star, .story__keep-unread, .story__refresh {
+  display: inline-block;
+  padding: 0;
+  margin-right: 20px;
+  color: inherit;
+  cursor: pointer;
+  user-select: none;
+  background: none;
+  border: 0;
+  -webkit-touch-callout: none;
+}
+
+.story__preview .story__star {
+  float: left;
+  width: 13px;
+  margin-right: 13px;
+  margin-left: 10px;
+}
+
+.story .fa-star {
+  color: var(--color-accent);
+}
+
+.story .fa-star-o {
+  color: var(--color-border);
+}
+
+/* Turbo sets aria-busy on the refresh form while its request is in flight. */
+.story__refresh-form[aria-busy="true"] .fa-refresh {
+  animation: fa-spin 1s infinite linear;
+}
+
+/* Container: the body and footer, shown while the story is open. */
+
+.story__container {
+  display: none;
+}
+
+.story--open .story__container {
+  display: block;
+}
+
+.story__footer {
+  clear: both;
+  display: flex;
+  justify-content: space-between;
+  height: 28px;
+  line-height: 30px;
+  border-top: 2px solid var(--color-bg);
+}
+
+.story__published {
+  margin-left: 20px;
+}
+
+.story__actions {
+  margin-right: 20px;
+  color: var(--color-text);
+}
+
+.story__permalink {
+  color: var(--color-text);
+  text-decoration: none;
+}
+
+.story__permalink:hover, .story__permalink:focus {
+  color: var(--color-text-hover);
+}
+
+.story__body {
+  margin-right: 20px;
+  margin-bottom: 10px;
+  margin-left: 20px;
+  text-align: left;
+}
+
+.story__body a {
+  color: var(--color-accent);
+  text-decoration: none;
+  border-bottom: 1px dotted var(--color-accent);
+}
+
+.story__body h1 a {
+  color: var(--color-text);
+  border: none;
+}
+
+.story__body a:hover {
+  color: var(--color-accent-hover);
+  border-bottom: 1px dotted var(--color-accent-hover);
+}
+
+.story__body h1 a:hover {
+  color: var(--color-text-hover);
+  border: none;
+}
+
+.story__body h1, .story__body h2, .story__body h3 {
+  font-family: Lato, sans-serif;
+  font-weight: 700;
+  line-height: 1.6;
+}
+
+.story__body h1 {
+  margin-bottom: 13px;
+  font-size: 26px;
+}
+
+.story__body h2 {
+  margin-bottom: 11px;
+  font-size: 22px;
+}
+
+.story__body h3 {
+  margin-bottom: 8px;
+  font-size: 16px;
+}
+
+.story__body p {
+  margin-bottom: 16px;
+  font-size: 16px;
+  font-weight: 300;
+  line-height: 1.4;
+}
+
+.story__body ul {
+  list-style-type: disc;
+}
+
+.story__body ul, .story__body ol {
+  margin-bottom: 16px;
+}
+
+.story__body img {
+  max-width: 100%;
+  height: auto;
+}
+
+.story__body iframe {
+  max-width: 100%;
+  height: auto;
+  aspect-ratio: 16 / 9;
+}
+
+/* WordPress image alignment classes. */
+.story__body img.alignright {
+  float: right;
+  display: block;
+  margin-left: 20px;
+}
+
+.story__body img.alignleft {
+  float: left;
+  display: block;
+  margin-right: 20px;
+}
+
+.story__body img.aligncenter {
+  display: block;
+}
+
+.story__enclosure {
+  float: right;
+}

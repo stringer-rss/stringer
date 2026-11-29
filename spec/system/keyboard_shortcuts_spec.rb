@@ -15,7 +15,7 @@ RSpec.describe "keyboard shortcuts" do
 
     send_keys("j")
 
-    expect(page).to have_css("li.story.open")
+    expect(page).to have_css(".story--open")
   end
 
   it "navigates up with k" do
@@ -24,7 +24,7 @@ RSpec.describe "keyboard shortcuts" do
 
     send_keys("j", "j", "k")
 
-    expect(page).to have_css("li.story.open", count: 1)
+    expect(page).to have_css(".story--open", count: 1)
   end
 
   it "wraps the cursor to the first story when pressing j at the end" do
@@ -33,7 +33,7 @@ RSpec.describe "keyboard shortcuts" do
 
     send_keys("j", "j", "j")
 
-    expect(find("li.story.open")).to have_text("First Story")
+    expect(find(".story--open")).to have_text("First Story")
   end
 
   it "wraps the cursor to the last story when pressing k at the top" do
@@ -42,17 +42,17 @@ RSpec.describe "keyboard shortcuts" do
 
     send_keys("j", "k")
 
-    expect(find("li.story.open")).to have_text("Second Story")
+    expect(find(".story--open")).to have_text("Second Story")
   end
 
   it "moves up from a clicked story with k" do
     login_as(default_user)
     create_stories_and_visit
-    find(".story-preview", text: "Second Story").click
+    find(".story__preview", text: "Second Story").click
 
     send_keys("k")
 
-    expect(find("li.story.open")).to have_text("First Story")
+    expect(find(".story--open")).to have_text("First Story")
   end
 
   it "moves cursor without opening with n" do
@@ -61,7 +61,7 @@ RSpec.describe "keyboard shortcuts" do
 
     send_keys("n")
 
-    expect(page).to have_css("li.story.cursor:not(.open)")
+    expect(page).to have_css(".story--cursor:not(.story--open)")
   end
 
   it "moves cursor without opening with p" do
@@ -71,7 +71,7 @@ RSpec.describe "keyboard shortcuts" do
 
     send_keys("p")
 
-    expect(page).to have_css("li.story.cursor:not(.open)")
+    expect(page).to have_css(".story--cursor:not(.story--open)")
   end
 
   it "toggles a story open and closed with o" do
@@ -81,7 +81,7 @@ RSpec.describe "keyboard shortcuts" do
 
     send_keys("o")
 
-    expect(page).to have_no_css("li.story.open")
+    expect(page).to have_no_css(".story--open")
   end
 
   it "toggles a story open and closed with enter" do
@@ -91,7 +91,7 @@ RSpec.describe "keyboard shortcuts" do
 
     send_keys(:enter)
 
-    expect(page).to have_no_css("li.story.open")
+    expect(page).to have_no_css(".story--open")
   end
 
   def create_story_and_visit(title:)
@@ -103,7 +103,7 @@ RSpec.describe "keyboard shortcuts" do
     login_as(default_user)
     create_story_and_visit(title: "My Story")
     send_keys("j", "s")
-    expect(page).to have_css(".story.cursor .story-starred .fa-star")
+    expect(page).to have_css(".story--cursor .story__star .fa-star")
 
     visit(starred_path)
 
@@ -112,7 +112,7 @@ RSpec.describe "keyboard shortcuts" do
 
   def open_story_and_send(key)
     send_keys("j")
-    find("li.story.cursor .story-keep-unread")
+    find(".story--cursor .story__keep-unread")
     send_keys(key)
   end
 
@@ -120,7 +120,7 @@ RSpec.describe "keyboard shortcuts" do
     login_as(default_user)
     create_story_and_visit(title: "My Story")
     open_story_and_send("m")
-    expect(page).to have_css("li.story.cursor .story-keep-unread .fa-check")
+    expect(page).to have_css(".story--cursor .story__keep-unread .fa-check")
     visit(news_path)
 
     expect(page).to have_text("My Story")

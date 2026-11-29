@@ -21,8 +21,9 @@ function opensInTab(event: MouseEvent): boolean {
 }
 
 /*
- * Owns a story's open and read state: the "open" and "read" classes on its
- * element, and bubbling "story:opened" and "story:read-changed" events.
+ * Owns a story's open and read state: the "story--open" and "story--read"
+ * classes on its element, and bubbling "story:opened" and
+ * "story:read-changed" events.
  * Saving goes through forms in the story's Turbo Frame; the controller never
  * talks to the server itself.
  */
@@ -46,18 +47,18 @@ export default class extends Controller {
   declare keepUnreadValue: boolean;
 
   get isOpen(): boolean {
-    return this.element.classList.contains("open");
+    return this.element.classList.contains("story--open");
   }
 
   open(): void {
-    this.element.classList.add("open");
+    this.element.classList.add("story--open");
     this.markAsRead();
     this.dispatch("opened");
     this.scrollIntoView();
   }
 
   close(): void {
-    this.element.classList.remove("open");
+    this.element.classList.remove("story--open");
   }
 
   toggle(): void {
@@ -89,7 +90,7 @@ export default class extends Controller {
 
   /*
    * Asks the server to mark the story read. The response replaces the
-   * readState target, which applies the "read" class once it's saved.
+   * readState target, which applies the "story--read" class once it's saved.
    */
   markAsRead(): void {
     if (this.isReadValue || this.keepUnreadValue) {
@@ -109,8 +110,8 @@ export default class extends Controller {
 
     this.isReadValue = isRead;
     this.keepUnreadValue = keepUnread;
-    this.element.classList.toggle("read", isRead);
-    this.element.classList.toggle("keepUnread", keepUnread);
+    this.element.classList.toggle("story--read", isRead);
+    this.element.classList.toggle("story--keep-unread", keepUnread);
     this.dispatch("read-changed");
   }
 

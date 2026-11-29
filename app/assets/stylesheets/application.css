@@ -1,6 +1,7 @@
 @import "./colors.css";
 @import "./base.css";
 @import "./custom.css";
+@import "./components/story.css";
 
 html, body {
   color: var(--color-text);
@@ -210,7 +211,7 @@ ul#story-list, ul#feed-list {
   margin-left: 0px;
 }
 
-li.story, li.feed {
+li.feed {
   margin-bottom: 7px;
   background-color: var(--color-surface);
   border-radius: 5px;
@@ -219,13 +220,13 @@ li.story, li.feed {
   color: var(--color-text);
 }
 
-li.story .story-body a, .setup a, .footer-links a {
+.setup a, .footer-links a {
   color: var(--color-accent);
   text-decoration: none;
   border-bottom: 1px dotted var(--color-accent);
 }
 
-li.story .story-body a:hover, .setup a:hover {
+.setup a:hover {
   color: var(--color-accent-hover);
   border-bottom: 1px dotted var(--color-accent-hover);
 }
@@ -235,44 +236,7 @@ a.btn, a.btn:hover {
   color: var(--color-on-accent);
 }
 
-.story-preview {
-  display: flex;
-  flex-wrap: wrap;
-}
-
-/* On narrow screens the details wrap below the source and are cut off. */
-.story-preview-source, .story-preview-details {
-  width: 100%;
-}
-
-@media (width > 768px) {
-  .story-preview-source {
-    width: 25%;
-  }
-
-  .story-preview-details {
-    width: 75%;
-    padding-left: 12px;
-  }
-}
-
-li.story.read {
-  opacity: 0.5;
-}
-
-li.story.keepUnread .story-preview {
-  font-weight: bold;
-}
-
-li.story.open {
-  opacity: 1.0;
-}
-
-li.story.open .story-preview {
-  border-bottom: 2px solid var(--color-bg);
-}
-
-.story-preview , .feed-line{
+.feed-line {
   height: 30px;
   line-height: 30px;
   cursor: pointer;
@@ -281,188 +245,10 @@ li.story.open .story-preview {
   white-space: nowrap;
 }
 
-.blog-title, .feed-title {
+.feed-title {
   text-align: left;
   margin-left: 10px;
   overflow: hidden;
-}
-
-.story-lead {
-  color: var(--color-text-faint);
-}
-
-li.story.open .story-lead {
-  display: none;
-}
-
-.story-published {
-  margin-left: 20px;
-}
-
-.story-enclosure {
-  float: right;
-}
-
-.story-keep-unread, .story-starred, .story-refresh {
-  display: inline-block;
-  padding: 0;
-  margin-right: 20px;
-  color: inherit;
-  cursor: pointer;
-  user-select: none;
-  background: none;
-  border: 0;
-  -webkit-touch-callout: none;
-}
-
-li.story > turbo-frame {
-  display: block;
-}
-
-.story-refresh-form, .story-star-form, .story-keep-unread-form {
-  display: inline;
-}
-
-/* Turbo sets aria-busy on the refresh form while its request is in flight. */
-.story-refresh-form[aria-busy="true"] .fa-refresh {
-  animation: fa-spin 1s infinite linear;
-}
-
-.story-preview .story-starred {
-  width: 13px;
-  float: left;
-  margin-left: 10px;
-  margin-right: 13px;
-}
-
-li.story .fa-star {
-  color: var(--color-accent);
-}
-
-li.story .fa-star-o {
-  color: var(--color-border);
-}
-
-.story-body {
-  margin-left: 20px;
-  margin-right: 20px;
-  margin-bottom: 10px;
-  text-align: left;
-}
-
-.story-body img {
-  max-width: 100%;
-  height: auto;
-}
-
-.story-body iframe {
-  max-width: 100%;
-  height: auto;
-  aspect-ratio: 16 / 9;
-}
-
-.story-body h1, .story-body h2, .story-body h3 {
-  font-family: "Lato", sans-serif;
-  font-weight: 700;
-  line-height: 1.6;
-}
-
-.story-body h1 {
-  font-size: 26px;
-  margin-bottom: 13px;
-}
-
-li.story .story-body h1 a {
-  border: none;
-  color: var(--color-text);
-}
-
-li.story .story-body h1 a:hover {
-  border: none;
-  color: var(--color-text-hover);
-}
-
-li.story.cursor {
-  border: 3px solid var(--color-text);
-}
-
-li.story .story-body-container {
-  display: none;
-}
-
-li.story.open .story-body-container {
-  display: block;
-}
-
-p.story-details {
-  margin-right: 14px;
-  overflow: hidden;
-}
-
-.story-body h2 {
-  font-size: 22px;
-  margin-bottom: 11px;
-}
-
-.story-body h3 {
-  font-size: 16px;
-  margin-bottom: 8px;
-}
-
-.story-body p {
-  font-size: 16px;
-  line-height: 1.4;
-  margin-bottom: 16px;
-  font-weight: 300;
-}
-
-.story-body ul {
-  list-style-type: disc;
-}
-
-.story-body ul, .story-body ol {
-  margin-bottom: 16px;
-}
-
-/* Wordpress hacks */
-.story-body img.alignright {
-  display: block;
-  float: right;
-  margin-left: 20px;
-}
-
-.story-body img.alignleft {
-  display: block;
-  float: left;
-  margin-right: 20px;
-}
-
-.story-body img.aligncenter {
-  display: block;
-}
-/* end Wordpress hacks */
-
-.story-actions-container {
-  display: flex;
-  justify-content: space-between;
-  border-top: 2px solid var(--color-bg);
-  height: 28px;
-  line-height: 30px;
-  clear: both;
-}
-
-.story-actions {
-  margin-right: 20px;
-  color: var(--color-text);
-}
-
-.story-actions a {
-  color: var(--color-text);
-  text-decoration: none;
-}
-
-.story-actions a:hover, .story-actions a:focus {
-  color: var(--color-text-hover);
 }
 
 nav {

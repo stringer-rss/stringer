@@ -23,32 +23,32 @@ RSpec.describe "tutorial" do
   def open_sample_story(source)
     login_as(default_user)
     visit(setup_tutorial_path)
-    find(".story-preview", text: source).click
+    find(".story__preview", text: source).click
   end
 
   it "pretends to refresh a sample story" do
     open_sample_story("Darin' Fireballs")
 
-    find(".story-actions .story-refresh").click
+    find(".story__actions .story__refresh").click
 
-    expect(page).to have_css("li.story.open [aria-busy='true'] .fa-refresh")
+    expect(page).to have_css(".story--open [aria-busy='true'] .fa-refresh")
       .and have_current_path(setup_tutorial_path)
   end
 
   it "stars a sample story without saving it" do
     open_sample_story("Darin' Fireballs")
 
-    find(".story-actions .story-starred").click
+    find(".story__actions .story__star").click
 
-    expect(page).to have_css("li.story.open .story-starred .fa-star", count: 2)
+    expect(page).to have_css(".story--open .story__star .fa-star", count: 2)
   end
 
   it "keeps a sample story unread without saving it" do
     open_sample_story("Darin' Fireballs")
 
-    find(".story-actions .story-keep-unread").click
+    find(".story__actions .story__keep-unread").click
 
-    expect(page).to have_css("li.story.open.keepUnread .fa-check")
+    expect(page).to have_css(".story--open.story--keep-unread .fa-check")
   end
 
   def image_loaded?(selector)

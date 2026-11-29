@@ -56,7 +56,7 @@ RSpec.describe "stories/index" do
     login_as(default_user)
     visit news_path
 
-    find(".story-preview", text: "My Story").click
+    find(".story__preview", text: "My Story").click
 
     expect(page).to have_text("My Body")
   end
@@ -67,18 +67,18 @@ RSpec.describe "stories/index" do
     login_as(default_user)
     visit news_path
 
-    find(".story-preview", text: "First Story").click
-    find(".story-preview", text: "Second Story").click
+    find(".story__preview", text: "First Story").click
+    find(".story__preview", text: "Second Story").click
 
-    expect(page).to have_css("li.story.open", count: 1)
-    expect(find("li.story.open")).to have_text("Second Story")
+    expect(page).to have_css(".story--open", count: 1)
+    expect(find(".story--open")).to have_text("Second Story")
   end
 
   def star_story(story_title)
     visit(news_path)
 
-    find(".story-preview", text: story_title).click
-    find(".story-actions .story-starred").click
+    find(".story__preview", text: story_title).click
+    find(".story__actions .story__star").click
   end
 
   it "stars from the preview row without opening the story" do
@@ -86,11 +86,11 @@ RSpec.describe "stories/index" do
     login_as(default_user)
     visit(news_path)
 
-    find(".story-preview .story-starred").click
+    find(".story__preview .story__star").click
 
     expect(page)
-      .to have_css(".story-starred .fa-star", count: 2, visible: :all)
-      .and have_no_css("li.story.open")
+      .to have_css(".story__star .fa-star", count: 2, visible: :all)
+      .and have_no_css(".story--open")
   end
 
   it "allows marking a story as starred" do
@@ -98,7 +98,7 @@ RSpec.describe "stories/index" do
     login_as(default_user)
 
     star_story("My Story")
-    expect(page).to have_css(".story-actions .story-starred .fa-star")
+    expect(page).to have_css(".story__actions .story__star .fa-star")
 
     visit(starred_path)
     expect(page).to have_text("My Story")
@@ -109,7 +109,7 @@ RSpec.describe "stories/index" do
     login_as(default_user)
 
     star_story("My Story")
-    expect(page).to have_css(".story-actions .story-starred .fa-star-o")
+    expect(page).to have_css(".story__actions .story__star .fa-star-o")
 
     visit(starred_path)
     expect(page).to have_no_text("My Story")
@@ -118,9 +118,9 @@ RSpec.describe "stories/index" do
   def mark_story_unread(story_title)
     visit(news_path)
 
-    find(".story-preview", text: story_title).click
-    find(".story-actions .story-keep-unread").click
-    expect(page).to have_css(".story-actions .story-keep-unread .fa-check")
+    find(".story__preview", text: story_title).click
+    find(".story__actions .story__keep-unread").click
+    expect(page).to have_css(".story__actions .story__keep-unread .fa-check")
   end
 
   it "allows marking a story as unread" do
@@ -134,16 +134,16 @@ RSpec.describe "stories/index" do
   end
 
   def open_story_and_find_unread_icon(story_title)
-    find(".story-preview", text: story_title).click
-    find(".story-actions .story-keep-unread i")
+    find(".story__preview", text: story_title).click
+    find(".story__actions .story__keep-unread i")
   end
 
   it "changes the keep unread icon on toggle", :aggregate_failures do
     create(:story, title: "My Story")
     login_as(default_user)
     visit(news_path)
-    find(".story-preview", text: "My Story").click
-    icon = ".story-actions .story-keep-unread"
+    find(".story__preview", text: "My Story").click
+    icon = ".story__actions .story__keep-unread"
 
     expect(page).to have_css("#{icon} .fa-square-o")
 
@@ -159,9 +159,9 @@ RSpec.describe "stories/index" do
     login_as(default_user)
     visit(news_path)
 
-    find(".story-preview", text: "My Story").click
-    find(".story-actions .story-keep-unread").click
-    expect(page).to have_css(".story-actions .story-keep-unread .fa-check")
+    find(".story__preview", text: "My Story").click
+    find(".story__actions .story__keep-unread").click
+    expect(page).to have_css(".story__actions .story__keep-unread .fa-check")
     visit(news_path)
 
     icon = open_story_and_find_unread_icon("My Story")
@@ -177,7 +177,7 @@ RSpec.describe "stories/index" do
     login_as(default_user)
     visit(news_path)
 
-    find(".story-preview", text: "Podcast Episode").click
+    find(".story__preview", text: "Podcast Episode").click
 
     expect(page).to have_link(href: "http://example.com/episode.mp3")
   end
@@ -187,9 +187,9 @@ RSpec.describe "stories/index" do
     login_as(default_user)
     visit(news_path)
 
-    find(".story-preview", text: "Regular Story").click
+    find(".story__preview", text: "Regular Story").click
 
-    expect(page).to have_no_css("a.story-enclosure")
+    expect(page).to have_no_css("a.story__enclosure")
   end
 
   def updated_feed_entry(entry_id:, enclosure_url:)
@@ -231,8 +231,8 @@ RSpec.describe "stories/index" do
     login_as(default_user)
     visit(news_path)
 
-    find(".story-preview", text: "Podcast Episode").click
-    find(".story-actions .story-refresh").click
+    find(".story__preview", text: "Podcast Episode").click
+    find(".story__actions .story__refresh").click
 
     expect(page).to have_link(href: "http://example.com/fixed.mp3")
     expect(page).to have_no_link(href: "http://example.com/dead.mp3")
@@ -241,7 +241,7 @@ RSpec.describe "stories/index" do
   def spinning_refresh_icon?
     page.evaluate_script(<<~JS)
       getComputedStyle(
-        document.querySelector(".story-refresh-form[aria-busy] .fa-refresh")
+        document.querySelector(".story__refresh-form[aria-busy] .fa-refresh")
       ).animationName === "fa-spin"
     JS
   end
@@ -253,13 +253,13 @@ RSpec.describe "stories/index" do
     )
     login_as(default_user)
     visit(news_path)
-    find(".story-preview", text: "Podcast Episode").click
+    find(".story__preview", text: "Podcast Episode").click
 
-    find(".story-actions .story-refresh").click
+    find(".story__actions .story__refresh").click
 
-    expect(page).to have_css(".story-refresh-form[aria-busy='true']")
+    expect(page).to have_css(".story__refresh-form[aria-busy='true']")
     expect(spinning_refresh_icon?).to be(true)
-    expect(page).to have_no_css(".story-refresh-form[aria-busy]")
+    expect(page).to have_no_css(".story__refresh-form[aria-busy]")
   end
 
   it "marks a story as read when opened" do
@@ -267,8 +267,8 @@ RSpec.describe "stories/index" do
     login_as(default_user)
     visit news_path
 
-    find(".story-preview", text: "My Story").click
-    expect(page).to have_css(".story.read")
+    find(".story__preview", text: "My Story").click
+    expect(page).to have_css(".story--read")
   end
 
   it "persists read state across page reload", :aggregate_failures do
@@ -276,8 +276,8 @@ RSpec.describe "stories/index" do
     login_as(default_user)
     visit news_path
 
-    find(".story-preview", text: "My Story").click
-    expect(page).to have_css(".story.read")
+    find(".story__preview", text: "My Story").click
+    expect(page).to have_css(".story--read")
 
     visit news_path
     expect(page).to have_no_text("My Story")
@@ -289,10 +289,10 @@ RSpec.describe "stories/index" do
     login_as(default_user)
     visit news_path
 
-    find(".story-preview", text: "My Story").click(:control)
+    find(".story__preview", text: "My Story").click(:control)
 
     expect(page.windows.size).to eq(2)
-    expect(page).to have_css(".story.read")
+    expect(page).to have_css(".story--read")
   end
 
   def middle_click(element)
@@ -310,10 +310,10 @@ RSpec.describe "stories/index" do
     login_as(default_user)
     visit news_path
 
-    middle_click(find(".story-preview", text: "My Story"))
+    middle_click(find(".story__preview", text: "My Story"))
 
     expect(page.windows.size).to eq(2)
-    expect(page).to have_css(".story.read:not(.open)")
+    expect(page).to have_css(".story--read:not(.story--open)")
   end
 
   it "displays stories in newest-first order by default" do
@@ -323,7 +323,7 @@ RSpec.describe "stories/index" do
 
     visit news_path
 
-    titles = all(".story-title").map(&:text)
+    titles = all(".story__title").map(&:text)
     expect(titles).to eq(["Newer Story", "Older Story"])
   end
 
@@ -335,7 +335,7 @@ RSpec.describe "stories/index" do
 
     visit news_path
 
-    titles = all(".story-title").map(&:text)
+    titles = all(".story__title").map(&:text)
     expect(titles).to eq(["Older Story", "Newer Story"])
   end
 
@@ -350,7 +350,7 @@ RSpec.describe "stories/index" do
 
     visit news_path
 
-    titles = all(".story-title").map(&:text)
+    titles = all(".story__title").map(&:text)
     expect(titles).to eq(["Pair A", "Pair B", "Lonely"])
   end
 
@@ -370,7 +370,7 @@ RSpec.describe "stories/index" do
     visit news_path
     expect(page).to have_title("(1) Stories | stringer", exact: true)
 
-    find(".story-preview", text: "My Story").click
+    find(".story__preview", text: "My Story").click
 
     expect(page).to have_title("Stories | stringer", exact: true)
   end

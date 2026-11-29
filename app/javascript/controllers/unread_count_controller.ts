@@ -3,10 +3,10 @@ import {Controller} from "@hotwired/stimulus";
 /*
  * Mirrors the number of unread stories into the document title, e.g.
  * "(3) Stringer". The DOM is the source of truth: any story target without
- * the "read" class counts as unread. Target callbacks re-count when stories
- * are added or removed; read-state flips are announced by whoever owns them
- * (the story controller) as a bubbling "story:read-changed"
- * event, routed here via data-action on the container.
+ * the "story--read" class counts as unread. Target callbacks re-count when
+ * stories are added or removed; read-state flips are announced by whoever
+ * owns them (the story controller) as a bubbling "story:read-changed" event,
+ * routed here via data-action on the container.
  */
 export default class extends Controller {
   static override targets = ["story"];
@@ -28,7 +28,8 @@ export default class extends Controller {
   }
 
   update(): void {
-    const unread = this.element.querySelectorAll(".story:not(.read)").length;
+    const selector = ".story:not(.story--read)";
+    const unread = this.element.querySelectorAll(selector).length;
 
     if (unread === 0) {
       document.title = this.titleValue;

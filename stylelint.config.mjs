@@ -1,3 +1,5 @@
+const KEBAB = "[a-z][a-z0-9]*(-[a-z0-9]+)*";
+
 export default {
   extends: [
     "stylelint-config-standard",
@@ -15,5 +17,11 @@ export default {
   plugins: ["stylelint-selector-bem-pattern"],
   rules: {
     "import-notation": "string",
+    // Checks BEM names in files that start with `/** @define block */`.
+    "plugin/selector-bem-pattern": { preset: "bem" },
+    "selector-class-pattern": [
+      `^${KEBAB}(__${KEBAB})?(--${KEBAB})?$`,
+      { message: "Expected a kebab-case BEM class, e.g. block__elem--mod" },
+    ],
   },
 };

@@ -45,7 +45,7 @@ RSpec.describe Components::StoryKeepUnread do
 
   it "shows a check when the story is kept unread" do
     expect(render_form(create(:story, keep_unread: true)))
-      .to have_css("button.story-keep-unread .fa-check")
+      .to have_css("button.story__keep-unread .fa-check")
   end
 
   it "answers the m hotkey" do

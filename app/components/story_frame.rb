@@ -25,7 +25,7 @@ class Components::StoryFrame < Components::Base
     turbo_frame(id: "story_#{story.id}") do
       preview
       render(Components::StoryMarkRead.new(story:))
-      div(class: "story-body-container") do
+      div(class: "story__container") do
         story_body
         render(Components::StoryActions.new(story:))
       end
@@ -36,37 +36,37 @@ class Components::StoryFrame < Components::Base
 
   def preview
     data = { action: PREVIEW_ACTIONS }
-    div(class: "story-preview", data:) do
-      div(class: "story-preview-source") do
+    div(class: "story__preview", data:) do
+      div(class: "story__preview-source") do
         render(Components::StoryStar.new(story:, placement: :preview))
-        p(class: "blog-title") { story.source }
+        p(class: "story__source") { story.source }
       end
-      div(class: "story-preview-details") { details }
+      div(class: "story__preview-details") { details }
     end
   end
 
   def details
-    p(class: "story-details") do
-      span(class: "story-title") { story.headline }
+    p(class: "story__details") do
+      span(class: "story__title") { story.headline }
       whitespace
-      span(class: "story-lead") { "— #{story.lead}" }
+      span(class: "story__lead") { "— #{story.lead}" }
     end
   end
 
   def story_body
-    div(class: "story-body") do
+    div(class: "story__body") do
       h1 do
         a(href: story.permalink) { stored_html(story.title) }
         enclosure_link
       end
-      div(class: "story-content") { stored_html(story.body) }
+      div(class: "story__content") { stored_html(story.body) }
     end
   end
 
   def enclosure_link
     return unless story.enclosure_url
 
-    a(class: "story-enclosure", target: "_blank", href: story.enclosure_url) do
+    a(class: "story__enclosure", target: "_blank", href: story.enclosure_url) do
       i(class: "fa fa-download")
     end
   end

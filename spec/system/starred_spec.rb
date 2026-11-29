@@ -19,8 +19,8 @@ RSpec.describe "starred" do
   end
 
   def unstar_story(story_title)
-    find(".story-preview", text: story_title).click
-    find(".story-actions .story-starred").click
+    find(".story__preview", text: story_title).click
+    find(".story__actions .story__star").click
   end
 
   it "unstars a story from the starred view" do
@@ -35,7 +35,7 @@ RSpec.describe "starred" do
   end
 
   def star_icon_selector(css_class)
-    ".story-actions .story-starred i.#{css_class}"
+    ".story__actions .story__star i.#{css_class}"
   end
 
   it "changes the star icon on toggle", :aggregate_failures do
@@ -43,14 +43,14 @@ RSpec.describe "starred" do
     create(:story, title: "My Story")
     visit(news_path)
 
-    find(".story-preview", text: "My Story").click
+    find(".story__preview", text: "My Story").click
     expect(page).to have_css(star_icon_selector("fa-star-o"))
 
-    find(".story-actions .story-starred").click
+    find(".story__actions .story__star").click
     expect(page).to have_css(star_icon_selector("fa-star"))
     expect(page).to have_no_css(star_icon_selector("fa-star-o"))
 
-    find(".story-actions .story-starred").click
+    find(".story__actions .story__star").click
     expect(page).to have_css(star_icon_selector("fa-star-o"))
   end
 
@@ -59,7 +59,7 @@ RSpec.describe "starred" do
     create(:story, title: "Preview Star Story")
     visit(news_path)
 
-    find(".story-preview .story-starred", text: "").click
+    find(".story__preview .story__star", text: "").click
     visit(starred_path)
 
     expect(page).to have_text("Preview Star Story")

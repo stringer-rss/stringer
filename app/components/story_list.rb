@@ -49,8 +49,8 @@ class Components::StoryList < Components::Base
     {
       controller: "unread-count story-list hotkeys",
       action: ACTIONS,
-      hotkeys_scope_value: ".story.cursor",
-      story_list_story_outlet: "#story-list > li.story",
+      hotkeys_scope_value: ".story--cursor",
+      story_list_story_outlet: "#story-list > .story",
       unread_count_title_value: title
     }
   end

@@ -3,7 +3,7 @@ import { Controller } from "@hotwired/stimulus";
 /*
  * Clicks a target when its hotkey is pressed. A target's data-hotkey can list
  * several keys separated by spaces. With a scope value, only targets inside
- * an element matching that selector count, e.g. ".story.cursor".
+ * an element matching that selector count, e.g. ".story--cursor".
  *
  * Keys pressed with ctrl, cmd or alt are left to the browser, so shortcuts
  * like cmd+f and ctrl+v keep working. Shift still counts, for keys like "A".
