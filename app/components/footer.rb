@@ -35,7 +35,7 @@ class Components::Footer < Components::Base
   def user_links
     link_item("/logout", t("layout.logout"))
     link_item("/feeds/import", t("layout.import"))
-    link_item("/feeds/export", t("layout.export"))
+    link_item("/export", t("layout.export"))
     shortcuts_link
     link_item(account_path, t("layout.account"))
     link_item(settings_path, t("layout.admin_settings")) if current_user.admin?

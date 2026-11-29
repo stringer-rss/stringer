@@ -46,6 +46,15 @@ ja:
     - 10月
     - 11月
     - 12月
+  exports:
+    index:
+      download_feeds: フィードをダウンロード
+      download_starred: スター付きストーリーをダウンロード
+      feeds: フィード
+      feeds_description: フィードとグループを OPML 形式で書き出します。ほとんどのフィードリーダーで読み込めます。
+      starred: スター付きストーリー
+      starred_description: スター付きストーリーを Google Reader の JSON 形式で書き出します。FreshRSS や Inoreader などで読み込めます。
+      title: 書き出し
   feeds:
     add:
       description: 購読したいブログのURLをペーストして下さい
@@ -107,6 +116,7 @@ ja:
     debug: デバッグ
     delete_account: アカウントの削除
     edit_feed: フィードの編集
+    export: 書き出し
     feeds: フィード
     heroku_setup: Heroku の設定
     import_feeds: フィードの読み込み

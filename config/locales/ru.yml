@@ -46,6 +46,15 @@ ru:
     - окт.
     - нояб.
     - дек.
+  exports:
+    index:
+      download_feeds: Скачать фиды
+      download_starred: Скачать избранные истории
+      feeds: Фиды
+      feeds_description: Ваши фиды и группы в формате OPML, который могут импортировать большинство программ для чтения фидов.
+      starred: Избранные истории
+      starred_description: Ваши избранные истории в формате JSON Google Reader, который могут импортировать FreshRSS, Inoreader и другие.
+      title: Экспортировать
   feeds:
     add:
       description: Вставьте URL блога который Вы хотите читать.
@@ -107,6 +116,7 @@ ru:
     debug: Отладка
     delete_account: Удаление аккаунта
     edit_feed: Редактирование фида
+    export: Экспортировать
     feeds: Фиды
     heroku_setup: Настройка Heroku
     import_feeds: Импорт фидов

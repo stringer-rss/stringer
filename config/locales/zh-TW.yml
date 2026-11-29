@@ -40,6 +40,15 @@ zh-TW:
     - 10 月
     - 11 月
     - 12 月
+  exports:
+    index:
+      download_feeds: 下載訂閱
+      download_starred: 下載星號標記的文章
+      feeds: 訂閱列表
+      feeds_description: 以 OPML 格式匯出你的訂閱和群組，大多數閱讀器都可以匯入。
+      starred: 星號標記的文章
+      starred_description: 以 Google Reader JSON 格式匯出你星號標記的文章，FreshRSS 和 Inoreader 等閱讀器可以匯入。
+      title: 匯出
   feeds:
     add:
       description: 請輸入您要訂閱的 RSS 來源網址。
@@ -101,6 +110,7 @@ zh-TW:
     debug: 除錯
     delete_account: 刪除帳戶
     edit_feed: 編輯訂閱
+    export: 匯出
     feeds: 訂閱列表
     heroku_setup: Heroku 設定
     import_feeds: 匯入訂閱

@@ -46,6 +46,15 @@ de:
     - Okt
     - Nov
     - Dez
+  exports:
+    index:
+      download_feeds: Feeds herunterladen
+      download_starred: Favoriten herunterladen
+      feeds: Feeds
+      feeds_description: Deine Feeds und Gruppen als OPML, das die meisten Feedreader importieren können.
+      starred: Favoriten
+      starred_description: Deine Favoriten als Google-Reader-JSON, das Feedreader wie FreshRSS und Inoreader importieren können.
+      title: Exportieren
   feeds:
     add:
       description: Füge die URL des Blogs, den du lesen willst, ein.
@@ -107,6 +116,7 @@ de:
     debug: Debug
     delete_account: Konto löschen
     edit_feed: Feed bearbeiten
+    export: Exportieren
     feeds: Feeds
     heroku_setup: Heroku-Einrichtung
     import_feeds: Feeds importieren

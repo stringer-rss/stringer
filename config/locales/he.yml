@@ -46,6 +46,15 @@ he:
     - אוק
     - נוב
     - דצמ
+  exports:
+    index:
+      download_feeds: הורדת פידים
+      download_starred: הורדת סיפורים מסומנים בכוכב
+      feeds: פידים
+      feeds_description: הפידים והקבוצות שלך בפורמט OPML, שרוב קוראי הפידים יכולים לייבא.
+      starred: סיפורים מסומנים בכוכב
+      starred_description: הסיפורים המסומנים בכוכב שלך בפורמט JSON של Google Reader, שקוראים כמו FreshRSS ו-Inoreader יכולים לייבא.
+      title: יצוא
   feeds:
     add:
       description: הכנס את הכתובת של הבלוג אשר ברצונך לקרוא
@@ -107,6 +116,7 @@ he:
     debug: ניפוי באגים
     delete_account: מחיקת חשבון
     edit_feed: עריכת פיד
+    export: יצוא
     feeds: פידים
     heroku_setup: הגדרת Heroku
     import_feeds: ייבוא פידים

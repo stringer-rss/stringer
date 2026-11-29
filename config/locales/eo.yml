@@ -46,6 +46,15 @@ eo:
     - okt
     - nov
     - dec
+  exports:
+    index:
+      download_feeds: Elŝuti fluojn
+      download_starred: Elŝuti stelitajn rakontojn
+      feeds: Fluoj
+      feeds_description: Viaj fluoj kaj grupoj kiel OPML, kiun plej multaj fluolegiloj povas importi.
+      starred: Stelitaj rakontoj
+      starred_description: Viaj stelitaj rakontoj kiel Google Reader JSON, kiun legiloj kiel FreshRSS kaj Inoreader povas importi.
+      title: Eksporti
   feeds:
     add:
       description: Algluu la URL de la blogo kiu vi volas legi.
@@ -107,6 +116,7 @@ eo:
     debug: Sencimigo
     delete_account: Forigi konton
     edit_feed: Redakti fluon
+    export: Eksporti
     feeds: Fluoj
     heroku_setup: Agordo de Heroku
     import_feeds: Importi fluojn
