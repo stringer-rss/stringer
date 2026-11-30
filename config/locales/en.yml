@@ -19,6 +19,7 @@ en:
         server_url: "Server URL for apps: %{url}"
         submit: "Set app password"
         turn_off: "Turn off app password"
+      appearance: "Appearance"
       change_password: Change password
       change_username: Change username
       delete_account: Delete account
@@ -26,6 +27,7 @@ en:
         Permanently delete your account and all of its feeds and stories.
       stories_feed_settings: Stories feed settings
       title: Account
+      update_appearance: "Update appearance"
       warning_html:
         <strong>Warning!!!</strong> Editing your username or password will
         change your API key as well. You will need to update your credentials
@@ -255,6 +257,11 @@ en:
         app_password_confirmation: "Confirm app password"
         group_stories: "Group stories by feed"
         stories_order: "Stories feed order"
+        theme: "Theme"
       user/stories_order:
         asc: "Oldest first"
         desc: "Newest first"
+      user/theme:
+        dark: "Dark"
+        light: "Light"
+        system: "Match system"

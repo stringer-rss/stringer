@@ -26,6 +26,8 @@ class User < ApplicationRecord
   before_save :update_google_reader_token
 
   enum :stories_order, { desc: "desc", asc: "asc" }, prefix: true
+  # "system" follows the device's light or dark setting.
+  enum :theme, { system: "system", light: "light", dark: "dark" }, prefix: true
 
   attr_accessor :password_challenge
 

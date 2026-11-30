@@ -14,12 +14,14 @@ pt-BR:
         server_url: "URL do servidor para aplicativos: %{url}"
         submit: "Definir senha de aplicativos"
         turn_off: "Desativar senha de aplicativos"
+      appearance: "Aparência"
       change_password: Alterar senha
       change_username: Alterar nome de usuário
       delete_account: Excluir conta
       delete_account_description: Exclua permanentemente sua conta e todos os seus feeds e histórias.
       stories_feed_settings: Configurações das histórias
       title: Conta
+      update_appearance: "Atualizar aparência"
       warning_html: <strong>Atenção!!!</strong> Alterar seu nome de usuário ou senha também altera sua chave de API. Você vai precisar atualizar suas credenciais em todos os clientes Fever que conectou ao Stringer.
     update:
       failure: "Não foi possível atualizar a conta: %{errors}"
@@ -31,9 +33,14 @@ pt-BR:
         app_password_confirmation: "Confirmar senha de aplicativos"
         group_stories: Agrupar histórias por feed
         stories_order: Ordem das histórias
+        theme: "Tema"
       user/stories_order:
         asc: Mais antigas primeiro
         desc: Mais recentes primeiro
+      user/theme:
+        dark: "Escuro"
+        light: "Claro"
+        system: "Igual ao sistema"
   app_passwords:
     destroy:
       success: "Senha de aplicativos desativada"

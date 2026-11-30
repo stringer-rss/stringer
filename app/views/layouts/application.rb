@@ -15,13 +15,22 @@ class Views::Layouts::Application < Components::Base
   def view_template(&)
     doctype
 
-    html(lang: I18n.locale) do
+    html(lang: I18n.locale, data: { theme: }) do
       head { head_tags }
       body(class: "layout") { page_body(&) }
     end
   end
 
   private
+
+  # A chosen light or dark theme, which colors.css applies. Without one, the
+  # page follows the device's setting.
+  def theme
+    return unless current_user
+    return if current_user.theme_system?
+
+    current_user.theme
+  end
 
   def page_body(&)
     div(id: "frame", class: "layout__frame") { frame(&) }

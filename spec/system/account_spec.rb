@@ -60,6 +60,14 @@ RSpec.describe "account page" do
     expect(default_user.reload.group_stories).to be(true)
   end
 
+  it "allows the user to choose a theme" do
+    visit_account_page
+    select("Dark", from: "Theme")
+    click_on("Update appearance")
+
+    expect(default_user.reload).to be_theme_dark
+  end
+
   it "rejects username change with wrong password" do
     visit_account_page
     fill_in_username_fields("wrong_password")

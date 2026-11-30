@@ -12,6 +12,23 @@ RSpec.describe AccountsController do
         .and have_link("Delete account", href: remove_account_path)
     end
 
+    it "sets the user's chosen theme on the page" do
+      login_as(default_user)
+      default_user.update!(theme: "dark")
+
+      get(account_path)
+
+      expect(rendered).to have_css("html[data-theme='dark']")
+    end
+
+    it "leaves the theme to the device when following the system" do
+      login_as(default_user)
+
+      get(account_path)
+
+      expect(rendered).to have_no_css("html[data-theme]")
+    end
+
     it "shows the server URL for Google Reader apps" do
       login_as(default_user)
 

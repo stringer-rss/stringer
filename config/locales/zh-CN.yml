@@ -14,12 +14,14 @@ zh-CN:
         server_url: "应用使用的服务器地址：%{url}"
         submit: "设置应用密码"
         turn_off: "关闭应用密码"
+      appearance: "外观"
       change_password: 修改密码
       change_username: 修改用户名
       delete_account: 删除账户
       delete_account_description: 永久删除你的账户及其所有订阅和故事。
       stories_feed_settings: 故事设置
       title: 账户
+      update_appearance: "更新外观"
       warning_html: <strong>警告！！！</strong>修改用户名或密码也会更改你的 API 密钥。你需要在所有连接到 Stringer 的 Fever 客户端中更新登录信息。
     update:
       failure: 无法更新账户：%{errors}
@@ -31,9 +33,14 @@ zh-CN:
         app_password_confirmation: "确认应用密码"
         group_stories: 按订阅分组故事
         stories_order: 故事排序
+        theme: "主题"
       user/stories_order:
         asc: 最旧的在前
         desc: 最新的在前
+      user/theme:
+        dark: "深色"
+        light: "浅色"
+        system: "跟随系统"
   app_passwords:
     destroy:
       success: "应用密码已关闭"
