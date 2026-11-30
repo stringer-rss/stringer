@@ -87,6 +87,7 @@ class Views::Tutorials::Index < Views::Base
       plain(".")
     end
     h2 { t("tutorial.subtitle") }
+    render(Components::TutorialGuide.new)
   end
 
   def start_button
