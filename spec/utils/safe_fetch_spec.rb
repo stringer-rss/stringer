@@ -30,7 +30,7 @@ RSpec.describe SafeFetch do
     it "fetches the url body through the guard" do
       response = instance_double(HTTParty::Response, to_s: "<rss/>")
       expect(HTTParty)
-        .to receive(:get).with("http://example.com").and_return(response)
+        .to receive(:get).with("http://example.com", headers: SafeFetch::HEADERS).and_return(response)
 
       expect(described_class.body("http://example.com")).to eq("<rss/>")
     end
@@ -50,6 +50,14 @@ RSpec.describe SafeFetch do
       stub_request(:get, "http://example.com/a").to_return(body: "small")
 
       expect(fetch).to eq("small").and have_attributes(encoding: Encoding::BINARY)
+    end
+
+    it "says it's Stringer" do
+      stub_request(:get, "http://example.com/a")
+        .with(headers: { "User-Agent" => SafeFetch::USER_AGENT })
+        .to_return(body: "small")
+
+      expect(fetch).to eq("small")
     end
 
     it "returns nil when the response isn't a 200" do

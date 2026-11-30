@@ -14,7 +14,7 @@ module FeedDiscovery
     private
 
     def discover_feeds(url)
-      SafeFetch.guard(url) { Feedbag.find(url) }
+      SafeFetch.guard(url) { Feedbag.find(url, SafeFetch::HEADERS.dup) }
     rescue SafeFetch::UnsafeUrl
       []
     end

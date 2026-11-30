@@ -19,6 +19,13 @@ the date the change landed on `main`.
   no longer send a blank placeholder, so apps that find icons themselves,
   like Read You, can.
 
+### Fixes
+
+- **Requests identify as Stringer.** Stringer now sends a `Stringer` user
+  agent when fetching feeds and site icons. Some sites, such as Ars
+  Technica, turned away the generic one it sent before. Sites whose icon
+  lookup failed are retried after a day.
+
 ## 2026-11-29
 
 ### New features

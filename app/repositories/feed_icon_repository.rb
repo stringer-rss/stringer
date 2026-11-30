@@ -1,11 +1,18 @@
 # frozen_string_literal: true
 
 module FeedIconRepository
-  # How long an icon, or a failed lookup, lasts before it's checked again.
+  # How long an icon lasts before it's checked again.
   MAX_AGE = 30.days
+  # Failed lookups are retried sooner, since a site may have been down or
+  # turning requests away for a while.
+  RETRY_AFTER = 1.day
 
   def self.stale?(feed)
-    !FeedIcon.exists?(feed_id: feed.id, fetched_at: MAX_AGE.ago..)
+    icons = FeedIcon.where(feed_id: feed.id)
+    found = icons.where.not(data: nil).where(fetched_at: MAX_AGE.ago..)
+    missing = icons.where(data: nil, fetched_at: RETRY_AFTER.ago..)
+
+    !found.or(missing).exists?
   end
 
   def self.with_images
