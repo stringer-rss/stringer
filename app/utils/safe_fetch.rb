@@ -7,6 +7,10 @@ module SafeFetch
   module_function
 
   ALLOWED_SCHEMES = ["http", "https"].freeze
+  # Some sites block HTTParty's default "Ruby" user agent as a likely
+  # scraper, so say what's asking.
+  USER_AGENT = "Stringer (+https://github.com/stringer-rss/stringer)"
+  HEADERS = { "User-Agent" => USER_AGENT }.freeze
 
   class UnsafeUrl < StandardError
   end
@@ -16,7 +20,7 @@ module SafeFetch
 
   # Fetch a URL body under SSRF protection.
   def body(url)
-    guard(url) { HTTParty.get(url).to_s }
+    guard(url) { HTTParty.get(url, headers: HEADERS).to_s }
   end
 
   # Fetch a URL body as binary, stopping once it passes `max_bytes`, for
@@ -26,7 +30,7 @@ module SafeFetch
     guard(url) do
       body = String.new(encoding: Encoding::BINARY)
       response =
-        HTTParty.get(url, stream_body: true) do |fragment|
+        HTTParty.get(url, headers: HEADERS, stream_body: true) do |fragment|
           next unless fragment.code == 200
 
           body << fragment
