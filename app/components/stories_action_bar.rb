@@ -38,7 +38,7 @@ class Components::StoriesActionBar < Components::Base
   ].freeze
 
   def view_template
-    nav(data: NAV_DATA) do
+    nav(class: "action-bar__nav", data: NAV_DATA) do
       div do
         mark_all_button
         whitespace

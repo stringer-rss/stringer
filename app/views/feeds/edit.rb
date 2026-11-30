@@ -12,7 +12,7 @@ class Views::Feeds::Edit < Views::Base
   def page_title = t("page_titles.edit_feed")
 
   def view_template
-    div(id: "action-bar") { render(Components::FeedActionBar.new) }
+    div(class: "action-bar") { render(Components::FeedActionBar.new) }
 
     div(class: "setup setup--compact", id: "add-feed-container") do
       h1 { feed.name }

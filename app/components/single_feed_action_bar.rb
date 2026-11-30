@@ -44,7 +44,7 @@ class Components::SingleFeedActionBar < Components::Base
   end
 
   def view_template
-    nav(data: NAV_DATA) do
+    nav(class: "action-bar__nav", data: NAV_DATA) do
       div { left_buttons }
       div { PRIMARY_BUTTONS.each { |button| primary_button(**button) } }
     end

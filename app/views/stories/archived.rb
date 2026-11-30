@@ -11,7 +11,7 @@ class Views::Stories::Archived < Views::Base
   def page_title = t("page_titles.archived_stories")
 
   def view_template
-    div(id: "action-bar") { render(Components::FeedActionBar.new) }
+    div(class: "action-bar") { render(Components::FeedActionBar.new) }
 
     if stories.empty?
       div(id: "sorry") { p { t("archive.sorry") } }

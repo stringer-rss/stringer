@@ -4,7 +4,7 @@ class Components::FeedActionBar < Components::Base
   include Components::IconButtons
 
   def view_template
-    nav do
+    nav(class: "action-bar__nav") do
       div { home_button }
       render(Components::LoggedInAs.new)
       div { primary_buttons }

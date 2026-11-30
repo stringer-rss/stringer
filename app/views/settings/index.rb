@@ -11,7 +11,7 @@ class Views::Settings::Index < Views::Base
   def page_title = t("page_titles.settings")
 
   def view_template
-    div(id: "action-bar") { render(Components::FeedActionBar.new) }
+    div(class: "action-bar") { render(Components::FeedActionBar.new) }
 
     div(class: "setup") do
       h1 { t("settings.index.heading") }

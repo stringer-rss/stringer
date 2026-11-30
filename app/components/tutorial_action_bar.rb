@@ -4,7 +4,7 @@ class Components::TutorialActionBar < Components::Base
   include Components::IconButtons
 
   def view_template
-    nav do
+    nav(class: "action-bar__nav") do
       div { left_buttons }
       render(Components::LoggedInAs.new)
       div { right_buttons }

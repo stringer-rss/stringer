@@ -1,6 +1,7 @@
 @import "./colors.css";
 @import "./base.css";
 @import "./custom.css";
+@import "./components/action-bar.css";
 @import "./components/alert.css";
 @import "./components/button.css";
 @import "./components/dialog.css";
@@ -11,6 +12,8 @@
 @import "./components/setup.css";
 @import "./components/shortcuts.css";
 @import "./components/story.css";
+@import "./components/tutorial-overlay.css";
+@import "./components/zen.css";
 
 html, body {
   color: var(--color-text);
@@ -98,125 +101,9 @@ code {
   }
 }
 
-#action-bar i {
-  color: var(--color-on-accent);
-  line-height: 18px;
-}
-
-#action-bar {
-  margin-top: 14px;
-  margin-bottom: 14px;
-}
-
-@media (width <= 768px) {
-  #action-bar {
-    margin-left: 8px;
-    margin-right: 8px;
-  }
-
-  #action-bar nav {
-    flex-wrap: wrap;
-  }
-
-  #action-bar .logged-in-as {
-    order: -1;
-    width: 100%;
-    margin-bottom: 8px;
-    text-align: center;
-  }
-}
-
 ul#story-list, ul#feed-list {
   list-style-type: none;
   margin-left: 0px;
-}
-
-nav {
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
-}
-
-#zen {
-  text-align: center;
-}
-
-#zen p {
-  font-size: 50px;
-  line-height: 50px;
-}
-
-#zen p small {
-  font-size: 20px;
-}
-
-#zen #zero {
-  font-size: 144px;
-}
-
-#zen #gtfo {
-  color: var(--color-accent-hover);
-  font-weight: bold;
-}
-
-.tutorial-overlay {
-  font-family: 'Reenie Beanie', cursive;
-  height: 0;
-}
-
-.instruction {
-  font-size: 28px;
-  line-height: 20px;
-  position: relative;
-}
-
-/* The arrow images are masks, so they're drawn in the text color. */
-.instruction::before {
-  position: absolute;
-  inset: 0;
-  pointer-events: none;
-  content: "";
-  background-color: var(--color-text);
-  mask: var(--instruction-arrow);
-}
-
-#mark-all-instruction {
-  --instruction-arrow: url("/img/arrow-up-right.png") no-repeat top left 30px;
-
-  left: -100px;
-  top: 20px;
-  padding-top: 30px;
-}
-
-#refresh-instruction {
-  --instruction-arrow: url("/img/arrow-left.png") no-repeat top left 30px;
-
-  left: 50px;
-  top: 25px;
-  padding-left: 75px;
-}
-
-#feeds-instruction {
-  --instruction-arrow: url("/img/arrow-right.png") no-repeat top left 105px;
-
-  top: 28px;
-  left: 500px;
-}
-
-#add-feed-instruction {
-  --instruction-arrow: url("/img/arrow-up-left.png") no-repeat top left;
-
-  top: 27px;
-  left: 735px;
-  padding-top: 30px;
-}
-
-#story-instruction {
-  --instruction-arrow: url("/img/arrow-right-up.png") no-repeat top left 150px;
-
-  left: 200px;
-  top: 190px;
-  padding-top: 10px;
 }
 
 kbd {
@@ -231,18 +118,6 @@ kbd {
   text-shadow: 0 1px 0 var(--color-surface);
   line-height: 1.4;
   white-space: nowrap;
-}
-
-
-#zen a {
-  color: var(--color-accent-hover);
-  font-size: 14px;
-  border-bottom: 1px dotted var(--color-accent-hover);
-  text-decoration: none;
-}
-
-#zen .view-all {
-  line-height: 18px;
 }
 
 #pagination {

@@ -13,7 +13,7 @@ class Views::Feeds::Index < Views::Base
   def page_title = t("page_titles.feeds")
 
   def view_template
-    div(id: "action-bar") { render(Components::FeedActionBar.new) }
+    div(class: "action-bar") { render(Components::FeedActionBar.new) }
 
     if feeds.empty?
       add_some_feeds

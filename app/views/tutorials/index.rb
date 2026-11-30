@@ -26,7 +26,7 @@ class Views::Tutorials::Index < Views::Base
   def view_template
     instructions
 
-    div(id: "action-bar") { render(Components::TutorialActionBar.new) }
+    div(class: "action-bar") { render(Components::TutorialActionBar.new) }
 
     div(data: stories_data) do
       render(Components::StoryList.new(stories:, title: site_title))
@@ -37,19 +37,23 @@ class Views::Tutorials::Index < Views::Base
   private
 
   def instructions
-    overlay("mark-all-instruction") do
+    overlay("mark-all") do
       two_lines("#{t('tutorial.mark_all')} ", t("tutorial.as_read"))
     end
-    overlay("refresh-instruction") { t("tutorial.refresh") }
-    overlay("feeds-instruction") { t("tutorial.your_feeds") }
-    overlay("add-feed-instruction") { t("tutorial.add_feed") }
-    overlay("story-instruction") do
+    overlay("refresh") { t("tutorial.refresh") }
+    overlay("feeds") { t("tutorial.your_feeds") }
+    overlay("add-feed") { t("tutorial.add_feed") }
+    overlay("story") do
       two_lines(t("tutorial.your_stories"), t("tutorial.click_to_read"))
     end
   end
 
-  def overlay(id, &)
-    div(class: "tutorial-overlay") { p(class: "instruction", id:, &) }
+  # Each instruction's modifier places it and picks its arrow.
+  def overlay(name, &)
+    element = "tutorial-overlay__instruction"
+    div(class: "tutorial-overlay") do
+      p(class: "#{element} #{element}--#{name}", id: "#{name}-instruction", &)
+    end
   end
 
   def two_lines(first, second)
