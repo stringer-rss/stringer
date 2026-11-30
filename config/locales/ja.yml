@@ -220,13 +220,13 @@ ja:
       title: Stringer speaks
   settings:
     index:
-      description: アプリケーション全体の設定を編集します
       heading: アプリケーション設定
       signup:
-        disable: 無効にする
-        disabled: ユーザー登録は無効です
-        enable: 有効にする
-        enabled: ユーザー登録は有効です
+        disable: "ユーザー登録を無効にする"
+        disabled: "ユーザー登録は無効です。既存のユーザーのみログインできます。"
+        enable: "ユーザー登録を有効にする"
+        enabled: "ユーザー登録は有効です。誰でもアカウントを作成できます。"
+        title: "ユーザー登録"
   starred:
     next: 次
     of: の

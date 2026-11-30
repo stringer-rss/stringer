@@ -220,13 +220,13 @@ he:
       title: סטרינגר עושה סדר ב
   settings:
     index:
-      description: עריכת הגדרות לכל האפליקציה
       heading: הגדרות האפליקציה
       signup:
-        disable: השבתה
-        disabled: הרשמת משתמשים מושבתת
-        enable: הפעלה
-        enabled: הרשמת משתמשים מופעלת
+        disable: "סגירת ההרשמה"
+        disabled: "ההרשמה סגורה. רק משתמשים קיימים יכולים להתחבר."
+        enable: "פתיחת ההרשמה"
+        enabled: "ההרשמה פתוחה. כל מבקר יכול ליצור חשבון."
+        title: "הרשמת משתמשים"
   starred:
     next: הבא
     of: של

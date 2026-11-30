@@ -42,10 +42,6 @@
   color: var(--color-accent);
 }
 
-.setup__label {
-  font-weight: bold;
-}
-
 .setup__actions {
   text-align: center;
 }

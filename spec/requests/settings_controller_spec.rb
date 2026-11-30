@@ -8,7 +8,7 @@ RSpec.describe SettingsController do
       get(settings_path)
 
       expect(rendered).to have_css("h1", text: "Settings")
-        .and have_text("User signups are disabled")
+        .and have_text("Signups are off")
     end
 
     it "displays a disable button when signups are enabled" do
@@ -17,8 +17,8 @@ RSpec.describe SettingsController do
 
       get(settings_path)
 
-      expect(rendered).to have_text("User signups are enabled")
-        .and have_button("Disable")
+      expect(rendered).to have_text("Signups are on")
+        .and have_button("Disable signups")
     end
   end
 

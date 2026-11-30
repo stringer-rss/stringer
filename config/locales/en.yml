@@ -216,12 +216,12 @@ en:
   settings:
     index:
       heading: Application Settings
-      description: Edit application wide settings
       signup:
-        enabled: User signups are enabled
-        disabled: User signups are disabled
-        enable: Enable
-        disable: Disable
+        disable: "Disable signups"
+        disabled: "Signups are off. Only existing users can log in."
+        enable: "Enable signups"
+        enabled: "Signups are on. Anyone who visits can create an account."
+        title: "User signups"
   starred:
     next: Next
     of: of

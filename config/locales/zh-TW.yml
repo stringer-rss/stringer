@@ -207,12 +207,12 @@ zh-TW:
   settings:
     index:
       heading: 應用程式設定
-      description: 編輯應用程式通用設定
       signup:
-        enabled: 使用者註冊已啟用
-        disabled: 使用者註冊已停用
-        enable: 啟用
-        disable: 停用
+        disable: "關閉註冊"
+        disabled: "註冊已關閉。只有現有使用者可以登入。"
+        enable: "開啟註冊"
+        enabled: "註冊已開啟。任何訪客都可以建立帳號。"
+        title: "使用者註冊"
   starred:
     next: 下一頁
     of: 之

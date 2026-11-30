@@ -220,13 +220,13 @@ tr:
       title: Stringer diyoki
   settings:
     index:
-      description: Tum uygulamanin ayarlarini duzenle
       heading: Uygulama ayarlari
       signup:
-        disable: Kapat
-        disabled: Kullanici kayitlari kapali
-        enable: Ac
-        enabled: Kullanici kayitlari acik
+        disable: "Kayıtları kapat"
+        disabled: "Kayıtlar kapalı. Yalnızca mevcut kullanıcılar giriş yapabilir."
+        enable: "Kayıtları aç"
+        enabled: "Kayıtlar açık. Her ziyaretçi hesap oluşturabilir."
+        title: "Kullanıcı kayıtları"
   starred:
     next: Ileri
     of: "/"

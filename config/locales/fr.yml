@@ -220,13 +220,13 @@ fr:
       title: Stringer parle le
   settings:
     index:
-      description: Modifier les paramètres de toute l'application
       heading: Paramètres de l'application
       signup:
-        disable: Désactiver
-        disabled: Les inscriptions sont désactivées
-        enable: Activer
-        enabled: Les inscriptions sont activées
+        disable: "Fermer les inscriptions"
+        disabled: "Les inscriptions sont fermées. Seuls les utilisateurs existants peuvent se connecter."
+        enable: "Ouvrir les inscriptions"
+        enabled: "Les inscriptions sont ouvertes. Tout visiteur peut créer un compte."
+        title: "Inscriptions"
   starred:
     next: Suivant
     of: de
