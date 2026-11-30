@@ -88,35 +88,6 @@ class GoogleReaderController < ApplicationController
     render(plain: "OK")
   end
 
-  def quick_add
-    added = GoogleReaderAPI::QuickAdd.call(params[:quickadd], authorization)
-
-    render(json: added)
-  end
-
-  def subscription_edit
-    edited = GoogleReaderAPI::SubscriptionEdit.call(
-      params,
-      repeated_param("s"),
-      authorization
-    )
-
-    render_ok_or_bad_request(edited)
-  end
-
-  def rename_tag
-    renamed =
-      GoogleReaderAPI::RenameTag.call(params[:s], params[:dest], authorization)
-
-    render_ok_or_bad_request(renamed)
-  end
-
-  def disable_tag
-    disabled = GoogleReaderAPI::DisableTag.call(params[:s], authorization)
-
-    render_ok_or_bad_request(disabled)
-  end
-
   private
 
   def item_ids

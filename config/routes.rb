@@ -36,10 +36,21 @@ Rails.application.routes.draw do
           as: :stream_contents
       post "edit-tag", action: :edit_tag
       post "mark-all-as-read", action: :mark_all_as_read
+    end
+
+    scope "reader/api/0",
+          controller: :google_reader_subscriptions,
+          format: false do
       post "subscription/quickadd", action: :quick_add, as: :quick_add
       post "subscription/edit",
            action: :subscription_edit,
            as: :subscription_edit
+      get "subscription/export",
+          action: :subscription_export,
+          as: :subscription_export
+      post "subscription/import",
+           action: :subscription_import,
+           as: :subscription_import
       post "rename-tag", action: :rename_tag, as: :rename_tag
       post "disable-tag", action: :disable_tag, as: :disable_tag
     end
