@@ -19,15 +19,16 @@ en:
         server_url: "Server URL for apps: %{url}"
         submit: "Set app password"
         turn_off: "Turn off app password"
-      appearance: "Appearance"
       change_password: Change password
       change_username: Change username
       delete_account: Delete account
       delete_account_description:
         Permanently delete your account and all of its feeds and stories.
-      stories_feed_settings: Stories feed settings
+      preferences: "Preferences"
+      save_preferences: "Save preferences"
       title: Account
-      update_appearance: "Update appearance"
+      update_password: "Update password"
+      update_username: "Update username"
       warning_html:
         <strong>Warning!!!</strong> Editing your username or password will
         change your API key as well. You will need to update your credentials

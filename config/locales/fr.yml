@@ -14,14 +14,15 @@ fr:
         server_url: "URL du serveur pour les applications : %{url}"
         submit: "Définir le mot de passe d'application"
         turn_off: "Désactiver le mot de passe d'application"
-      appearance: "Apparence"
       change_password: Changer de mot de passe
       change_username: Changer de nom d'utilisateur
       delete_account: Supprimer le compte
       delete_account_description: Supprimez définitivement votre compte avec tous ses flux et articles.
-      stories_feed_settings: Paramètres des articles
+      preferences: "Préférences"
+      save_preferences: "Enregistrer les préférences"
       title: Compte
-      update_appearance: "Mettre à jour l’apparence"
+      update_password: "Mettre à jour le mot de passe"
+      update_username: "Mettre à jour le nom d’utilisateur"
       warning_html: <strong>Attention !!!</strong> Modifier votre nom d'utilisateur ou votre mot de passe change aussi votre clé d'API. Vous devrez mettre à jour vos identifiants dans tous les clients Fever connectés à Stringer.
     update:
       failure: "Impossible de mettre à jour le compte : %{errors}"

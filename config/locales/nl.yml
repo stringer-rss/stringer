@@ -14,14 +14,15 @@ nl:
         server_url: "Server-URL voor apps: %{url}"
         submit: "App-wachtwoord instellen"
         turn_off: "App-wachtwoord uitschakelen"
-      appearance: "Weergave"
       change_password: Wachtwoord wijzigen
       change_username: Gebruikersnaam wijzigen
       delete_account: Account verwijderen
       delete_account_description: Verwijder je account met alle feeds en artikelen definitief.
-      stories_feed_settings: Instellingen voor artikelen
+      preferences: "Voorkeuren"
+      save_preferences: "Voorkeuren opslaan"
       title: Account
-      update_appearance: "Weergave bijwerken"
+      update_password: "Wachtwoord bijwerken"
+      update_username: "Gebruikersnaam bijwerken"
       warning_html: <strong>Let op!!!</strong> Als je je gebruikersnaam of wachtwoord wijzigt, verandert ook je API-sleutel. Je moet dan je inloggegevens bijwerken in alle Fever-clients die je met Stringer hebt verbonden.
     update:
       failure: "Account kon niet worden bijgewerkt: %{errors}"

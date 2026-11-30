@@ -15,8 +15,7 @@ class Views::Accounts::Show < Views::Base
   def view_template
     h1 { t("accounts.show.title") }
 
-    stories_feed_form
-    appearance_form
+    preferences_form
     username_form
     password_form
     render(Components::AppPasswordForm.new(user:))
@@ -25,79 +24,62 @@ class Views::Accounts::Show < Views::Base
 
   private
 
-  def stories_feed_form
+  def preferences_form
     form_with(model: user, url: account_path) do |form|
-      fieldset do
-        legend { t("accounts.show.stories_feed_settings") }
-        spaced { form.label(:stories_order) }
-        spaced { form.select(:stories_order, enum_options(:stories_order)) }
-        spaced { form.label(:group_stories) }
-        spaced { form.check_box(:group_stories) }
+      settings_section(t("accounts.show.preferences")) do |s|
+        s.body do
+          s.select_field(form, :stories_order, enum_options(:stories_order))
+          s.check_box_field(form, :group_stories)
+          s.select_field(form, :theme, enum_options(:theme))
+        end
+        s.footer { submit(form, t("accounts.show.save_preferences")) }
       end
-      form.submit("Update", class: PRIMARY)
-    end
-  end
-
-  def appearance_form
-    form_with(model: user, url: account_path) do |form|
-      fieldset do
-        legend { t("accounts.show.appearance") }
-        spaced { form.label(:theme) }
-        spaced { form.select(:theme, enum_options(:theme)) }
-      end
-      form.submit(t("accounts.show.update_appearance"), class: PRIMARY)
     end
   end
 
   def username_form
     form_with(model: user, url: account_path) do |form|
-      fieldset do
-        legend { t("accounts.show.change_username") }
-        api_key_warning
-        spaced { form.label(:username) }
-        spaced { form.text_field(:username, required: true) }
-        password_field(form, :password_challenge, "Existing password")
+      settings_section(t("accounts.show.change_username")) do |s|
+        s.body do
+          s.note { raw(t("accounts.show.warning_html")) }
+          s.field(form, :username, type: :text_field)
+          s.field(form, :password_challenge, "Existing password")
+        end
+        s.footer { submit(form, t("accounts.show.update_username")) }
       end
-      form.submit("Update username", class: PRIMARY)
-    end
-  end
-
-  def api_key_warning
-    div(class: "alert alert--danger") do
-      p { raw(t("accounts.show.warning_html")) }
     end
   end
 
   def password_form
     form_with(model: user, url: password_path, scope: :password) do |form|
-      fieldset do
-        legend { t("accounts.show.change_password") }
-        password_field(form, :password_challenge, "Existing password")
-        password_field(form, :password, "New password")
-        password_field(form, :password_confirmation)
+      settings_section(t("accounts.show.change_password")) do |s|
+        s.body do
+          s.field(form, :password_challenge, "Existing password")
+          s.field(form, :password, "New password")
+          s.field(form, :password_confirmation)
+        end
+        s.footer { submit(form, t("accounts.show.update_password")) }
       end
-      form.submit("Update password", class: PRIMARY)
     end
   end
 
   def delete_account
-    fieldset do
-      legend { t("accounts.show.delete_account") }
-      p { t("accounts.show.delete_account_description") }
-      a(href: remove_account_path, class: "button button--danger") do
-        t("accounts.show.delete_account")
+    settings_section(t("accounts.show.delete_account"), danger: true) do |s|
+      s.body { s.note { t("accounts.show.delete_account_description") } }
+      s.footer do
+        a(href: remove_account_path, class: "button button--danger") do
+          t("accounts.show.delete_account")
+        end
       end
     end
   end
 
-  def password_field(form, field, label = nil)
-    spaced { form.label(field, label) }
-    spaced { form.password_field(field, required: true) }
+  def settings_section(title, **, &)
+    render(Components::SettingsSection.new(title:, **), &)
   end
 
-  def spaced
-    yield
-    whitespace
+  def submit(form, text)
+    form.submit(text, class: PRIMARY)
   end
 
   # The enum's values, keyed by their translated labels.

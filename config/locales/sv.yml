@@ -14,14 +14,15 @@ sv:
         server_url: "Server-URL för appar: %{url}"
         submit: "Ange app-lösenord"
         turn_off: "Stäng av app-lösenord"
-      appearance: "Utseende"
       change_password: Byt lösenord
       change_username: Byt användarnamn
       delete_account: Ta bort konto
       delete_account_description: Ta bort ditt konto och alla dess feeds och berättelser permanent.
-      stories_feed_settings: Inställningar för berättelser
+      preferences: "Inställningar"
+      save_preferences: "Spara inställningar"
       title: Konto
-      update_appearance: "Uppdatera utseende"
+      update_password: "Uppdatera lösenord"
+      update_username: "Uppdatera användarnamn"
       warning_html: <strong>Varning!!!</strong> Om du ändrar ditt användarnamn eller lösenord ändras även din API-nyckel. Du behöver uppdatera dina inloggningsuppgifter i alla Fever-klienter som du har anslutit till Stringer.
     update:
       failure: "Det gick inte att uppdatera kontot: %{errors}"

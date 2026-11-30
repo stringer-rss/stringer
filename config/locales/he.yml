@@ -14,14 +14,15 @@ he:
         server_url: "כתובת השרת לאפליקציות: %{url}"
         submit: "הגדרת סיסמת אפליקציות"
         turn_off: "ביטול סיסמת אפליקציות"
-      appearance: "מראה"
       change_password: שינוי סיסמה
       change_username: שינוי שם משתמש
       delete_account: מחיקת חשבון
       delete_account_description: מחיקת החשבון שלך לצמיתות, יחד עם כל הפידים והסיפורים שלו.
-      stories_feed_settings: הגדרות סיפורים
+      preferences: "העדפות"
+      save_preferences: "שמירת העדפות"
       title: חשבון
-      update_appearance: "עדכון מראה"
+      update_password: "עדכון סיסמה"
+      update_username: "עדכון שם משתמש"
       warning_html: <strong>אזהרה!!!</strong> שינוי שם המשתמש או הסיסמה ישנה גם את מפתח ה-API שלך. יהיה עליך לעדכן את פרטי ההתחברות בכל לקוחות Fever שחיברת ל-Stringer.
     update:
       failure: "לא ניתן לעדכן את החשבון: %{errors}"

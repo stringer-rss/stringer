@@ -14,14 +14,15 @@ pt:
         server_url: "URL do servidor para aplicações: %{url}"
         submit: "Definir palavra-passe de aplicações"
         turn_off: "Desativar palavra-passe de aplicações"
-      appearance: "Aparência"
       change_password: Alterar password
       change_username: Alterar nome de utilizador
       delete_account: Apagar conta
       delete_account_description: Apague definitivamente a sua conta e todas as suas feeds e histórias.
-      stories_feed_settings: Definições das histórias
+      preferences: "Preferências"
+      save_preferences: "Guardar preferências"
       title: Conta
-      update_appearance: "Atualizar aparência"
+      update_password: "Atualizar palavra-passe"
+      update_username: "Atualizar nome de utilizador"
       warning_html: <strong>Atenção!!!</strong> Alterar o seu nome de utilizador ou password também altera a sua chave de API. Terá de atualizar as suas credenciais em todos os clientes Fever que ligou ao Stringer.
     update:
       failure: "Não foi possível atualizar a conta: %{errors}"

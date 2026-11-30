@@ -14,14 +14,15 @@ it:
         server_url: "URL del server per le app: %{url}"
         submit: "Imposta password per le app"
         turn_off: "Disattiva password per le app"
-      appearance: "Aspetto"
       change_password: Cambia password
       change_username: Cambia nome utente
       delete_account: Elimina account
       delete_account_description: Elimina definitivamente il tuo account e tutti i suoi feed e storie.
-      stories_feed_settings: Impostazioni delle storie
+      preferences: "Preferenze"
+      save_preferences: "Salva preferenze"
       title: Account
-      update_appearance: "Aggiorna aspetto"
+      update_password: "Aggiorna password"
+      update_username: "Aggiorna nome utente"
       warning_html: <strong>Attenzione!!!</strong> Se modifichi il nome utente o la password, cambierà anche la tua chiave API. Dovrai aggiornare le credenziali in tutti i client Fever che hai collegato a Stringer.
     update:
       failure: "Impossibile aggiornare l'account: %{errors}"
