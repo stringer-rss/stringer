@@ -10,7 +10,7 @@ RSpec.describe FeedsController do
 
       get "/feeds"
 
-      expect(rendered).to have_css("li.feed", count: 2)
+      expect(rendered).to have_css(".feed", count: 2)
     end
 
     it "shows each feed's icon" do
@@ -63,7 +63,8 @@ RSpec.describe FeedsController do
 
       get "/feeds"
 
-      expect(rendered).to have_css(".last-updated-time", text: "Jan 02, 03:04")
+      expect(rendered)
+        .to have_css(".feed__last-updated-time", text: "Jan 02, 03:04")
     end
   end
 

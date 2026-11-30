@@ -12,9 +12,9 @@ class Components::FeedItem < Components::Base
 
   def view_template
     li(class: "feed", id: "feed-#{feed.id}", data: { id: feed.id }) do
-      div(class: "feed-line") do
-        div(class: "feed-title-container") { title }
-        div(class: "feed-actions") { actions }
+      div(class: "feed__line") do
+        div(class: "feed__title-container") { title }
+        div(class: "feed__actions") { actions }
       end
     end
   end
@@ -22,7 +22,7 @@ class Components::FeedItem < Components::Base
   private
 
   def title
-    p(class: ["feed-title", ("feed-unread" if unread?)]) do
+    p(class: ["feed__title", ("feed__title--unread" if unread?)]) do
       status_icon
       whitespace
       render(Components::FeedIcon.new(feed:))
@@ -34,12 +34,13 @@ class Components::FeedItem < Components::Base
   end
 
   def status_icon
-    i(
-      class: "fa fa-circle status #{feed.status_bubble}",
-      aria_hidden: "true",
-      title: status_text.to_s
-    )
+    i(class: status_classes, aria_hidden: "true", title: status_text.to_s)
     span(class: "sr-only") { status_text } if status_text
+  end
+
+  def status_classes
+    bubble = feed.status_bubble
+    ["fa fa-circle feed__status", ("feed__status--#{bubble}" if bubble)]
   end
 
   def actions
@@ -50,7 +51,7 @@ class Components::FeedItem < Components::Base
   end
 
   def read_link
-    span(class: "read-feed") do
+    span(class: "feed__visit") do
       a(
         class: "fa fa-external-link",
         aria_label: "visit feed site",
@@ -60,16 +61,18 @@ class Components::FeedItem < Components::Base
   end
 
   def edit_link
-    span(class: "edit-feed") do
+    span(class: "feed__edit") do
       a(class: "fa fa-edit", aria_label: "Edit", href: "/feeds/#{feed.id}/edit")
     end
   end
 
   def last_updated
-    div(class: "feed-last-updated") do
-      span(class: "last-updated") { t("partials.feed.last_updated") }
+    div(class: "feed__last-updated") do
+      span(class: "feed__last-updated-label") do
+        t("partials.feed.last_updated")
+      end
       whitespace
-      span(class: "last-updated-time") { last_fetched }
+      span(class: "feed__last-updated-time") { last_fetched }
     end
   end
 
@@ -80,7 +83,7 @@ class Components::FeedItem < Components::Base
   end
 
   def delete_button
-    options = { method: :delete, class: "remove-feed" }
+    options = { method: :delete, class: "feed__remove" }
     button_to("/feeds/#{feed.id}", **options, aria: { label: "Delete" }) do
       a(class: "fa fa-times")
     end

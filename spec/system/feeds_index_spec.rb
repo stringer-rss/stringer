@@ -7,7 +7,7 @@ RSpec.describe "feeds/index" do
 
     visit "/feeds"
 
-    expect(page).to have_css("li.feed", count: 2)
+    expect(page).to have_css(".feed", count: 2)
   end
 
   it "displays message to add feeds if there are none" do
@@ -57,7 +57,7 @@ RSpec.describe "feeds/index" do
 
     visit "/feeds"
 
-    expect(page).to have_css(".feed-unread", text: "(2)")
+    expect(page).to have_css(".feed__title--unread", text: "(2)")
   end
 
   it "displays last fetched as Never for new feeds" do
@@ -94,7 +94,7 @@ RSpec.describe "feeds/index" do
 
     visit "/feeds"
 
-    names = all(".feed-title a").map(&:text).map(&:strip)
+    names = all(".feed__title a").map(&:text).map(&:strip)
     expect(names).to eq(["Alpha Feed", "Zebra Feed"])
   end
 end

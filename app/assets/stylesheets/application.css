@@ -1,6 +1,7 @@
 @import "./colors.css";
 @import "./base.css";
 @import "./custom.css";
+@import "./components/feed.css";
 @import "./components/story.css";
 @import "./components/feed_icon.css";
 
@@ -212,15 +213,6 @@ ul#story-list, ul#feed-list {
   margin-left: 0px;
 }
 
-li.feed {
-  margin-bottom: 7px;
-  background-color: var(--color-surface);
-  border-radius: 5px;
-  border: 3px solid var(--color-surface);
-  transform: rotate(0);
-  color: var(--color-text);
-}
-
 .setup a, .footer-links a {
   color: var(--color-accent);
   text-decoration: none;
@@ -237,117 +229,10 @@ a.btn, a.btn:hover {
   color: var(--color-on-accent);
 }
 
-.feed-line {
-  height: 30px;
-  line-height: 30px;
-  cursor: pointer;
-  overflow: hidden;
-  text-overflow: ellipsis;
-  white-space: nowrap;
-}
-
-.feed-title {
-  text-align: left;
-  margin-left: 10px;
-  overflow: hidden;
-}
-
 nav {
   display: flex;
   justify-content: space-between;
   align-items: center;
-}
-
-li.feed .feed-line {
-  cursor: default;
-  display: flex;
-  justify-content: space-between;
-}
-
-li.feed .feed-title {
-  display: inline-block;
-  margin-left: 0px;
-}
-
-li.feed .feed-title a {
-  color: var(--color-text);
-  text-decoration: none;
-}
-
-li.feed .feed-unread {
-  font-weight: bold;
-}
-
-li.feed .feed-title a:hover {
-  color: var(--color-text-hover);
-}
-
-li.feed .feed-title-container {
-  overflow: hidden;
-  text-overflow: ellipsis;
-  white-space: nowrap;
-}
-
-li.feed .status {
-  padding: 8px;
-  width: 14px;
-  color: var(--color-border);
-}
-
-li.feed .status.green {
-  color: var(--color-success);
-}
-
-li.feed .status.yellow {
-  color: var(--color-warning);
-}
-
-li.feed .status.red {
-  color: var(--color-danger);
-}
-
-li.feed .feed-last-updated {
-  text-align: right;
-}
-
-@media (width <= 768px) {
-  li.feed .feed-last-updated {
-    display: none;
-  }
-}
-
-li.feed .last-updated {
-  font-size: 10px;
-}
-
-.feed-actions {
-  display: flex;
-  gap: 10px;
-  justify-content: space-between;
-}
-
-li.feed .edit-feed {
-  cursor: pointer;
-}
-
-li.feed .edit-feed a {
-  color: var(--color-text);
-}
-
-li.feed .remove-feed {
-  padding: 0;
-  cursor: pointer;
-  background: none;
-  border: 0;
-}
-
-li.feed .remove-feed a {
-  text-align: center;
-  color: var(--color-danger-dark);
-}
-
-li.feed .remove-feed a:hover {
-  color: var(--color-danger);
 }
 
 #zen {
