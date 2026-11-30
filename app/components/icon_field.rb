@@ -12,10 +12,10 @@ class Components::IconField < Components::Base
   end
 
   def view_template
-    div(class: "setup-field") do
-      input(class: "form-control", type: "text", **input_attrs)
-      i(class: "fa #{icon} field-icon")
-      label(id: label_id, class: "field-label", for: input_attrs[:id]) do
+    div(class: "field") do
+      input(class: "field__input", type: "text", **input_attrs)
+      i(class: "fa #{icon} field__icon")
+      label(id: label_id, class: "field__label", for: input_attrs[:id]) do
         label_text
       end
     end

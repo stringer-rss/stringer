@@ -1,0 +1,61 @@
+/** @define field; weak */
+
+/*
+ * A text input with its label, and sometimes an icon, drawn inside it
+ * (Components::SetupField, Components::IconField).
+ */
+
+.field {
+  position: relative;
+  margin-bottom: 4px;
+}
+
+.field__input {
+  display: block;
+  width: 100%;
+  line-height: 1.5;
+  color: var(--color-text);
+  appearance: none;
+  background-color: var(--color-surface);
+}
+
+/* Beats the padding on `input[type="text"]` and friends. */
+.field .field__input {
+  padding-right: 36px;
+  padding-left: 100px;
+}
+
+.field__input:focus {
+  outline: 0;
+}
+
+.field__icon {
+  position: absolute;
+  top: 8px;
+  right: 13px;
+  display: block;
+  font-size: 24px;
+  color: var(--color-text-faint);
+  transition: 0.25s;
+}
+
+.field__label {
+  position: absolute;
+  top: 10px;
+  left: 13px;
+  display: block;
+  color: var(--color-text-faint);
+  transition: 0.25s;
+}
+
+.field__input:focus + .field__icon, .field__input:focus ~ .field__label {
+  color: var(--color-text);
+}
+
+.field__select {
+  position: absolute;
+  top: 5px;
+  left: 100px;
+  display: block;
+  width: 244px;
+}

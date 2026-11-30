@@ -1,0 +1,55 @@
+/** @define setup; weak */
+
+/* The narrow, centered layout of the login, setup and feed form pages. */
+
+.setup {
+  width: 500px;
+  padding-top: 100px;
+  margin: 0 auto;
+}
+
+/* For pages with an action bar above the form. */
+.setup--compact {
+  padding-top: 10px;
+}
+
+.setup h1 {
+  text-align: center;
+}
+
+.setup h2 {
+  font-size: 18px;
+  line-height: 22px;
+  text-align: center;
+}
+
+.setup p {
+  text-align: center;
+}
+
+.setup a:not(.button) {
+  color: var(--color-accent);
+  text-decoration: none;
+  border-bottom: 1px dotted var(--color-accent);
+}
+
+.setup a:not(.button):hover {
+  color: var(--color-accent-hover);
+  border-bottom: 1px dotted var(--color-accent-hover);
+}
+
+.setup__accent {
+  color: var(--color-accent);
+}
+
+.setup__label {
+  font-weight: bold;
+}
+
+.setup__actions {
+  text-align: center;
+}
+
+.setup__button {
+  float: right;
+}

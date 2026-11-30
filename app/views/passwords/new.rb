@@ -18,7 +18,7 @@ class Views::Passwords::New < Views::Base
   def heading
     h1 do
       plain("#{t('first_run.password.title')} ")
-      span(class: "orange") { t("first_run.password.anti_social") }
+      span(class: "setup__accent") { t("first_run.password.anti_social") }
       plain(".")
     end
     h2 { t("first_run.password.subtitle") }
@@ -47,7 +47,7 @@ class Views::Passwords::New < Views::Base
     input(
       type: "submit",
       id: "submit",
-      class: "button button--primary float-end",
+      class: "button button--primary setup__button",
       value: t("first_run.password.fields.next")
     )
   end

@@ -3,6 +3,8 @@
 @import "./custom.css";
 @import "./components/button.css";
 @import "./components/feed.css";
+@import "./components/field.css";
+@import "./components/setup.css";
 @import "./components/story.css";
 @import "./components/feed_icon.css";
 
@@ -78,10 +80,6 @@ code {
   max-width: 720px;
   padding: 0 12px;
   margin: 0 auto;
-}
-
-.float-end {
-  float: right !important;
 }
 
 .text-muted {
@@ -167,15 +165,10 @@ ul#story-list, ul#feed-list {
   margin-left: 0px;
 }
 
-.setup a:not(.button), .footer-links a {
+.footer-links a {
   color: var(--color-accent);
   text-decoration: none;
   border-bottom: 1px dotted var(--color-accent);
-}
-
-.setup a:not(.button):hover {
-  color: var(--color-accent-hover);
-  border-bottom: 1px dotted var(--color-accent-hover);
 }
 
 nav {
@@ -204,96 +197,6 @@ nav {
 #zen #gtfo {
   color: var(--color-accent-hover);
   font-weight: bold;
-}
-
-.orange {
-  color: var(--color-accent);
-}
-
-#add-feed-container {
-  padding-top: 10px;
-}
-
-.setup__label {
-  font-weight: bold;
-}
-
-.setup {
-  width: 500px;
-  margin: 0 auto;
-  padding-top: 100px;
-}
-
-.setup h1 {
-  text-align: center;
-}
-
-.setup h2 {
-  text-align: center;
-  font-size: 18px;
-  line-height: 22px;
-}
-
-.setup p {
-  text-align: center;
-}
-
-.setup .field-icon {
-  display: block;
-  color: var(--color-text-faint);
-  font-size: 24px;
-  position: absolute;
-  right: 13px;
-  top: 8px;
-  transition: 0.25s;
-}
-
-.setup .setup-field input:focus + .field-icon {
-  color: var(--color-text);
-}
-
-.setup .setup-field input:focus ~ .field-label {
-  color: var(--color-text);
-}
-
-.setup .field-label {
-  display: block;
-  color: var(--color-text-faint);
-  position: absolute;
-  left: 13px;
-  top: 10px;
-  transition: 0.25s;
-}
-
-.form-control {
-  display: block;
-  width: 100%;
-  line-height: 1.5;
-  color: var(--color-text);
-  appearance: none;
-  background-color: var(--color-surface);
-}
-
-.form-control:focus {
-  outline: 0;
-}
-
-.setup .form-control {
-  padding-left: 100px;
-  padding-right: 36px;
-}
-
-.setup select {
-  display: block;
-  position: absolute;
-  left: 100px;
-  top: 5px;
-  width: 244px;
-}
-
-.setup .setup-field {
-  position: relative;
-  margin-bottom: 4px;
 }
 
 .tutorial-overlay {
@@ -354,10 +257,6 @@ nav {
   left: 200px;
   top: 190px;
   padding-top: 10px;
-}
-
-.center {
-  text-align: center;
 }
 
 .footer-links {

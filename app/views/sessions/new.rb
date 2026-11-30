@@ -17,7 +17,7 @@ class Views::Sessions::New < Views::Base
   def heading
     h1 do
       plain("#{t('sessions.new.title')} ")
-      span(class: "orange") { t("sessions.new.rss") }
+      span(class: "setup__accent") { t("sessions.new.rss") }
       plain(".")
     end
     h2 { t("sessions.new.subtitle") }
@@ -31,7 +31,7 @@ class Views::Sessions::New < Views::Base
       input(
         type: "submit",
         value: t("sessions.new.fields.submit"),
-        class: "button button--primary float-end"
+        class: "button button--primary setup__button"
       )
     end
   end

@@ -13,7 +13,7 @@ class Views::Feeds::New < Views::Base
   def view_template
     div(id: "action-bar") { render(Components::FeedActionBar.new) }
 
-    div(class: "setup", id: "add-feed-container") do
+    div(class: "setup setup--compact", id: "add-feed-container") do
       h1 { t("feeds.add.title") }
       hr
       p { t("feeds.add.description") }
@@ -30,7 +30,7 @@ class Views::Feeds::New < Views::Base
       input(
         type: "submit",
         id: "submit",
-        class: "button button--primary float-end",
+        class: "button button--primary setup__button",
         value: t("feeds.add.fields.submit")
       )
     end
