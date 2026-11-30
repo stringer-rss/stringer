@@ -221,6 +221,7 @@ he:
     previous: קודם
     sorry: טרם סימנת סיפורים בכוכב!
   stories:
+    by_author: "מאת %{author}"
     keep_unread: סמן כלא נקרא
     refresh: רענון הסיפור מהפיד
     star: סימון בכוכב

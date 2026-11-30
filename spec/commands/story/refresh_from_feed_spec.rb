@@ -48,6 +48,15 @@ RSpec.describe RefreshFromFeed do
         .to have_attributes(title: "Updated title", body: "Updated content")
     end
 
+    it "updates the author" do
+      story = create(:story, entry_id: "entry-guid", author: "Old author")
+      entry = create_entry(author: "Updated author")
+      stub_raw_feed(story.feed, entries: [entry])
+
+      expect { described_class.call(story) }
+        .to change_record(story, :author).to("Updated author")
+    end
+
     it "updates the permalink" do
       story = create_refreshable_story
 

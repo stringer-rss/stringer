@@ -221,6 +221,7 @@ sv:
     previous: Föregående
     sorry: Tyvärr, du har inte stjärnmärkt några berättelser än!
   stories:
+    by_author: "av %{author}"
     keep_unread: Behåll oläst
     refresh: Uppdatera berättelsen från feeden
     star: Stjärnmärk

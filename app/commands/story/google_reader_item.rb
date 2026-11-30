@@ -15,8 +15,7 @@ module GoogleReaderItem
     def call(story, id:, feed_stream_id:, text_key: :content)
       {
         id:,
-        title: story.title,
-        published: Integer(story.published),
+        **about(story),
         **fetched_at(story),
         **links(story),
         text_key => { direction: "ltr", content: story.body },
@@ -31,6 +30,14 @@ module GoogleReaderItem
     end
 
     private
+
+    def about(story)
+      {
+        title: story.title,
+        author: story.author,
+        published: Integer(story.published)
+      }.compact
+    end
 
     # When Stringer fetched the story. Unsaved stories don't have a time yet.
     def fetched_at(story)

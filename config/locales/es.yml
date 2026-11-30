@@ -221,6 +221,7 @@ es:
     previous: Anterior
     sorry: ¡Lo siento, aún no has destacado ninguna historia!
   stories:
+    by_author: "por %{author}"
     keep_unread: Dejar sin leer
     refresh: Refrescar la historia desde el feed
     star: Destacar

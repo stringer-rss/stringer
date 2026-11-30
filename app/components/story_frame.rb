@@ -59,8 +59,15 @@ class Components::StoryFrame < Components::Base
         a(href: story.permalink) { stored_html(story.title) }
         enclosure_link
       end
+      author
       div(class: "story__content") { stored_html(story.body) }
     end
+  end
+
+  def author
+    return unless story.author
+
+    p(class: "story__author") { t("stories.by_author", author: story.author) }
   end
 
   def enclosure_link

@@ -221,6 +221,7 @@ tr:
     previous: Önceki
     sorry: Uzgunum, henuz hic bir hikayeyi yildizlamadiniz!
   stories:
+    by_author: "Yazar: %{author}"
     keep_unread: Okunmadi olarak tut
     refresh: Hikayeyi beslemeden yenile
     star: Yıldızla

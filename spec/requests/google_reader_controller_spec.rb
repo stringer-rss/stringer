@@ -458,6 +458,20 @@ RSpec.describe GoogleReaderController do
       expect(items.sole["origin"]).to include(expected)
     end
 
+    it "includes the author" do
+      story = create(:story, author: "Jane Smith")
+
+      contents(story.id)
+
+      expect(items.sole["author"]).to eq("Jane Smith")
+    end
+
+    it "leaves out the author when there isn't one" do
+      contents(create(:story).id)
+
+      expect(items.sole).not_to have_key("author")
+    end
+
     it "links the story's feed to its site" do
       feed = create(:feed, site_url: "https://example.com/")
 

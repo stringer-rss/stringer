@@ -221,6 +221,7 @@ de:
     previous: Vorherige
     sorry: Bislang keine Einträge als Favoriten markiert.
   stories:
+    by_author: "von %{author}"
     keep_unread: Als ungelesen behalten
     refresh: Geschichte aus dem Feed aktualisieren
     star: Als Favorit markieren

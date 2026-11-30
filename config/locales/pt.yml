@@ -221,6 +221,7 @@ pt:
     previous: Anterior
     sorry: Desculpe, ainda não marcou nenhuma história como favorita!
   stories:
+    by_author: "por %{author}"
     keep_unread: Continuar como não lido
     refresh: Atualizar a história a partir da feed
     star: Adicionar aos favoritos

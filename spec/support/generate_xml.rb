@@ -41,13 +41,19 @@ module GenerateXml
       xml.item do
         xml.title(item.title)
         xml.link(item.url)
-        xml.guid(item.guid) if item.try(:guid)
         xml.pubDate(item.published)
         xml["content"].encoded(item.content)
-        if item.try(:enclosure_url)
-          xml.enclosure(url: item.enclosure_url, type: "audio/mpeg", length: 0)
-        end
+        build_optional(xml, item)
       end
+    end
+
+    # Elements only some items carry.
+    def build_optional(xml, item)
+      xml.guid(item.guid) if item.try(:guid)
+      xml.author(item.author) if item.try(:author)
+      return unless item.try(:enclosure_url)
+
+      xml.enclosure(url: item.enclosure_url, type: "audio/mpeg", length: 0)
     end
   end
 end

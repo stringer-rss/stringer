@@ -221,6 +221,7 @@ pt-BR:
     previous: Anterior
     sorry: Desculpe, você ainda não tem histórias com estrela!
   stories:
+    by_author: "por %{author}"
     keep_unread: Continue não lido
     refresh: Atualizar a história a partir do feed
     star: Marcar com estrela
