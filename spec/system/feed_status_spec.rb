@@ -7,7 +7,7 @@ RSpec.describe "feed status bubbles" do
 
     visit("/feeds")
 
-    expect(page).to have_css(".status.green")
+    expect(page).to have_css(".feed__status--green")
   end
 
   it "shows a red status for a feed that has never successfully fetched" do
@@ -16,7 +16,7 @@ RSpec.describe "feed status bubbles" do
 
     visit("/feeds")
 
-    expect(page).to have_css(".status.red")
+    expect(page).to have_css(".feed__status--red")
   end
 
   it "shows a yellow status for a red feed that has stories" do
@@ -26,7 +26,7 @@ RSpec.describe "feed status bubbles" do
 
     visit("/feeds")
 
-    expect(page).to have_css(".status.yellow")
+    expect(page).to have_css(".feed__status--yellow")
   end
 
   it "shows the status text as a title" do
@@ -34,6 +34,6 @@ RSpec.describe "feed status bubbles" do
     create(:feed, status: :green)
     visit("/feeds")
 
-    expect(page).to have_css(".status.green[title='Success!']")
+    expect(page).to have_css(".feed__status--green[title='Success!']")
   end
 end

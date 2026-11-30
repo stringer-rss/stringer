@@ -1,0 +1,109 @@
+/** @define feed; weak */
+
+/* One feed in the feeds list (Components::FeedItem). */
+
+.feed {
+  margin-bottom: 7px;
+  color: var(--color-text);
+  background-color: var(--color-surface);
+  border: 3px solid var(--color-surface);
+  border-radius: 5px;
+  transform: rotate(0);
+}
+
+.feed__line {
+  display: flex;
+  justify-content: space-between;
+  height: 30px;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  line-height: 30px;
+  white-space: nowrap;
+}
+
+.feed__title-container {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.feed__title {
+  display: inline-block;
+  overflow: hidden;
+  text-align: left;
+}
+
+.feed__title--unread {
+  font-weight: bold;
+}
+
+.feed__title a {
+  color: var(--color-text);
+  text-decoration: none;
+}
+
+.feed__title a:hover {
+  color: var(--color-text-hover);
+}
+
+.feed__status {
+  width: 14px;
+  padding: 8px;
+  color: var(--color-border);
+}
+
+.feed__status--green {
+  color: var(--color-success);
+}
+
+.feed__status--yellow {
+  color: var(--color-warning);
+}
+
+.feed__status--red {
+  color: var(--color-danger);
+}
+
+.feed__actions {
+  display: flex;
+  gap: 10px;
+  justify-content: space-between;
+}
+
+.feed__last-updated {
+  text-align: right;
+}
+
+@media (width <= 768px) {
+  .feed__last-updated {
+    display: none;
+  }
+}
+
+.feed__last-updated-label {
+  font-size: 10px;
+}
+
+.feed__edit {
+  cursor: pointer;
+}
+
+.feed__edit .fa {
+  color: var(--color-text);
+}
+
+.feed__remove {
+  padding: 0;
+  cursor: pointer;
+  background: none;
+  border: 0;
+}
+
+.feed__remove .fa {
+  color: var(--color-danger-dark);
+  text-align: center;
+}
+
+.feed__remove .fa:hover {
+  color: var(--color-danger);
+}
