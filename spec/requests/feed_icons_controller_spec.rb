@@ -45,4 +45,36 @@ RSpec.describe FeedIconsController do
     expect { get(feed_icon_path(icon.feed)) }
       .to raise_error(Authorization::NotAuthorizedError)
   end
+
+  describe "#signed" do
+    def signed_path(icon)
+      signed_feed_icon_path(icon.signed_id(purpose: :feed_icon))
+    end
+
+    it "serves the icon without logging in" do
+      icon = create(:feed_icon)
+
+      get(signed_path(icon))
+
+      expect(response.body).to eq(icon.data)
+    end
+
+    it "returns not found for a token that doesn't match" do
+      create(:feed_icon)
+
+      get(signed_feed_icon_path("not-a-real-token"))
+
+      expect(response).to have_http_status(:not_found)
+    end
+
+    it "returns not found once the feed is deleted" do
+      icon = create(:feed_icon)
+      path = signed_path(icon)
+      icon.feed.destroy!
+
+      get(path)
+
+      expect(response).to have_http_status(:not_found)
+    end
+  end
 end

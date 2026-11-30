@@ -155,6 +155,20 @@ RSpec.describe GoogleReaderController do
       expect(subscriptions.sole["htmlUrl"]).to eq("https://example.com/")
     end
 
+    it "links each feed's icon with a signed URL" do
+      icon = create(:feed_icon, feed: create(:feed, user: api_user))
+
+      get(subscriptions.sole["iconUrl"])
+
+      expect(response.body).to eq(icon.data)
+    end
+
+    it "leaves the icon URL empty for feeds without an icon" do
+      create(:feed, user: api_user)
+
+      expect(subscriptions.sole["iconUrl"]).to eq("")
+    end
+
     it "lists each feed's group as a label" do
       group = create(:feed, :with_group, user: api_user).group
 
