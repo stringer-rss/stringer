@@ -52,10 +52,11 @@
   color: var(--color-text);
 }
 
+/* Narrower on small screens, so it stays inside the field. */
 .field__select {
   position: absolute;
   top: 5px;
   left: 100px;
   display: block;
-  width: 244px;
+  width: min(244px, calc(100% - 136px));
 }

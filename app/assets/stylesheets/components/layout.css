@@ -9,8 +9,10 @@
   min-height: 100vh;
 }
 
+/* The bottom padding keeps long pages off the footer. */
 .layout__frame {
   flex-grow: 1;
+  padding-bottom: 20px;
   border-top: 7px solid var(--color-frame);
 }
 
