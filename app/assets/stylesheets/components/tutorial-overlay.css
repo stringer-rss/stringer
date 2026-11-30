@@ -12,6 +12,17 @@
   pointer-events: none;
 }
 
+/*
+ * The notes at the sides need about 90px outside the page on each side,
+ * plus room for a scrollbar.
+ * Narrower screens get the list in tutorial-guide.css instead.
+ */
+@media (width < 940px) {
+  .tutorial-overlay {
+    display: none;
+  }
+}
+
 .tutorial-overlay__instruction {
   position: relative;
   font-size: 28px;

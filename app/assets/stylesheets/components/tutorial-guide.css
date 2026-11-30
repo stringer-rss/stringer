@@ -1,0 +1,61 @@
+/** @define tutorial-guide; weak */
+
+/*
+ * The tutorial's instructions as a list (Components::TutorialGuide). It
+ * replaces the handwritten notes (tutorial-overlay.css) on screens too narrow
+ * for them, so the two share the 940px breakpoint.
+ */
+
+.tutorial-guide {
+  display: none;
+  max-width: 280px;
+  padding: 0;
+  margin: 8px auto 20px;
+  text-align: left;
+  list-style: none;
+}
+
+@media (width < 940px) {
+  .tutorial-guide {
+    display: block;
+  }
+}
+
+.tutorial-guide__item {
+  display: flex;
+  gap: 14px;
+  align-items: center;
+  margin-bottom: 10px;
+}
+
+/* Looks like the action bar button it stands for. */
+.tutorial-guide__icon {
+  display: inline-flex;
+  flex-shrink: 0;
+  align-items: center;
+  justify-content: center;
+  width: 34px;
+  height: 34px;
+  color: var(--color-on-accent);
+  background-color: var(--color-button);
+  border-radius: 0.375rem;
+  box-shadow: inset 0 -3px 0 color-mix(in srgb, var(--color-shadow) 12%, transparent);
+}
+
+.tutorial-guide__icon--primary {
+  background-color: var(--color-accent);
+}
+
+/* Looks like a story row. */
+.tutorial-guide__icon--story {
+  color: var(--color-text);
+  background-color: var(--color-surface);
+  border-radius: 5px;
+  box-shadow: none;
+}
+
+.tutorial-guide__text {
+  font-family: "Reenie Beanie", cursive;
+  font-size: 26px;
+  line-height: 1;
+}
