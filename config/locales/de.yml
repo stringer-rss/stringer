@@ -14,12 +14,14 @@ de:
         server_url: "Server-URL für Apps: %{url}"
         submit: "App-Passwort festlegen"
         turn_off: "App-Passwort deaktivieren"
+      appearance: "Darstellung"
       change_password: Passwort ändern
       change_username: Benutzernamen ändern
       delete_account: Konto löschen
       delete_account_description: Lösche dein Konto mit allen Feeds und Geschichten endgültig.
       stories_feed_settings: Einstellungen für Geschichten
       title: Konto
+      update_appearance: "Darstellung aktualisieren"
       warning_html: <strong>Achtung!!!</strong> Wenn du deinen Benutzernamen oder dein Passwort änderst, ändert sich auch dein API-Schlüssel. Du musst deine Zugangsdaten dann in allen Fever-Clients aktualisieren, die du mit Stringer verbunden hast.
     update:
       failure: "Konto konnte nicht aktualisiert werden: %{errors}"
@@ -31,9 +33,14 @@ de:
         app_password_confirmation: "App-Passwort bestätigen"
         group_stories: Geschichten nach Feed gruppieren
         stories_order: Reihenfolge der Geschichten
+        theme: "Farbschema"
       user/stories_order:
         asc: Älteste zuerst
         desc: Neueste zuerst
+      user/theme:
+        dark: "Dunkel"
+        light: "Hell"
+        system: "Wie das System"
   app_passwords:
     destroy:
       success: "App-Passwort deaktiviert"

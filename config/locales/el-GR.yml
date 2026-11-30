@@ -14,12 +14,14 @@ el-GR:
         server_url: "URL διακομιστή για εφαρμογές: %{url}"
         submit: "Ορισμός κωδικού εφαρμογών"
         turn_off: "Απενεργοποίηση κωδικού εφαρμογών"
+      appearance: "Εμφάνιση"
       change_password: Αλλαγή κωδικού
       change_username: Αλλαγή ονόματος χρήστη
       delete_account: Διαγραφή λογαριασμού
       delete_account_description: Διαγράψτε οριστικά τον λογαριασμό σας και όλα τα ιστολόγια και τις ειδήσεις του.
       stories_feed_settings: Ρυθμίσεις ειδήσεων
       title: Λογαριασμός
+      update_appearance: "Ενημέρωση εμφάνισης"
       warning_html: <strong>Προσοχή!!!</strong> Αν αλλάξετε το όνομα χρήστη ή τον κωδικό σας, θα αλλάξει και το κλειδί API. Θα χρειαστεί να ενημερώσετε τα στοιχεία σύνδεσης σε όσα προγράμματα Fever έχετε συνδέσει με το Stringer.
     update:
       failure: "Δεν ήταν δυνατή η ενημέρωση του λογαριασμού: %{errors}"
@@ -31,9 +33,14 @@ el-GR:
         app_password_confirmation: "Επιβεβαίωση κωδικού εφαρμογών"
         group_stories: Ομαδοποίηση ειδήσεων ανά ιστολόγιο
         stories_order: Σειρά ειδήσεων
+        theme: "Θέμα"
       user/stories_order:
         asc: Παλαιότερες πρώτα
         desc: Νεότερες πρώτα
+      user/theme:
+        dark: "Σκοτεινό"
+        light: "Φωτεινό"
+        system: "Όπως το σύστημα"
   app_passwords:
     destroy:
       success: "Ο κωδικός εφαρμογών απενεργοποιήθηκε"

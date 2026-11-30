@@ -7,6 +7,10 @@ the date the change landed on `main`.
 
 ### New features
 
+- **Theme setting.** The account page has a new Appearance section where
+  you can pick a light or dark theme, or keep following your device's
+  setting (the default).
+
 - **Story authors.** Stories now show who wrote them, when the feed says,
   and the Fever and Google Reader APIs pass the author on to apps. Only
   stories fetched from now on have an author; refreshing an older story

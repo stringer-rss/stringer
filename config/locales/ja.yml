@@ -14,12 +14,14 @@ ja:
         server_url: "アプリに入力するサーバー URL: %{url}"
         submit: "アプリ用パスワードを設定"
         turn_off: "アプリ用パスワードを無効にする"
+      appearance: "外観"
       change_password: パスワードを変更
       change_username: ユーザー名を変更
       delete_account: アカウントの削除
       delete_account_description: アカウントと、そのすべてのフィードとストーリーを完全に削除します。
       stories_feed_settings: ストーリーの設定
       title: アカウント
+      update_appearance: "外観を更新"
       warning_html: <strong>注意！！！</strong>ユーザー名またはパスワードを変更すると、API キーも変わります。Stringer に接続しているすべての Fever クライアントで認証情報を更新する必要があります。
     update:
       failure: "アカウントを更新できませんでした: %{errors}"
@@ -31,9 +33,14 @@ ja:
         app_password_confirmation: "アプリ用パスワード（確認）"
         group_stories: フィードごとにストーリーをまとめる
         stories_order: ストーリーの並び順
+        theme: "テーマ"
       user/stories_order:
         asc: 古い順
         desc: 新しい順
+      user/theme:
+        dark: "ダーク"
+        light: "ライト"
+        system: "システムに合わせる"
   app_passwords:
     destroy:
       success: "アプリ用パスワードを無効にしました"

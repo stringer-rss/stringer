@@ -38,7 +38,13 @@ class AccountsController < ApplicationController
 
   def user_params
     params.expect(
-      user: [:username, :password_challenge, :stories_order, :group_stories]
+      user: [
+        :username,
+        :password_challenge,
+        :stories_order,
+        :group_stories,
+        :theme
+      ]
     )
   end
 end

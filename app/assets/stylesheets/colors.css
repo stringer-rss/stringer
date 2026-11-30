@@ -1,9 +1,9 @@
 /*
  * Color variables, named for what each color is for rather than how it
  * looks. Each holds a light and a dark value; `color-scheme` picks one,
- * following the system setting. Use these rather than
- * `prefers-color-scheme` media queries, so that setting `color-scheme`
- * on the page can force one theme.
+ * following the system setting unless the user chose a theme (the layout
+ * sets `data-theme` on `<html>`). Use these rather than
+ * `prefers-color-scheme` media queries, which ignore the user's choice.
  */
 
 :root {
@@ -38,4 +38,13 @@
   --color-danger-border: light-dark(#f1aeb5, #842029);
   --color-shadow: #000;
   --color-backdrop: rgb(0 0 0 / 50%);
+}
+
+/* A theme the user chose on the account page. */
+:root[data-theme="light"] {
+  color-scheme: light;
+}
+
+:root[data-theme="dark"] {
+  color-scheme: dark;
 }

@@ -14,12 +14,14 @@ tr:
         server_url: "Uygulamalar icin sunucu adresi: %{url}"
         submit: "Uygulama parolasi belirle"
         turn_off: "Uygulama parolasini kapat"
+      appearance: "Görünüm"
       change_password: Sifreyi degistir
       change_username: Kullanici adini degistir
       delete_account: Hesabi sil
       delete_account_description: Hesabinizi tum beslemeleri ve hikayeleriyle birlikte kalici olarak silin.
       stories_feed_settings: Hikaye ayarlari
       title: Hesap
+      update_appearance: "Görünümü güncelle"
       warning_html: <strong>Dikkat!!!</strong> Kullanici adinizi veya sifrenizi degistirirseniz API anahtariniz da degisir. Stringer'a bagladiginiz tum Fever istemcilerinde giris bilgilerinizi guncellemeniz gerekir.
     update:
       failure: "Hesap guncellenemedi: %{errors}"
@@ -31,9 +33,14 @@ tr:
         app_password_confirmation: "Uygulama parolasini onayla"
         group_stories: Hikayeleri beslemeye gore grupla
         stories_order: Hikaye sirasi
+        theme: "Tema"
       user/stories_order:
         asc: Once en eski
         desc: Once en yeni
+      user/theme:
+        dark: "Koyu"
+        light: "Açık"
+        system: "Sistemle aynı"
   app_passwords:
     destroy:
       success: "Uygulama parolasi kapatildi"

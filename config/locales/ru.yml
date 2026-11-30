@@ -14,12 +14,14 @@ ru:
         server_url: "Адрес сервера для приложений: %{url}"
         submit: "Задать пароль для приложений"
         turn_off: "Отключить пароль для приложений"
+      appearance: "Оформление"
       change_password: Сменить пароль
       change_username: Сменить имя пользователя
       delete_account: Удалить аккаунт
       delete_account_description: Навсегда удалить ваш аккаунт со всеми его фидами и историями.
       stories_feed_settings: Настройки историй
       title: Аккаунт
+      update_appearance: "Обновить оформление"
       warning_html: <strong>Внимание!!!</strong> При смене имени пользователя или пароля изменится и ваш ключ API. Вам нужно будет обновить данные для входа во всех клиентах Fever, подключённых к Stringer.
     update:
       failure: "Не удалось обновить аккаунт: %{errors}"
@@ -31,9 +33,14 @@ ru:
         app_password_confirmation: "Подтверждение пароля для приложений"
         group_stories: Группировать истории по фидам
         stories_order: Порядок историй
+        theme: "Тема"
       user/stories_order:
         asc: Сначала старые
         desc: Сначала новые
+      user/theme:
+        dark: "Тёмная"
+        light: "Светлая"
+        system: "Как в системе"
   app_passwords:
     destroy:
       success: "Пароль для приложений отключён"

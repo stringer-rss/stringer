@@ -14,12 +14,14 @@ zh-TW:
         server_url: "應用程式使用的伺服器網址：%{url}"
         submit: "設定應用程式密碼"
         turn_off: "關閉應用程式密碼"
+      appearance: "外觀"
       change_password: 變更密碼
       change_username: 變更使用者名稱
       delete_account: 刪除帳戶
       delete_account_description: 永久刪除你的帳戶及其所有訂閱和文章。
       stories_feed_settings: 文章設定
       title: 帳戶
+      update_appearance: "更新外觀"
       warning_html:
         <strong>警告！</strong>編輯您的使用者名稱或密碼將同時變更您的 API 金鑰。您需要更新任何已連接至 Stringer 的
         Fever 客戶端中的認證資訊。
@@ -246,6 +248,11 @@ zh-TW:
         app_password_confirmation: "確認應用程式密碼"
         group_stories: "依來源分組文章"
         stories_order: "文章排序方式"
+        theme: "主題"
       user/stories_order:
         asc: "最舊優先"
         desc: "最新優先"
+      user/theme:
+        dark: "深色"
+        light: "淺色"
+        system: "跟隨系統"
