@@ -18,12 +18,17 @@ class Components::AppPasswordForm < Components::Base
         password_field(form, :app_password)
         password_field(form, :app_password_confirmation)
       end
-      form.submit(t("accounts.show.app_password.submit"))
+      submit_button(form)
     end
     turn_off_button
   end
 
   private
+
+  def submit_button(form)
+    text = t("accounts.show.app_password.submit")
+    form.submit(text, class: "button button--primary")
+  end
 
   # Its own scope, so its fields don't share ids with the other forms on the
   # account page.

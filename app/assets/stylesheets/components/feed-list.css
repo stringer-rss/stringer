@@ -1,0 +1,8 @@
+/** @define feed-list; weak */
+
+/* The list of feeds on the feeds page. */
+
+.feed-list {
+  margin-left: 0;
+  list-style-type: none;
+}

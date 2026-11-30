@@ -18,7 +18,7 @@ class Views::Feeds::Show < Views::Base
     div(class: "action-bar") { render(Components::SingleFeedActionBar.new(feed:)) }
     render(Components::MarkAllAsReadModal.new(stories: unread_stories))
 
-    div(id: "feed-title") { feed.name }
+    div(class: "feed-heading") { feed.name }
 
     render(Components::StoryList.new(stories:, title: site_title))
   end

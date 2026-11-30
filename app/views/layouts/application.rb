@@ -17,14 +17,14 @@ class Views::Layouts::Application < Components::Base
 
     html(lang: I18n.locale) do
       head { head_tags }
-      body { page_body(&) }
+      body(class: "layout") { page_body(&) }
     end
   end
 
   private
 
   def page_body(&)
-    div(id: "frame") { frame(&) }
+    div(id: "frame", class: "layout__frame") { frame(&) }
     div(id: "footer") { render(Components::Footer.new) }
   end
 
@@ -52,6 +52,6 @@ class Views::Layouts::Application < Components::Base
   def frame(&)
     render(Components::Flash.new)
     render(Components::Shortcuts.new) if current_user
-    div(class: "container", &)
+    div(class: "layout__container", &)
   end
 end
