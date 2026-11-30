@@ -20,12 +20,13 @@ es:
       delete_account: Eliminar cuenta
       delete_account_description: Elimina para siempre tu cuenta y todos sus feeds e historias.
       new_password: "Nueva contraseña"
+      password_note: "Las aplicaciones Fever inician sesión con tu contraseña, así que tendrás que actualizarla también en ellas. Las aplicaciones que usan tu contraseña de aplicaciones no se ven afectadas."
       preferences: "Preferencias"
       save_preferences: "Guardar preferencias"
       title: Cuenta
       update_password: "Actualizar contraseña"
       update_username: "Actualizar nombre de usuario"
-      warning_html: <strong>¡¡¡Atención!!!</strong> Si cambias tu nombre de usuario o tu contraseña, también cambiará tu clave de API. Tendrás que actualizar tus credenciales en todos los clientes de Fever que hayas conectado a Stringer.
+      username_note: "Las aplicaciones que se sincronizan con Stringer inician sesión con tu nombre de usuario, así que tendrás que actualizarlo también en ellas."
     update:
       failure: "No se pudo actualizar la cuenta: %{errors}"
       success: Cuenta actualizada

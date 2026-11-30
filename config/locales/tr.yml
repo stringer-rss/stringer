@@ -20,12 +20,13 @@ tr:
       delete_account: Hesabi sil
       delete_account_description: Hesabinizi tum beslemeleri ve hikayeleriyle birlikte kalici olarak silin.
       new_password: "Yeni şifre"
+      password_note: "Fever uygulamaları şifrenizle giriş yapar, bu yüzden onu orada da güncellemeniz gerekir. Uygulama şifrenizi kullanan uygulamalar etkilenmez."
       preferences: "Tercihler"
       save_preferences: "Tercihleri kaydet"
       title: Hesap
       update_password: "Şifreyi güncelle"
       update_username: "Kullanıcı adını güncelle"
-      warning_html: <strong>Dikkat!!!</strong> Kullanici adinizi veya sifrenizi degistirirseniz API anahtariniz da degisir. Stringer'a bagladiginiz tum Fever istemcilerinde giris bilgilerinizi guncellemeniz gerekir.
+      username_note: "Stringer ile eşitlenen uygulamalar kullanıcı adınızla giriş yapar, bu yüzden onu bu uygulamalarda da güncellemeniz gerekir."
     update:
       failure: "Hesap guncellenemedi: %{errors}"
       success: Hesap guncellendi

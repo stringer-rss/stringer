@@ -20,12 +20,13 @@ he:
       delete_account: מחיקת חשבון
       delete_account_description: מחיקת החשבון שלך לצמיתות, יחד עם כל הפידים והסיפורים שלו.
       new_password: "סיסמה חדשה"
+      password_note: "אפליקציות Fever מתחברות עם הסיסמה שלך, לכן יהיה צריך לעדכן אותה גם בהן. אפליקציות שמשתמשות בסיסמת האפליקציות לא יושפעו."
       preferences: "העדפות"
       save_preferences: "שמירת העדפות"
       title: חשבון
       update_password: "עדכון סיסמה"
       update_username: "עדכון שם משתמש"
-      warning_html: <strong>אזהרה!!!</strong> שינוי שם המשתמש או הסיסמה ישנה גם את מפתח ה-API שלך. יהיה עליך לעדכן את פרטי ההתחברות בכל לקוחות Fever שחיברת ל-Stringer.
+      username_note: "אפליקציות שמסתנכרנות עם Stringer מתחברות עם שם המשתמש שלך, לכן יהיה צריך לעדכן אותו גם בהן."
     update:
       failure: "לא ניתן לעדכן את החשבון: %{errors}"
       success: החשבון עודכן

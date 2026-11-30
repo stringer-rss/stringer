@@ -20,12 +20,13 @@ nl:
       delete_account: Account verwijderen
       delete_account_description: Verwijder je account met alle feeds en artikelen definitief.
       new_password: "Nieuw wachtwoord"
+      password_note: "Fever-apps loggen in met je wachtwoord. Je moet het dus ook daar bijwerken. Apps die je app-wachtwoord gebruiken, merken er niets van."
       preferences: "Voorkeuren"
       save_preferences: "Voorkeuren opslaan"
       title: Account
       update_password: "Wachtwoord bijwerken"
       update_username: "Gebruikersnaam bijwerken"
-      warning_html: <strong>Let op!!!</strong> Als je je gebruikersnaam of wachtwoord wijzigt, verandert ook je API-sleutel. Je moet dan je inloggegevens bijwerken in alle Fever-clients die je met Stringer hebt verbonden.
+      username_note: "Apps die met Stringer synchroniseren, loggen in met je gebruikersnaam. Je moet die dus ook in die apps bijwerken."
     update:
       failure: "Account kon niet worden bijgewerkt: %{errors}"
       success: Account bijgewerkt
