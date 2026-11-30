@@ -34,7 +34,7 @@ class AppPasswordsController < ApplicationController
   # leaving the field out.
   def app_password_params
     params
-      .expect(user: [
+      .expect(app_password: [
                 :password_challenge,
                 :app_password,
                 :app_password_confirmation

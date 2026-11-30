@@ -11,7 +11,7 @@ class Components::AppPasswordForm < Components::Base
   end
 
   def view_template
-    form_with(model: user, url: app_password_path, method: :put) do |form|
+    form_with(**form_options) do |form|
       fieldset do
         intro
         password_field(form, :password_challenge, "Existing password")
@@ -24,6 +24,12 @@ class Components::AppPasswordForm < Components::Base
   end
 
   private
+
+  # Its own scope, so its fields don't share ids with the other forms on the
+  # account page.
+  def form_options
+    { model: user, url: app_password_path, method: :put, scope: :app_password }
+  end
 
   def intro
     legend { t("accounts.show.app_password.title") }
