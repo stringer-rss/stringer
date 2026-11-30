@@ -220,13 +220,13 @@ pt:
       title: Stringer fala
   settings:
     index:
-      description: Editar as definições de toda a aplicação
       heading: Definições da aplicação
       signup:
-        disable: Desativar
-        disabled: Os registos de utilizadores estão desativados
-        enable: Ativar
-        enabled: Os registos de utilizadores estão ativados
+        disable: "Desativar registo"
+        disabled: "O registo está desativado. Apenas os utilizadores existentes podem iniciar sessão."
+        enable: "Ativar registo"
+        enabled: "O registo está ativado. Qualquer visitante pode criar uma conta."
+        title: "Registo de utilizadores"
   starred:
     next: Próximo
     of: de

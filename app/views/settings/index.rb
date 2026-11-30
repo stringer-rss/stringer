@@ -11,15 +11,9 @@ class Views::Settings::Index < Views::Base
   def page_title = t("page_titles.settings")
 
   def view_template
-    div(class: "action-bar") { render(Components::FeedActionBar.new) }
+    h1 { t("settings.index.heading") }
 
-    div(class: "setup") do
-      h1 { t("settings.index.heading") }
-      hr
-      p { t("settings.index.description") }
-      hr
-      div { signup_form }
-    end
+    signup_form
   end
 
   private
@@ -27,27 +21,39 @@ class Views::Settings::Index < Views::Base
   def signup_form
     url = setting_path(setting)
     form_with(model: setting, scope: :setting, url:) do |form|
-      if Setting::UserSignup.enabled?
-        disable_signups(form)
-      else
-        enable_signups(form)
+      title = t("settings.index.signup.title")
+      render(Components::SettingsSection.new(title:)) do |section|
+        signup_fields(section, form)
       end
     end
   end
 
-  def disable_signups(form)
-    form.hidden_field(:enabled, value: false)
-    span(class: "setup__label") { t("settings.index.signup.enabled") }
-    submit(form, t("settings.index.signup.disable"))
+  # Each state offers to switch to the other.
+  def signup_fields(section, form)
+    if Setting::UserSignup.enabled?
+      disable_signups(section, form)
+    else
+      enable_signups(section, form)
+    end
   end
 
-  def enable_signups(form)
-    form.hidden_field(:enabled, value: true)
-    span(class: "setup__label") { t("settings.index.signup.disabled") }
-    submit(form, t("settings.index.signup.enable"))
+  def disable_signups(section, form)
+    section.body { section.note { t("settings.index.signup.enabled") } }
+    section.footer do
+      form.hidden_field(:enabled, value: false)
+      submit(form, t("settings.index.signup.disable"))
+    end
+  end
+
+  def enable_signups(section, form)
+    section.body { section.note { t("settings.index.signup.disabled") } }
+    section.footer do
+      form.hidden_field(:enabled, value: true)
+      submit(form, t("settings.index.signup.enable"))
+    end
   end
 
   def submit(form, text)
-    form.submit(text, class: "button button--primary setup__button")
+    form.submit(text, class: "button button--primary")
   end
 end

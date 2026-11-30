@@ -220,13 +220,13 @@ it:
       title: Stringer parla
   settings:
     index:
-      description: Modifica le impostazioni di tutta l'applicazione
       heading: Impostazioni dell'applicazione
       signup:
-        disable: Disabilita
-        disabled: Le registrazioni sono disabilitate
-        enable: Abilita
-        enabled: Le registrazioni sono abilitate
+        disable: "Disattiva registrazioni"
+        disabled: "Le registrazioni sono disattivate. Solo gli utenti esistenti possono accedere."
+        enable: "Attiva registrazioni"
+        enabled: "Le registrazioni sono attive. Chiunque può creare un account."
+        title: "Registrazioni"
   starred:
     next: Prossimo
     of: di

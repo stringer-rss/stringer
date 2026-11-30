@@ -220,13 +220,13 @@ sv:
       title: Stringer pratar
   settings:
     index:
-      description: Redigera inställningar för hela programmet
       heading: Programinställningar
       signup:
-        disable: Inaktivera
-        disabled: Användarregistrering är inaktiverad
-        enable: Aktivera
-        enabled: Användarregistrering är aktiverad
+        disable: "Stäng av registreringar"
+        disabled: "Registreringar är av. Endast befintliga användare kan logga in."
+        enable: "Slå på registreringar"
+        enabled: "Registreringar är på. Alla besökare kan skapa ett konto."
+        title: "Registreringar"
   starred:
     next: Nästa
     of: av

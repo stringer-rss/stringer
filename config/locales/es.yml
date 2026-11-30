@@ -220,13 +220,13 @@ es:
       title: Stringer habla
   settings:
     index:
-      description: Editar la configuración de toda la aplicación
       heading: Configuración de la aplicación
       signup:
-        disable: Desactivar
-        disabled: El registro de usuarios está desactivado
-        enable: Activar
-        enabled: El registro de usuarios está activado
+        disable: "Desactivar registro"
+        disabled: "El registro está desactivado. Solo los usuarios existentes pueden iniciar sesión."
+        enable: "Activar registro"
+        enabled: "El registro está activado. Cualquier visitante puede crear una cuenta."
+        title: "Registro de usuarios"
   starred:
     next: Siguiente
     of: de

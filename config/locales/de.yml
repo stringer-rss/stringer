@@ -220,13 +220,13 @@ de:
       title: Stringer sagt
   settings:
     index:
-      description: Einstellungen für die ganze Anwendung bearbeiten
       heading: Anwendungseinstellungen
       signup:
-        disable: Deaktivieren
-        disabled: Registrierungen sind deaktiviert
-        enable: Aktivieren
-        enabled: Registrierungen sind aktiviert
+        disable: "Registrierungen deaktivieren"
+        disabled: "Registrierungen sind deaktiviert. Nur bestehende Benutzer können sich anmelden."
+        enable: "Registrierungen aktivieren"
+        enabled: "Registrierungen sind aktiviert. Jeder Besucher kann ein Konto erstellen."
+        title: "Registrierungen"
   starred:
     next: Nächste
     of: von

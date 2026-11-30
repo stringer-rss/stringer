@@ -220,13 +220,13 @@ nl:
       title: Stringer spreekt
   settings:
     index:
-      description: Instellingen voor de hele applicatie bewerken
       heading: Applicatie-instellingen
       signup:
-        disable: Uitschakelen
-        disabled: Registraties zijn uitgeschakeld
-        enable: Inschakelen
-        enabled: Registraties zijn ingeschakeld
+        disable: "Registraties uitschakelen"
+        disabled: "Registraties staan uit. Alleen bestaande gebruikers kunnen inloggen."
+        enable: "Registraties inschakelen"
+        enabled: "Registraties staan aan. Iedere bezoeker kan een account aanmaken."
+        title: "Registraties"
   starred:
     next: Volgende
     of: van

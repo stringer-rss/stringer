@@ -220,13 +220,13 @@ eo:
       title: Stringer parolas
   settings:
     index:
-      description: Redakti agordojn por la tuta aplikaĵo
       heading: Agordoj de la aplikaĵo
       signup:
-        disable: Malŝalti
-        disabled: Registriĝo de uzantoj estas malŝaltita
-        enable: Ŝalti
-        enabled: Registriĝo de uzantoj estas ŝaltita
+        disable: "Malŝalti registriĝojn"
+        disabled: "Registriĝoj estas malŝaltitaj. Nur ekzistantaj uzantoj povas ensaluti."
+        enable: "Ŝalti registriĝojn"
+        enabled: "Registriĝoj estas ŝaltitaj. Ĉiu vizitanto povas krei konton."
+        title: "Registriĝoj"
   starred:
     next: Sekva
     of: de

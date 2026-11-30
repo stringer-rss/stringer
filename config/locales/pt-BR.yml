@@ -220,13 +220,13 @@ pt-BR:
       title: Stringer fala
   settings:
     index:
-      description: Editar as configurações de todo o aplicativo
       heading: Configurações do aplicativo
       signup:
-        disable: Desativar
-        disabled: Os cadastros de usuários estão desativados
-        enable: Ativar
-        enabled: Os cadastros de usuários estão ativados
+        disable: "Desativar cadastro"
+        disabled: "O cadastro está desativado. Apenas usuários existentes podem entrar."
+        enable: "Ativar cadastro"
+        enabled: "O cadastro está ativado. Qualquer visitante pode criar uma conta."
+        title: "Cadastro de usuários"
   starred:
     next: Próximo
     of: de

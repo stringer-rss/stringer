@@ -220,13 +220,13 @@ zh-CN:
       title: Stringer speaks
   settings:
     index:
-      description: 编辑整个应用的设置
       heading: 应用设置
       signup:
-        disable: 关闭
-        disabled: 用户注册已关闭
-        enable: 开启
-        enabled: 用户注册已开启
+        disable: "关闭注册"
+        disabled: "注册已关闭。只有现有用户可以登录。"
+        enable: "开启注册"
+        enabled: "注册已开启。任何访客都可以创建账户。"
+        title: "用户注册"
   starred:
     next: 下一页
     of: of
