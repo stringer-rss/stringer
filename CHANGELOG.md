@@ -15,8 +15,9 @@ the date the change landed on `main`.
   the feed's name in the story list and on the feeds page. Icons are stored
   in the database and served by Stringer, so your browser never contacts
   the sites you follow. Each feed gets its icon after its next fetch. Fever
-  API apps get the icons too; feeds without one no longer send a blank
-  placeholder, so apps that find icons themselves, like Read You, can.
+  and Google Reader API apps get the icons too. In Fever, feeds without one
+  no longer send a blank placeholder, so apps that find icons themselves,
+  like Read You, can.
 
 ## 2026-11-29
 

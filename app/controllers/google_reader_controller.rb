@@ -38,7 +38,10 @@ class GoogleReaderController < ApplicationController
   end
 
   def subscription_list
-    render(json: GoogleReaderAPI::SubscriptionList.call(authorization))
+    subscriptions =
+      GoogleReaderAPI::SubscriptionList.call(authorization, icon_url:)
+
+    render(json: subscriptions)
   end
 
   def tag_list
@@ -89,6 +92,15 @@ class GoogleReaderController < ApplicationController
   end
 
   private
+
+  # A link apps can fetch without logging in. It carries the fetch time so
+  # a new icon gets a new URL.
+  def icon_url
+    lambda do |icon|
+      token = icon.signed_id(purpose: :feed_icon)
+      signed_feed_icon_url(token, v: Integer(icon.fetched_at))
+    end
+  end
 
   def item_ids
     repeated_param("i")
