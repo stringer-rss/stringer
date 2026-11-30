@@ -14,7 +14,9 @@ the date the change landed on `main`.
 - **Feed icons.** Stringer now fetches each site's icon and shows it next to
   the feed's name in the story list and on the feeds page. Icons are stored
   in the database and served by Stringer, so your browser never contacts
-  the sites you follow. Each feed gets its icon after its next fetch.
+  the sites you follow. Each feed gets its icon after its next fetch. Fever
+  API apps get the icons too; feeds without one no longer send a blank
+  placeholder, so apps that find icons themselves, like Read You, can.
 
 ## 2026-11-29
 

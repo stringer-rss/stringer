@@ -44,7 +44,7 @@ class Feed < ApplicationRecord
   def as_fever_json
     {
       id:,
-      favicon_id: 0,
+      favicon_id: usable_icon&.id || 0,
       title: name || "",
       url:,
       site_url:,

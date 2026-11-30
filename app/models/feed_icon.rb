@@ -4,6 +4,7 @@
 # usable icon, so it isn't retried on every fetch.
 class FeedIcon < ApplicationRecord
   belongs_to :feed
+  has_one :user, through: :feed
 
   delegate :user_id, to: :feed
 end
