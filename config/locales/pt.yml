@@ -20,12 +20,13 @@ pt:
       delete_account: Apagar conta
       delete_account_description: Apague definitivamente a sua conta e todas as suas feeds e histórias.
       new_password: "Nova palavra-passe"
+      password_note: "As aplicações Fever iniciam sessão com a sua palavra-passe, por isso terá de a atualizar também nelas. As aplicações que usam a sua palavra-passe de aplicações não são afetadas."
       preferences: "Preferências"
       save_preferences: "Guardar preferências"
       title: Conta
       update_password: "Atualizar palavra-passe"
       update_username: "Atualizar nome de utilizador"
-      warning_html: <strong>Atenção!!!</strong> Alterar o seu nome de utilizador ou password também altera a sua chave de API. Terá de atualizar as suas credenciais em todos os clientes Fever que ligou ao Stringer.
+      username_note: "As aplicações que sincronizam com o Stringer iniciam sessão com o seu nome de utilizador, por isso terá de o atualizar também nelas."
     update:
       failure: "Não foi possível atualizar a conta: %{errors}"
       success: Conta atualizada

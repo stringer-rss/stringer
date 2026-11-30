@@ -20,12 +20,13 @@ fr:
       delete_account: Supprimer le compte
       delete_account_description: Supprimez définitivement votre compte avec tous ses flux et articles.
       new_password: "Nouveau mot de passe"
+      password_note: "Les applications Fever se connectent avec votre mot de passe : vous devrez aussi le mettre à jour dans ces applications. Les applications qui utilisent votre mot de passe d’application ne sont pas concernées."
       preferences: "Préférences"
       save_preferences: "Enregistrer les préférences"
       title: Compte
       update_password: "Mettre à jour le mot de passe"
       update_username: "Mettre à jour le nom d’utilisateur"
-      warning_html: <strong>Attention !!!</strong> Modifier votre nom d'utilisateur ou votre mot de passe change aussi votre clé d'API. Vous devrez mettre à jour vos identifiants dans tous les clients Fever connectés à Stringer.
+      username_note: "Les applications synchronisées avec Stringer se connectent avec votre nom d’utilisateur : vous devrez aussi le mettre à jour dans ces applications."
     update:
       failure: "Impossible de mettre à jour le compte : %{errors}"
       success: Compte mis à jour

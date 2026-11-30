@@ -20,12 +20,13 @@ eo:
       delete_account: Forigi konton
       delete_account_description: Definitive forigi vian konton kaj ĉiujn ĝiajn fluojn kaj rakontojn.
       new_password: "Nova pasvorto"
+      password_note: "Fever-aplikaĵoj ensalutas per via pasvorto, do vi devos ĝisdatigi ĝin ankaŭ tie. Aplikaĵoj, kiuj uzas vian aplikaĵan pasvorton, ne estas tuŝitaj."
       preferences: "Preferoj"
       save_preferences: "Konservi preferojn"
       title: Konto
       update_password: "Ĝisdatigi pasvorton"
       update_username: "Ĝisdatigi uzantnomon"
-      warning_html: <strong>Atentu!!!</strong> Se vi ŝanĝas vian uzantnomon aŭ pasvorton, ankaŭ via API-ŝlosilo ŝanĝiĝos. Vi devos ĝisdatigi viajn akreditaĵojn en ĉiuj Fever-klientoj, kiujn vi konektis al Stringer.
+      username_note: "Aplikaĵoj, kiuj sinkroniĝas kun Stringer, ensalutas per via uzantnomo, do vi devos ĝisdatigi ĝin ankaŭ en tiuj aplikaĵoj."
     update:
       failure: "Ne eblis ĝisdatigi la konton: %{errors}"
       success: Konto ĝisdatigita

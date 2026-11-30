@@ -41,7 +41,7 @@ class Views::Accounts::Show < Views::Base
     form_with(model: user, url: account_path) do |form|
       settings_section(t("accounts.show.change_username")) do |s|
         s.body do
-          s.note { raw(t("accounts.show.warning_html")) }
+          s.note { t("accounts.show.username_note") }
           s.field(form, :username, type: :text_field)
           s.field(form, :password_challenge)
         end
@@ -60,6 +60,7 @@ class Views::Accounts::Show < Views::Base
   end
 
   def password_fields(section, form)
+    section.note { t("accounts.show.password_note") }
     section.field(form, :password_challenge)
     section.field(form, :password, t("accounts.show.new_password"))
     confirm = t("accounts.show.confirm_new_password")

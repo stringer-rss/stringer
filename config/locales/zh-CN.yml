@@ -20,12 +20,13 @@ zh-CN:
       delete_account: 删除账户
       delete_account_description: 永久删除你的账户及其所有订阅和故事。
       new_password: "新密码"
+      password_note: "Fever 应用使用你的密码登录，因此你也需要在其中更新它。使用应用密码的应用不受影响。"
       preferences: "偏好设置"
       save_preferences: "保存偏好设置"
       title: 账户
       update_password: "更新密码"
       update_username: "更新用户名"
-      warning_html: <strong>警告！！！</strong>修改用户名或密码也会更改你的 API 密钥。你需要在所有连接到 Stringer 的 Fever 客户端中更新登录信息。
+      username_note: "与 Stringer 同步的应用使用你的用户名登录，因此你也需要在这些应用中更新它。"
     update:
       failure: 无法更新账户：%{errors}
       success: 账户已更新

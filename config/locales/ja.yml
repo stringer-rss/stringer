@@ -20,12 +20,13 @@ ja:
       delete_account: アカウントの削除
       delete_account_description: アカウントと、そのすべてのフィードとストーリーを完全に削除します。
       new_password: "新しいパスワード"
+      password_note: "Fever アプリはパスワードでログインするため、そちらでも更新が必要です。アプリ用パスワードを使うアプリには影響しません。"
       preferences: "設定"
       save_preferences: "設定を保存"
       title: アカウント
       update_password: "パスワードを更新"
       update_username: "ユーザー名を更新"
-      warning_html: <strong>注意！！！</strong>ユーザー名またはパスワードを変更すると、API キーも変わります。Stringer に接続しているすべての Fever クライアントで認証情報を更新する必要があります。
+      username_note: "Stringer と同期するアプリはユーザー名でログインするため、それらのアプリでも更新が必要です。"
     update:
       failure: "アカウントを更新できませんでした: %{errors}"
       success: アカウントを更新しました

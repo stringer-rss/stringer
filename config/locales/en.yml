@@ -26,15 +26,13 @@ en:
       delete_account_description:
         Permanently delete your account and all of its feeds and stories.
       new_password: "New password"
+      password_note: "Fever apps log in with your password, so you'll need to update it there too. Apps using your app password aren't affected."
       preferences: "Preferences"
       save_preferences: "Save preferences"
       title: Account
       update_password: "Update password"
       update_username: "Update username"
-      warning_html:
-        <strong>Warning!!!</strong> Editing your username or password will
-        change your API key as well. You will need to update your credentials
-        in any Fever clients you have connected to Stringer.
+      username_note: "Apps that sync with Stringer log in with your username, so you'll need to update it in those apps too."
     update:
       success: Account updated
       failure: 'Unable to update account: %{errors}'

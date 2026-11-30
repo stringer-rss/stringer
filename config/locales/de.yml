@@ -20,12 +20,13 @@ de:
       delete_account: Konto löschen
       delete_account_description: Lösche dein Konto mit allen Feeds und Geschichten endgültig.
       new_password: "Neues Passwort"
+      password_note: "Fever-Apps melden sich mit deinem Passwort an. Du musst es dort also ebenfalls ändern. Apps, die dein App-Passwort verwenden, sind nicht betroffen."
       preferences: "Einstellungen"
       save_preferences: "Einstellungen speichern"
       title: Konto
       update_password: "Passwort aktualisieren"
       update_username: "Benutzernamen aktualisieren"
-      warning_html: <strong>Achtung!!!</strong> Wenn du deinen Benutzernamen oder dein Passwort änderst, ändert sich auch dein API-Schlüssel. Du musst deine Zugangsdaten dann in allen Fever-Clients aktualisieren, die du mit Stringer verbunden hast.
+      username_note: "Apps, die mit Stringer synchronisieren, melden sich mit deinem Benutzernamen an. Du musst ihn dort also ebenfalls ändern."
     update:
       failure: "Konto konnte nicht aktualisiert werden: %{errors}"
       success: Konto aktualisiert
