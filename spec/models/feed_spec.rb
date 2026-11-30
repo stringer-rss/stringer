@@ -103,6 +103,12 @@ RSpec.describe "Feed" do
       )
     end
 
+    it "points at the feed's icon when it has one" do
+      icon = create(:feed_icon)
+
+      expect(icon.feed.as_fever_json[:favicon_id]).to eq(icon.id)
+    end
+
     it "replaces a null title with an empty string" do
       last_fetched = 1.day.ago
       feed = Feed.new(

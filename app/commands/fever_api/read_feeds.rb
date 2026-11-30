@@ -13,7 +13,8 @@ module FeverAPI::ReadFeeds
     private
 
     def feeds(authorization)
-      authorization.scope(FeedRepository.list).map(&:as_fever_json)
+      feeds = authorization.scope(FeedRepository.list).includes(:usable_icon)
+      feeds.map(&:as_fever_json)
     end
   end
 end

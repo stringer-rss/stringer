@@ -98,9 +98,11 @@ RSpec.describe FeverController do
     end
 
     it "returns favicons hash when 'favicons' header provided" do
+      icon = create(:feed_icon)
+
       get("/fever", params: params(favicons: nil))
 
-      favicon = { id: 0, data: a_string_including("image/gif;base64") }
+      favicon = { id: icon.id, data: a_string_including("image/png;base64") }
       expect(response_as_object).to include(standard_answer)
         .and include(favicons: [favicon])
     end

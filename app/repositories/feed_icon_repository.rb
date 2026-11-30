@@ -8,6 +8,10 @@ module FeedIconRepository
     !FeedIcon.exists?(feed_id: feed.id, fetched_at: MAX_AGE.ago..)
   end
 
+  def self.with_images
+    FeedIcon.where.not(data: nil)
+  end
+
   # Saves the icon, or records a failed lookup when `icon` is nil.
   def self.save(feed, icon)
     attributes = {
