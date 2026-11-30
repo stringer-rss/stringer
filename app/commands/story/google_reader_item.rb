@@ -63,9 +63,8 @@ module GoogleReaderItem
       "user/-/label/#{group.name}" if group
     end
 
-    # Stringer doesn't store the site's home page, so htmlUrl uses the feed's.
     def origin(feed, stream_id)
-      { streamId: stream_id, title: feed.name, htmlUrl: feed.url }
+      { streamId: stream_id, title: feed.name, htmlUrl: feed.site_url }
     end
   end
 end

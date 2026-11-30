@@ -20,6 +20,22 @@ RSpec.describe Feed::FetchOne do
     stub_request(:get, feed.url).to_return(status: 200, body: xml)
   end
 
+  def stub_feed_with_link(feed, link)
+    xml = <<~XML
+      <rss version="2.0"><channel><title>Blog</title>
+      <link>#{link}</link></channel></rss>
+    XML
+    stub_request(:get, feed.url).to_return(status: 200, body: xml)
+  end
+
+  it "saves the site's link" do
+    feed = create(:feed)
+    stub_feed_with_link(feed, "https://example.com/blog")
+
+    expect { described_class.call(feed) }
+      .to change_record(feed, :site_url).to("https://example.com/blog")
+  end
+
   context "when no new posts have been added" do
     it "does not add any new posts" do
       feed = create(:feed)

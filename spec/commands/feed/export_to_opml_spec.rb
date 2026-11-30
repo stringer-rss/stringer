@@ -13,6 +13,14 @@ RSpec.describe Feed::ExportToOpml do
     expect(outlines.last["xmlUrl"]).to eq(feed_two.url)
   end
 
+  it "includes each feed's site URL" do
+    feed = build(:feed, site_url: "https://example.com/")
+    result = described_class.call([feed])
+
+    outline = Nokogiri.XML(result).at_xpath("//body/outline")
+    expect(outline["htmlUrl"]).to eq("https://example.com/")
+  end
+
   it "nests feeds inside their group" do
     group = build(:group, name: "Tech")
     feed = build(:feed, group:)

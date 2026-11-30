@@ -36,7 +36,8 @@ module Feed::ExportToOpml
         text: feed.name,
         title: feed.name,
         type: "rss",
-        xmlUrl: feed.url
+        xmlUrl: feed.url,
+        htmlUrl: feed.site_url
       )
     end
   end

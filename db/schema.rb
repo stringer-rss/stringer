@@ -10,7 +10,7 @@
 #
 # It's strongly recommended that you check this file into your version control system.
 
-ActiveRecord::Schema[8.1].define(version: 2026_11_29_025737) do
+ActiveRecord::Schema[8.1].define(version: 2026_11_30_053423) do
   # These are extensions that must be enabled in order to support this database
   enable_extension "pg_catalog.plpgsql"
   enable_extension "pgcrypto"
@@ -20,6 +20,7 @@ ActiveRecord::Schema[8.1].define(version: 2026_11_29_025737) do
     t.integer "group_id"
     t.datetime "last_fetched"
     t.string "name", limit: 255
+    t.text "site_url", null: false
     t.integer "status"
     t.datetime "updated_at", null: false
     t.text "url"

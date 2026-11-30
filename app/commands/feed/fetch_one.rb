@@ -10,6 +10,7 @@ module Feed::FetchOne
       end
 
       FeedRepository.update_last_fetched(feed, raw_feed.last_modified)
+      FeedRepository.update_site_url(feed, raw_feed.url)
 
       FeedRepository.set_status(:green, feed)
     rescue StandardError => e
