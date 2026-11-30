@@ -3,7 +3,7 @@
 /* The narrow, centered layout of the login, setup and feed form pages. */
 
 .setup {
-  width: 500px;
+  width: min(500px, 100%);
   padding-top: 100px;
   margin: 0 auto;
 }
