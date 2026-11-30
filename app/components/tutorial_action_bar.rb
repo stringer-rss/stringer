@@ -1,6 +1,8 @@
 # frozen_string_literal: true
 
 class Components::TutorialActionBar < Components::Base
+  include Components::IconButtons
+
   def view_template
     nav do
       div { left_buttons }
@@ -12,24 +14,23 @@ class Components::TutorialActionBar < Components::Base
   private
 
   def left_buttons
-    a(class: "btn", id: "mark-all", title: t("partials.action_bar.mark_all")) do
-      i(class: "fa fa-check")
-    end
+    title = t("partials.action_bar.mark_all")
+    a(class: ICON_BUTTON, id: "mark-all", title:) { i(class: "fa fa-check") }
     whitespace
     title = t("partials.action_bar.refresh")
-    a(class: "btn", href: "/", id: "refresh", title:) do
+    a(class: ICON_BUTTON, href: "/", id: "refresh", title:) do
       i(class: "fa fa-refresh")
     end
   end
 
   def right_buttons
     title = t("partials.action_bar.view_feeds")
-    a(class: "btn btn-primary", id: "feeds", href: "/feeds", title:) do
+    a(class: PRIMARY_ICON_BUTTON, id: "feeds", href: "/feeds", title:) do
       i(class: "fa fa-list")
     end
     whitespace
     title = t("partials.action_bar.add_feed")
-    a(class: "btn btn-primary", id: "add-feed", href: "/feeds/new", title:) do
+    a(class: PRIMARY_ICON_BUTTON, id: "add-feed", href: "/feeds/new", title:) do
       i(class: "fa fa-plus")
     end
   end

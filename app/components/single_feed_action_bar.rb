@@ -1,6 +1,8 @@
 # frozen_string_literal: true
 
 class Components::SingleFeedActionBar < Components::Base
+  include Components::IconButtons
+
   NAV_DATA = {
     controller: "hotkeys",
     action: "keydown@document->hotkeys#handleKeydown"
@@ -60,7 +62,7 @@ class Components::SingleFeedActionBar < Components::Base
 
   def home_button
     title = t("partials.feed_action_bar.home")
-    a(class: "btn", id: "home", href: "/news", title:) do
+    a(class: ICON_BUTTON, id: "home", href: "/news", title:) do
       i(class: "fa fa-reply")
     end
   end
@@ -69,7 +71,7 @@ class Components::SingleFeedActionBar < Components::Base
     title = t("partials.action_bar.mark_all")
     button(
       type: "button",
-      class: "btn",
+      class: ICON_BUTTON,
       id: "mark-all",
       title:,
       aria_label: title,
@@ -81,7 +83,7 @@ class Components::SingleFeedActionBar < Components::Base
   def refresh_button
     title = t("partials.action_bar.refresh")
     href = "/feed/#{feed.id}"
-    a(class: "btn", id: "refresh", href:, title:, data: hotkey("r")) do
+    a(class: ICON_BUTTON, id: "refresh", href:, title:, data: hotkey("r")) do
       i(class: "fa fa-refresh")
     end
   end
@@ -89,7 +91,7 @@ class Components::SingleFeedActionBar < Components::Base
   def primary_button(icon:, title:, hotkey: nil, **attrs)
     whitespace
     data = hotkey ? hotkey(hotkey) : {}
-    a(class: "btn btn-primary", title: t(title), data:, **attrs) do
+    a(class: PRIMARY_ICON_BUTTON, title: t(title), data:, **attrs) do
       i(class: "fa #{icon}")
     end
   end

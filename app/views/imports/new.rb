@@ -28,8 +28,8 @@ class Views::Imports::New < Views::Base
     form_with(url: "/feeds/import", id: "import", multipart: true) do
       file_input
       whitespace
-      submit_tag(t("import.fields.import"), class: "btn btn-primary")
-      a(href: "/setup/tutorial", id: "skip", class: "btn float-end") do
+      submit_tag(t("import.fields.import"), class: "button button--primary")
+      a(href: "/setup/tutorial", id: "skip", class: "button float-end") do
         t("import.fields.not_now")
       end
     end

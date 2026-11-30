@@ -1,6 +1,8 @@
 # frozen_string_literal: true
 
 class Components::FeedActionBar < Components::Base
+  include Components::IconButtons
+
   def view_template
     nav do
       div { home_button }
@@ -13,7 +15,7 @@ class Components::FeedActionBar < Components::Base
 
   def home_button
     title = t("partials.feed_action_bar.home")
-    button("btn", "home", "/news", title, "fa-reply")
+    button(ICON_BUTTON, "home", "/news", title, "fa-reply")
   end
 
   def primary_buttons
@@ -29,7 +31,7 @@ class Components::FeedActionBar < Components::Base
 
   def primary_button(id, href, title, icon)
     whitespace
-    button("btn btn-primary", id, href, title, icon)
+    button(PRIMARY_ICON_BUTTON, id, href, title, icon)
   end
 
   def button(css_class, id, href, title, icon)

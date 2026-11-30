@@ -44,7 +44,7 @@ class Components::AppPasswordForm < Components::Base
     form_with(url: app_password_path, method: :delete) do |form|
       form.submit(
         t("accounts.show.app_password.turn_off"),
-        class: "btn btn-danger"
+        class: "button button--danger"
       )
     end
   end

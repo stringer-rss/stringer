@@ -30,7 +30,7 @@ class Views::Accounts::Remove < Views::Base
       t("accounts.remove.confirm"),
       account_path,
       method: :delete,
-      class: "btn btn-danger"
+      class: "button button--danger"
     )
   end
 end

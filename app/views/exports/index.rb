@@ -29,6 +29,6 @@ class Views::Exports::Index < Views::Base
   end
 
   def download(href, text)
-    a(href:, class: "btn btn-primary") { text }
+    a(href:, class: "button button--primary") { text }
   end
 end
