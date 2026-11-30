@@ -51,7 +51,7 @@
   --tutorial-overlay-arrow: url("/img/arrow-right.png") no-repeat right 2px top 0;
 
   top: 28px;
-  left: -50px;
+  left: -79px;
   padding-right: 50px;
   text-align: right;
 }
@@ -60,7 +60,7 @@
   --tutorial-overlay-arrow: url("/img/arrow-up-left.png") no-repeat top left;
 
   top: 27px;
-  left: calc(100% + 39px);
+  left: calc(100% + 10px);
   padding-top: 30px;
 }
 
