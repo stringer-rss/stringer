@@ -171,7 +171,7 @@ RSpec.describe FeedsController do
 
       put("/feeds/#{feed.id}", params: params(feed, feed_url:))
 
-      expect(rendered).to have_css(".error")
+      expect(rendered).to have_css(".alert--danger")
     end
   end
 
@@ -190,7 +190,7 @@ RSpec.describe FeedsController do
       delete("/feeds/#{feed.id}")
       follow_redirect!
 
-      expect(rendered).to have_css(".alert-success", text: "Feed deleted.")
+      expect(rendered).to have_css(".alert--success", text: "Feed deleted.")
     end
   end
 
@@ -235,7 +235,7 @@ RSpec.describe FeedsController do
         stub_request(:get, feed_url).to_return(status: 404)
         post("/feeds", params: { feed_url: })
 
-        expect(rendered).to have_css(".error")
+        expect(rendered).to have_css(".alert--danger")
       end
     end
 
@@ -274,8 +274,8 @@ RSpec.describe FeedsController do
 
         post("/feeds", params: { feed_url: })
 
-        expect(rendered)
-          .to have_css(".error", text: "must be an http or https address")
+        text = "must be an http or https address"
+        expect(rendered).to have_css(".alert--danger", text:)
       end
     end
 
@@ -289,7 +289,7 @@ RSpec.describe FeedsController do
 
         post("/feeds", params: { feed_url: })
 
-        expect(rendered).to have_css(".error")
+        expect(rendered).to have_css(".alert--danger")
       end
     end
   end

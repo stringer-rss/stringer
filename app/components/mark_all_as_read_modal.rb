@@ -9,6 +9,7 @@ class Components::MarkAllAsReadModal < Components::Base
 
   DIALOG_ATTRS = {
     id: ID,
+    class: "dialog",
     closedby: "any",
     aria_labelledby: "#{ID}-title"
   }.freeze
@@ -33,10 +34,12 @@ class Components::MarkAllAsReadModal < Components::Base
 
   def modal_contents
     story_inputs
-    div(class: "dialog-header") do
-      h5(id: "#{ID}-title") { t("partials.action_bar.mark_all_confirm") }
+    div(class: "dialog__header") do
+      h5(id: "#{ID}-title", class: "dialog__title") do
+        t("partials.action_bar.mark_all_confirm")
+      end
     end
-    div(class: "dialog-footer") { buttons }
+    div(class: "dialog__footer") { buttons }
   end
 
   def story_inputs

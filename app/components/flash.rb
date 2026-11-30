@@ -5,14 +5,10 @@ class Components::Flash < Components::Base
 
   def view_template
     if flash.key?(:success)
-      div(class: "alert alert-success success") { flash[:success] }
+      div(class: "alert alert--success") { flash[:success] }
     end
-    if flash.key?(:error)
-      div(class: "alert alert-danger error") { flash[:error] }
-    end
+    div(class: "alert alert--danger") { flash[:error] } if flash.key?(:error)
 
-    noscript do
-      div(class: "alert alert-danger error") { t("flash.js_required") }
-    end
+    noscript { div(class: "alert alert--danger") { t("flash.js_required") } }
   end
 end

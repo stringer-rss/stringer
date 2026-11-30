@@ -1,12 +1,16 @@
 @import "./colors.css";
 @import "./base.css";
 @import "./custom.css";
+@import "./components/alert.css";
 @import "./components/button.css";
+@import "./components/dialog.css";
 @import "./components/feed.css";
-@import "./components/field.css";
-@import "./components/setup.css";
-@import "./components/story.css";
 @import "./components/feed_icon.css";
+@import "./components/field.css";
+@import "./components/footer.css";
+@import "./components/setup.css";
+@import "./components/shortcuts.css";
+@import "./components/story.css";
 
 html, body {
   color: var(--color-text);
@@ -82,54 +86,16 @@ code {
   margin: 0 auto;
 }
 
-.text-muted {
-  color: color-mix(in srgb, var(--color-text) 75%, transparent) !important;
-}
-
 #frame {
   flex-grow: 1;
   border-top: 7px solid var(--color-frame);
 }
 
-.footer-content {
-  display: flex;
-  justify-content: space-between;
-}
-
 @media (width <= 768px) {
-  .footer-content .back-to-work {
-    display: none;
-  }
-
-  .footer-content .footer-links {
-    width: 100%;
-    text-align: center;
-  }
-
   #frame {
     padding-top: 7px;
     border-top: none;
   }
-}
-
-.alert {
-  padding: 1rem;
-  margin-bottom: 0;
-  text-align: center;
-  border: 1px solid transparent;
-  border-radius: 0;
-}
-
-.alert-success {
-  color: var(--color-success-text);
-  background-color: var(--color-success-bg);
-  border-color: var(--color-success-border);
-}
-
-.alert-danger {
-  color: var(--color-danger-text);
-  background-color: var(--color-danger-bg);
-  border-color: var(--color-danger-border);
 }
 
 #action-bar i {
@@ -163,12 +129,6 @@ code {
 ul#story-list, ul#feed-list {
   list-style-type: none;
   margin-left: 0px;
-}
-
-.footer-links a {
-  color: var(--color-accent);
-  text-decoration: none;
-  border-bottom: 1px dotted var(--color-accent);
 }
 
 nav {
@@ -259,15 +219,6 @@ nav {
   padding-top: 10px;
 }
 
-.footer-links {
-  margin-left: 0px;
-}
-
-.footer-links li {
-  display: inline;
-  padding: 0 2px;
-}
-
 kbd {
   padding: 0.1em 0.6em;
   border: 1px solid var(--color-border);
@@ -282,74 +233,6 @@ kbd {
   white-space: nowrap;
 }
 
-
-dialog {
-  width: min(500px, calc(100% - 32px));
-  padding: 0;
-  color: var(--color-text);
-  background-color: var(--color-surface);
-  border: none;
-  border-radius: 6px;
-  box-shadow: 0 8px 24px color-mix(in srgb, var(--color-shadow) 30%, transparent);
-}
-
-dialog::backdrop {
-  background: var(--color-backdrop);
-}
-
-.dialog-header {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  padding: 16px;
-  border-bottom: 1px solid var(--color-border);
-}
-
-.dialog-header h4, .dialog-header h5 {
-  margin: 0;
-}
-
-.dialog-close {
-  padding: 4px 8px;
-  font-size: 18px;
-  color: var(--color-text);
-  background: none;
-  border: 0;
-  opacity: 0.6;
-}
-
-.dialog-close:hover {
-  opacity: 1;
-}
-
-.dialog-body {
-  padding: 16px;
-  max-height: 500px;
-  overflow-y: auto;
-}
-
-.dialog-footer {
-  display: flex;
-  gap: 8px;
-  justify-content: flex-end;
-  padding: 12px 16px;
-}
-
-.footer-links button {
-  padding: 0;
-  color: var(--color-accent);
-  background: none;
-  border: none;
-}
-
-ul.shortcut-legend li {
-  margin-bottom: 10px;
-}
-
-li.blank {
-  list-style-type: none;
-  height: 20px;
-}
 
 #zen a {
   color: var(--color-accent-hover);
