@@ -221,6 +221,7 @@ it:
     previous: Precedente
     sorry: Spiacente, non hai ancora segnato nessuna storia come preferita!
   stories:
+    by_author: "di %{author}"
     keep_unread: Mantieni come non letta
     refresh: Aggiorna la storia dal feed
     star: Aggiungi ai preferiti

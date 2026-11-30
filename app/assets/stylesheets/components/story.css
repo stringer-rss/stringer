@@ -217,6 +217,13 @@
   line-height: 1.4;
 }
 
+.story__body .story__author {
+  margin-top: -8px;
+  margin-bottom: 13px;
+  font-size: 14px;
+  color: var(--color-text-muted);
+}
+
 .story__body ul {
   list-style-type: disc;
 }

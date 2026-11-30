@@ -33,7 +33,7 @@ class Story < ApplicationRecord
       id:,
       feed_id:,
       title:,
-      author: source,
+      author: author.presence || source,
       html: body,
       url: permalink,
       is_saved: is_starred ? 1 : 0,

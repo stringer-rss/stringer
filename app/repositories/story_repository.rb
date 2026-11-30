@@ -7,6 +7,7 @@ class StoryRepository
     Story.create(
       feed:,
       title: extract_title(entry),
+      author: extract_author(entry),
       permalink: extract_url(entry, feed),
       enclosure_url: safe_normalize_url(entry.try(:enclosure_url), feed.url),
       body: extract_content(entry),
@@ -22,6 +23,7 @@ class StoryRepository
 
     story.update!(
       title: extract_title(entry),
+      author: extract_author(entry),
       permalink: extract_url(entry, feed),
       enclosure_url: safe_normalize_url(entry.try(:enclosure_url), feed.url),
       body: extract_content(entry)
@@ -162,6 +164,15 @@ class StoryRepository
     return ContentSanitizer.call(entry.summary) if entry.summary.present?
 
     "There isn't a title for this story"
+  end
+
+  # Plain text, since some feeds put markup or extra spaces in the author.
+  # Nil when the feed doesn't say.
+  def self.extract_author(entry)
+    author = entry.try(:author)
+    return if author.blank?
+
+    Loofah.fragment(author).text(encode_special_chars: false).squish.presence
   end
 
   def self.samples

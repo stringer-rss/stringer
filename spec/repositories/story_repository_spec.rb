@@ -1,6 +1,28 @@
 # frozen_string_literal: true
 
 RSpec.describe StoryRepository do
+  describe ".extract_author" do
+    it "returns the author as plain text" do
+      entry = double(author: " <b>Jane</b>\n  Smith ")
+
+      expect(described_class.extract_author(entry)).to eq("Jane Smith")
+    end
+
+    it "returns nil when the entry has no author" do
+      expect(described_class.extract_author(double(author: " "))).to be_nil
+    end
+
+    it "returns nil when the entry type has no author" do
+      expect(described_class.extract_author(Object.new)).to be_nil
+    end
+
+    it "returns nil when the author is only markup" do
+      entry = double(author: "<br>")
+
+      expect(described_class.extract_author(entry)).to be_nil
+    end
+  end
+
   describe ".add" do
     def create_feed(url: "http://blog.golang.org/feed.atom")
       double(url:)
@@ -40,6 +62,16 @@ RSpec.describe StoryRepository do
       described_class.add(entry, feed)
     end
 
+    it "saves the author" do
+      entry = double(author: "Jane Smith", title: "", content: "")
+              .as_null_object
+
+      expect(Story)
+        .to receive(:create).with(hash_including(author: "Jane Smith"))
+
+      described_class.add(entry, create_feed)
+    end
+
     it "sets the enclosure url when present" do
       feed = create_feed
       entry = instance_double(
@@ -47,7 +79,8 @@ RSpec.describe StoryRepository do
         enclosure_url: "http://example.com/audio.mp3",
         title: "",
         summary: "",
-        content: ""
+        content: "",
+        author: nil
       ).as_null_object
       allow(described_class).to receive(:normalize_url) { |url, _base| url }
 
@@ -64,7 +97,8 @@ RSpec.describe StoryRepository do
         enclosure_url: "javascript:alert(1)",
         title: "",
         summary: "",
-        content: ""
+        content: "",
+        author: nil
       ).as_null_object
 
       expect(Story).to receive(:create).with(hash_including(enclosure_url: nil))
@@ -78,7 +112,8 @@ RSpec.describe StoryRepository do
         Feedjira::Parser::RSSEntry,
         title: "",
         summary: "",
-        content: ""
+        content: "",
+        author: nil
       ).as_null_object
       allow(described_class).to receive(:normalize_url)
 

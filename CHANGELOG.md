@@ -3,6 +3,15 @@
 Changes that matter to people running Stringer, newest first. Each heading is
 the date the change landed on `main`.
 
+## 2026-11-30
+
+### New features
+
+- **Story authors.** Stories now show who wrote them, when the feed says,
+  and the Fever and Google Reader APIs pass the author on to apps. Only
+  stories fetched from now on have an author; refreshing an older story
+  from its feed adds one if the feed still has it.
+
 ## 2026-11-29
 
 ### New features

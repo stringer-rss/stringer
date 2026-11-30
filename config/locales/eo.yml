@@ -221,6 +221,7 @@ eo:
     previous: Antaŭa
     sorry: Bedaŭrinde, vi ankoraŭ ne stelis rakontojn.
   stories:
+    by_author: "de %{author}"
     keep_unread: Preservi mallegita
     refresh: Aktualigi la rakonton el la fluo
     star: Steligi

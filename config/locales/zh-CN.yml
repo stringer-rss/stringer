@@ -221,6 +221,7 @@ zh-CN:
     previous: 上一页
     sorry: 抱歉，你还没有为任何条目加注星标诶
   stories:
+    by_author: "作者：%{author}"
     keep_unread: 保持未读状态
     refresh: 从订阅源刷新故事
     star: 加星标

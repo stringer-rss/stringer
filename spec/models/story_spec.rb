@@ -107,6 +107,12 @@ RSpec.describe "Story" do
       )
     end
 
+    it "uses the story's author when it has one" do
+      story = build(:story, author: "Jane Smith")
+
+      expect(story.as_fever_json[:author]).to eq("Jane Smith")
+    end
+
     it "returns is_read as 0 if story is unread" do
       story = create(:story, is_read: false)
       expect(story.as_fever_json[:is_read]).to eq(0)

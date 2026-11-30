@@ -214,6 +214,7 @@ zh-TW:
     previous: 上一頁
     sorry: 抱歉，您還沒有為任何文章加上星號！
   stories:
+    by_author: "作者：%{author}"
     keep_unread: 保持未讀
     refresh: 從訂閱來源重新整理文章
     star: 加上星號

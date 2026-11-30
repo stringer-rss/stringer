@@ -39,6 +39,8 @@ SampleStory =
 
     def enclosure_url; end
 
+    def author; end
+
     def lead
       "Tofu shoreditch intelligentsia umami, fashion axe photo booth try-hard"
     end

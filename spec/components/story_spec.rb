@@ -189,4 +189,15 @@ RSpec.describe Components::Story do
       .to have_css("turbo-frame#story_#{sample.id}")
       .and have_css(".story__published", text: "Monday, June 15")
   end
+
+  it "shows the author" do
+    story = create(:story, author: "Jane Smith")
+
+    expect(render_story(story))
+      .to have_css(".story__author", text: "by Jane Smith")
+  end
+
+  it "leaves out the author when there isn't one" do
+    expect(render_story(create(:story))).to have_no_css(".story__author")
+  end
 end

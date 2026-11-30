@@ -223,6 +223,7 @@ en:
     previous: Previous
     sorry: Sorry, you haven't starred any stories yet!
   stories:
+    by_author: "by %{author}"
     keep_unread: Keep unread
     refresh: Refresh story from feed
     star: Star

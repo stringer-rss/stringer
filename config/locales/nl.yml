@@ -221,6 +221,7 @@ nl:
     previous: Vorige
     sorry: Sorry, je hebt nog geen artikelen met ster!
   stories:
+    by_author: "door %{author}"
     keep_unread: Behouden als ongelezen
     refresh: Artikel vernieuwen vanuit de feed
     star: Ster toevoegen

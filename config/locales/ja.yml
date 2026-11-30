@@ -221,6 +221,7 @@ ja:
     previous: 前
     sorry: スター付きストーリーはまだありません
   stories:
+    by_author: "著者: %{author}"
     keep_unread: 未読にする
     refresh: フィードからストーリーを再取得
     star: スターを付ける
