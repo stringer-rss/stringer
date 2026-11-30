@@ -14,14 +14,15 @@ eo:
         server_url: "Servila URL por aplikaĵoj: %{url}"
         submit: "Agordi aplikaĵan pasvorton"
         turn_off: "Malŝalti aplikaĵan pasvorton"
-      appearance: "Aspekto"
       change_password: Ŝanĝi pasvorton
       change_username: Ŝanĝi uzantnomon
       delete_account: Forigi konton
       delete_account_description: Definitive forigi vian konton kaj ĉiujn ĝiajn fluojn kaj rakontojn.
-      stories_feed_settings: Agordoj de rakontoj
+      preferences: "Preferoj"
+      save_preferences: "Konservi preferojn"
       title: Konto
-      update_appearance: "Ĝisdatigi aspekton"
+      update_password: "Ĝisdatigi pasvorton"
+      update_username: "Ĝisdatigi uzantnomon"
       warning_html: <strong>Atentu!!!</strong> Se vi ŝanĝas vian uzantnomon aŭ pasvorton, ankaŭ via API-ŝlosilo ŝanĝiĝos. Vi devos ĝisdatigi viajn akreditaĵojn en ĉiuj Fever-klientoj, kiujn vi konektis al Stringer.
     update:
       failure: "Ne eblis ĝisdatigi la konton: %{errors}"

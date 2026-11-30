@@ -3,6 +3,8 @@
 # The account page's section for the separate password that Google Reader API
 # apps log in with, plus a button to turn it off once it's set.
 class Components::AppPasswordForm < Components::Base
+  TURN_OFF_FORM = "app-password-turn-off"
+
   attr_accessor :user
 
   def initialize(user:)
@@ -12,18 +14,28 @@ class Components::AppPasswordForm < Components::Base
 
   def view_template
     form_with(**form_options) do |form|
-      fieldset do
-        intro
-        password_field(form, :password_challenge, "Existing password")
-        password_field(form, :app_password)
-        password_field(form, :app_password_confirmation)
+      render(Components::SettingsSection.new(title:)) do |section|
+        section.body { fields(section, form) }
+        section.footer do
+          turn_off_button
+          submit_button(form)
+        end
       end
-      submit_button(form)
     end
-    turn_off_button
+    turn_off_form
   end
 
   private
+
+  def title = t("accounts.show.app_password.title")
+
+  def fields(section, form)
+    section.note { t("accounts.show.app_password.description") }
+    section.note { t("accounts.show.app_password.server_url", url: server_url) }
+    section.field(form, :password_challenge, "Existing password")
+    section.field(form, :app_password)
+    section.field(form, :app_password_confirmation)
+  end
 
   def submit_button(form)
     text = t("accounts.show.app_password.submit")
@@ -36,33 +48,33 @@ class Components::AppPasswordForm < Components::Base
     { model: user, url: app_password_path, method: :put, scope: :app_password }
   end
 
-  def intro
-    legend { t("accounts.show.app_password.title") }
-    p { t("accounts.show.app_password.description") }
-    p { t("accounts.show.app_password.server_url", url: server_url) }
+  # The saved value, so a failed update doesn't show the button early.
+  def app_password_set?
+    user.attribute_in_database(:app_password_digest).present?
   end
 
+  # Sits in the footer next to "Set app password", but submits the separate
+  # form below, since forms can't nest.
   def turn_off_button
-    # The saved value, so a failed update doesn't show the button early.
-    return unless user.attribute_in_database(:app_password_digest)
+    return unless app_password_set?
 
-    form_with(url: app_password_path, method: :delete) do |form|
-      form.submit(
-        t("accounts.show.app_password.turn_off"),
-        class: "button button--danger"
-      )
+    button(
+      type: "submit",
+      form: TURN_OFF_FORM,
+      class: "button button--danger-outline"
+    ) { t("accounts.show.app_password.turn_off") }
+  end
+
+  def turn_off_form
+    return unless app_password_set?
+
+    form_with(url: app_password_path, method: :delete, id: TURN_OFF_FORM) do
+      nil
     end
   end
 
   # The base URL apps add their own paths to.
   def server_url
     google_reader_client_login_url.delete_suffix("/accounts/ClientLogin")
-  end
-
-  def password_field(form, field, label = nil)
-    form.label(field, label)
-    whitespace
-    form.password_field(field, required: true)
-    whitespace
   end
 end

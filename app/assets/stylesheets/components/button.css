@@ -46,6 +46,18 @@
   background-color: var(--color-danger);
 }
 
+/* A quieter danger button, for undoing something rather than destroying it. */
+.button--danger-outline {
+  color: var(--color-danger-dark);
+  background-color: transparent;
+  box-shadow: inset 0 0 0 2px var(--color-danger-dark);
+}
+
+.button--danger-outline:hover, .button--danger-outline:focus, .button--danger-outline:active {
+  color: var(--color-on-accent);
+  background-color: var(--color-danger-dark);
+}
+
 /* A square button holding just an icon, as in the action bars. */
 .button--icon {
   width: 34px;

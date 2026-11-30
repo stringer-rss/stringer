@@ -14,14 +14,15 @@ es:
         server_url: "URL del servidor para aplicaciones: %{url}"
         submit: "Establecer contraseña de aplicaciones"
         turn_off: "Desactivar contraseña de aplicaciones"
-      appearance: "Apariencia"
       change_password: Cambiar contraseña
       change_username: Cambiar nombre de usuario
       delete_account: Eliminar cuenta
       delete_account_description: Elimina para siempre tu cuenta y todos sus feeds e historias.
-      stories_feed_settings: Configuración de historias
+      preferences: "Preferencias"
+      save_preferences: "Guardar preferencias"
       title: Cuenta
-      update_appearance: "Actualizar apariencia"
+      update_password: "Actualizar contraseña"
+      update_username: "Actualizar nombre de usuario"
       warning_html: <strong>¡¡¡Atención!!!</strong> Si cambias tu nombre de usuario o tu contraseña, también cambiará tu clave de API. Tendrás que actualizar tus credenciales en todos los clientes de Fever que hayas conectado a Stringer.
     update:
       failure: "No se pudo actualizar la cuenta: %{errors}"

@@ -1,0 +1,94 @@
+/** @define settings-section; weak */
+
+/*
+ * One box on the account page (Components::SettingsSection), drawn like a
+ * story in the story list: a header, the fields, then a footer of buttons.
+ */
+
+.settings-section {
+  margin-bottom: 7px;
+  color: var(--color-text);
+  background-color: var(--color-surface);
+  border: 3px solid var(--color-surface);
+  border-radius: 5px;
+}
+
+.settings-section__header {
+  padding: 0 12px;
+  margin-bottom: 0;
+  font-size: inherit;
+  font-weight: bold;
+  line-height: 36px;
+  border-bottom: 2px solid var(--color-bg);
+}
+
+.settings-section--danger .settings-section__header {
+  color: var(--color-danger-dark);
+}
+
+.settings-section__body {
+  padding: 14px 12px 4px;
+}
+
+.settings-section__footer {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  justify-content: flex-end;
+  padding: 8px 12px;
+  border-top: 2px solid var(--color-bg);
+}
+
+.settings-section__note {
+  margin-bottom: 12px;
+  font-size: 14px;
+  color: var(--color-text-muted);
+}
+
+/* A label above its input. */
+.settings-section__field {
+  margin-bottom: 12px;
+}
+
+.settings-section__label {
+  display: block;
+  margin-bottom: 2px;
+  font-size: 14px;
+}
+
+.settings-section__input {
+  width: 20rem;
+  max-width: 100%;
+}
+
+/* Beats the padding on `input[type="text"]` and friends. */
+.settings-section .settings-section__input {
+  padding: 8px 10px;
+}
+
+.settings-section__select {
+  width: 20rem;
+  max-width: 100%;
+  padding: 8px 10px;
+  font-size: 14px;
+  color: var(--color-text);
+  background-color: var(--color-surface);
+  border: 2px solid var(--color-border);
+  border-radius: 6px;
+}
+
+/* A checkbox before its label. */
+.settings-section__check {
+  display: flex;
+  gap: 8px;
+  align-items: center;
+  margin-bottom: 12px;
+  font-size: 14px;
+}
+
+.settings-section__checkbox {
+  width: 18px;
+  height: 18px;
+  margin: 0;
+  accent-color: var(--color-accent);
+}
