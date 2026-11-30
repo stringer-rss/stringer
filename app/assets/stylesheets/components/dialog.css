@@ -1,0 +1,55 @@
+/** @define dialog; weak */
+
+/* A modal `<dialog>`, e.g. the shortcuts list and the mark all confirm. */
+
+.dialog {
+  width: min(500px, calc(100% - 32px));
+  padding: 0;
+  color: var(--color-text);
+  background-color: var(--color-surface);
+  border: none;
+  border-radius: 6px;
+  box-shadow: 0 8px 24px color-mix(in srgb, var(--color-shadow) 30%, transparent);
+}
+
+.dialog::backdrop {
+  background: var(--color-backdrop);
+}
+
+.dialog__header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 16px;
+  border-bottom: 1px solid var(--color-border);
+}
+
+.dialog__title {
+  margin: 0;
+}
+
+.dialog__close {
+  padding: 4px 8px;
+  font-size: 18px;
+  color: var(--color-text);
+  background: none;
+  border: 0;
+  opacity: 0.6;
+}
+
+.dialog__close:hover {
+  opacity: 1;
+}
+
+.dialog__body {
+  max-height: 500px;
+  padding: 16px;
+  overflow-y: auto;
+}
+
+.dialog__footer {
+  display: flex;
+  gap: 8px;
+  justify-content: flex-end;
+  padding: 12px 16px;
+}

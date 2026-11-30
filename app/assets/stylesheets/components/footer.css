@@ -1,0 +1,41 @@
+/** @define footer; weak */
+
+/* The links along the bottom of every page (Components::Footer). */
+
+.footer {
+  display: flex;
+  justify-content: space-between;
+}
+
+.footer__links li {
+  display: inline;
+  padding: 0 2px;
+}
+
+.footer__links a, .footer__links a:hover {
+  color: var(--color-accent);
+  text-decoration: none;
+  border-bottom: 1px dotted var(--color-accent);
+}
+
+.footer__links button {
+  padding: 0;
+  color: var(--color-accent);
+  background: none;
+  border: none;
+}
+
+.footer__separator {
+  color: color-mix(in srgb, var(--color-text) 75%, transparent);
+}
+
+@media (width <= 768px) {
+  .footer__links {
+    width: 100%;
+    text-align: center;
+  }
+
+  .footer__back-to-work {
+    display: none;
+  }
+}

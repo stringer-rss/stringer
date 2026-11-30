@@ -1,0 +1,14 @@
+/** @define shortcuts; weak */
+
+/* The list of keyboard shortcuts (Components::Shortcuts). */
+
+.shortcuts__item {
+  margin-bottom: 10px;
+}
+
+/* An empty row between groups of shortcuts. */
+.shortcuts__gap {
+  height: 20px;
+  margin-bottom: 10px;
+  list-style-type: none;
+}

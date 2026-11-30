@@ -35,7 +35,7 @@ RSpec.describe SessionsController do
 
       post("/login", params:)
 
-      expect(rendered).to have_css(".error")
+      expect(rendered).to have_css(".alert--danger")
     end
 
     it "allows access when password is correct" do

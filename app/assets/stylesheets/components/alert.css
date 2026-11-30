@@ -1,0 +1,23 @@
+/** @define alert; weak */
+
+/* A flash message across the top of the page (Components::Flash). */
+
+.alert {
+  padding: 1rem;
+  margin-bottom: 0;
+  text-align: center;
+  border: 1px solid transparent;
+  border-radius: 0;
+}
+
+.alert--success {
+  color: var(--color-success-text);
+  background-color: var(--color-success-bg);
+  border-color: var(--color-success-border);
+}
+
+.alert--danger {
+  color: var(--color-danger-text);
+  background-color: var(--color-danger-bg);
+  border-color: var(--color-danger-border);
+}

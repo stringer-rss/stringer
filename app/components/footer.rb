@@ -10,7 +10,7 @@ class Components::Footer < Components::Base
   SHORTCUTS_DATA = { hotkeys_target: "click", hotkey: "?" }.freeze
 
   def view_template
-    div(class: "container footer-content") do
+    div(class: "container footer") do
       links
       back_to_work
     end
@@ -19,7 +19,7 @@ class Components::Footer < Components::Base
   private
 
   def links
-    ul(class: "footer-links", data: LINKS_DATA) do
+    ul(class: "footer__links", data: LINKS_DATA) do
       user_links if current_user
       li { a(href: "https://github.com/stringer-rss/stringer") { support } }
     end
@@ -52,7 +52,7 @@ class Components::Footer < Components::Base
   end
 
   def separator
-    li(class: "text-muted") { "·" }
+    li(class: "footer__separator") { "·" }
   end
 
   def support
@@ -60,7 +60,7 @@ class Components::Footer < Components::Base
   end
 
   def back_to_work
-    p(class: "back-to-work") do
+    p(class: "footer__back-to-work") do
       b { t("layout.hey") }
       plain(" #{t('layout.back_to_work')}")
     end
