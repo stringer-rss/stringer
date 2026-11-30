@@ -6,6 +6,7 @@ FactoryBot.define do
 
     sequence(:name, 100) { |n| "Feed #{n}" }
     sequence(:url, 100) { |n| "http://exampoo.com/#{n}" }
+    site_url { url }
 
     trait :with_group do
       group

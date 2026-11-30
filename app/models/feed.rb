@@ -11,6 +11,10 @@ class Feed < ApplicationRecord
   validates :url, presence: true, uniqueness: { scope: :user_id }
   validates :user_id, presence: true
 
+  # The site's home page starts as the feed URL until a fetch finds the
+  # site's own link.
+  before_save { self.site_url = url if site_url.blank? }
+
   # Only on change, so rows stored before this validation existed can still
   # record status and last_fetched updates.
   validate :url_scheme_is_allowed, if: :url_changed?
@@ -36,7 +40,7 @@ class Feed < ApplicationRecord
       favicon_id: 0,
       title: name || "",
       url:,
-      site_url: url,
+      site_url:,
       is_spark: 0,
       last_updated_on_time: last_fetched.to_i
     }

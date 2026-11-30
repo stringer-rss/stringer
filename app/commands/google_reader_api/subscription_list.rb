@@ -11,14 +11,13 @@ module GoogleReaderAPI::SubscriptionList
 
     private
 
-    # Stringer doesn't store the site's home page, so htmlUrl uses the feed's.
     def subscription(feed)
       {
         id: GoogleReaderAPI::Stream.feed_id(feed),
         title: feed.name,
         categories: categories(feed.group),
         url: feed.url,
-        htmlUrl: feed.url,
+        htmlUrl: feed.site_url,
         iconUrl: ""
       }
     end

@@ -37,6 +37,38 @@ RSpec.describe FeedRepository do
     end
   end
 
+  describe ".update_site_url" do
+    it "saves the site's link" do
+      feed = create(:feed)
+
+      described_class.update_site_url(feed, "https://example.com/blog")
+
+      expect(feed.reload.site_url).to eq("https://example.com/blog")
+    end
+
+    it "resolves a relative link against the feed URL" do
+      feed = create(:feed, url: "https://example.com/feed.xml")
+
+      described_class.update_site_url(feed, "/blog")
+
+      expect(feed.reload.site_url).to eq("https://example.com/blog")
+    end
+
+    it "keeps the site URL when the feed has no link" do
+      feed = create(:feed)
+
+      expect { described_class.update_site_url(feed, nil) }
+        .not_to change_record(feed, :site_url)
+    end
+
+    it "keeps the site URL when the link isn't http(s)" do
+      feed = create(:feed)
+
+      expect { described_class.update_site_url(feed, "javascript:alert(1)") }
+        .not_to change_record(feed, :site_url)
+    end
+  end
+
   describe ".update_last_fetched" do
     it "saves the last_fetched timestamp" do
       timestamp = Time.zone.now.round

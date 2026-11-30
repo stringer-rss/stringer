@@ -1,6 +1,8 @@
 # frozen_string_literal: true
 
 class FeedRepository
+  extend UrlHelpers
+
   MIN_YEAR = 1970
 
   def self.fetch(id)
@@ -20,6 +22,13 @@ class FeedRepository
 
   def self.update(feed, attributes)
     feed.update(attributes)
+  end
+
+  # Keeps the current site URL when the feed's link is missing or isn't an
+  # http(s) URL. Relative links are resolved against the feed URL.
+  def self.update_site_url(feed, link)
+    site_url = safe_normalize_url(link, feed.url)
+    feed.update(site_url:) if site_url
   end
 
   def self.update_last_fetched(feed, timestamp)

@@ -149,6 +149,12 @@ RSpec.describe GoogleReaderController do
       expect(subscriptions.sole).to include(expected, "url" => feed.url)
     end
 
+    it "links each feed to its site" do
+      create(:feed, user: api_user, site_url: "https://example.com/")
+
+      expect(subscriptions.sole["htmlUrl"]).to eq("https://example.com/")
+    end
+
     it "lists each feed's group as a label" do
       group = create(:feed, :with_group, user: api_user).group
 
@@ -449,6 +455,15 @@ RSpec.describe GoogleReaderController do
       contents(story.id)
 
       expected = { "streamId" => "feed/#{story.feed_id}" }
+      expect(items.sole["origin"]).to include(expected)
+    end
+
+    it "links the story's feed to its site" do
+      feed = create(:feed, site_url: "https://example.com/")
+
+      contents(create(:story, feed:).id)
+
+      expected = { "htmlUrl" => "https://example.com/" }
       expect(items.sole["origin"]).to include(expected)
     end
 

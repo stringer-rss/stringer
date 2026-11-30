@@ -61,6 +61,20 @@ RSpec.describe "Feed" do
     end
   end
 
+  describe "site_url" do
+    it "starts as the feed URL" do
+      feed = create(:feed, site_url: nil)
+
+      expect(feed.site_url).to eq(feed.url)
+    end
+
+    it "keeps a site URL that's set" do
+      feed = create(:feed, site_url: "https://example.com/")
+
+      expect(feed.site_url).to eq("https://example.com/")
+    end
+  end
+
   describe "#as_fever_json" do
     it "returns a hash of the feed in fever format" do
       last_fetched = 1.day.ago
@@ -68,6 +82,7 @@ RSpec.describe "Feed" do
         id: 52,
         name: "chicken feed",
         url: "wat url",
+        site_url: "wat site",
         last_fetched:
       )
 
@@ -76,7 +91,7 @@ RSpec.describe "Feed" do
         favicon_id: 0,
         title: "chicken feed",
         url: "wat url",
-        site_url: "wat url",
+        site_url: "wat site",
         is_spark: 0,
         last_updated_on_time: last_fetched.to_i
       )
@@ -84,14 +99,20 @@ RSpec.describe "Feed" do
 
     it "replaces a null title with an empty string" do
       last_fetched = 1.day.ago
-      feed = Feed.new(id: 52, name: nil, url: "wat url", last_fetched:)
+      feed = Feed.new(
+        id: 52,
+        name: nil,
+        url: "wat url",
+        site_url: "wat site",
+        last_fetched:
+      )
 
       expect(feed.as_fever_json).to eq(
         id: 52,
         favicon_id: 0,
         title: "",
         url: "wat url",
-        site_url: "wat url",
+        site_url: "wat site",
         is_spark: 0,
         last_updated_on_time: last_fetched.to_i
       )
