@@ -16,8 +16,10 @@ el-GR:
         turn_off: "Απενεργοποίηση κωδικού εφαρμογών"
       change_password: Αλλαγή κωδικού
       change_username: Αλλαγή ονόματος χρήστη
+      confirm_new_password: "Επιβεβαίωση νέου κωδικού πρόσβασης"
       delete_account: Διαγραφή λογαριασμού
       delete_account_description: Διαγράψτε οριστικά τον λογαριασμό σας και όλα τα ιστολόγια και τις ειδήσεις του.
+      new_password: "Νέος κωδικός πρόσβασης"
       preferences: "Προτιμήσεις"
       save_preferences: "Αποθήκευση προτιμήσεων"
       title: Λογαριασμός
@@ -33,8 +35,10 @@ el-GR:
         app_password: "Κωδικός εφαρμογών"
         app_password_confirmation: "Επιβεβαίωση κωδικού εφαρμογών"
         group_stories: Ομαδοποίηση ειδήσεων ανά ιστολόγιο
+        password_challenge: "Τρέχων κωδικός πρόσβασης"
         stories_order: Σειρά ειδήσεων
         theme: "Θέμα"
+        username: "Όνομα χρήστη"
       user/stories_order:
         asc: Παλαιότερες πρώτα
         desc: Νεότερες πρώτα

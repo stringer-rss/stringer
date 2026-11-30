@@ -16,8 +16,10 @@ he:
         turn_off: "ביטול סיסמת אפליקציות"
       change_password: שינוי סיסמה
       change_username: שינוי שם משתמש
+      confirm_new_password: "אימות סיסמה חדשה"
       delete_account: מחיקת חשבון
       delete_account_description: מחיקת החשבון שלך לצמיתות, יחד עם כל הפידים והסיפורים שלו.
+      new_password: "סיסמה חדשה"
       preferences: "העדפות"
       save_preferences: "שמירת העדפות"
       title: חשבון
@@ -33,8 +35,10 @@ he:
         app_password: "סיסמת אפליקציות"
         app_password_confirmation: "אישור סיסמת אפליקציות"
         group_stories: קיבוץ סיפורים לפי פיד
+        password_challenge: "סיסמה נוכחית"
         stories_order: סדר הסיפורים
         theme: "ערכת נושא"
+        username: "שם משתמש"
       user/stories_order:
         asc: הישנים קודם
         desc: החדשים קודם

@@ -16,8 +16,10 @@ zh-CN:
         turn_off: "关闭应用密码"
       change_password: 修改密码
       change_username: 修改用户名
+      confirm_new_password: "确认新密码"
       delete_account: 删除账户
       delete_account_description: 永久删除你的账户及其所有订阅和故事。
+      new_password: "新密码"
       preferences: "偏好设置"
       save_preferences: "保存偏好设置"
       title: 账户
@@ -33,8 +35,10 @@ zh-CN:
         app_password: "应用密码"
         app_password_confirmation: "确认应用密码"
         group_stories: 按订阅分组故事
+        password_challenge: "当前密码"
         stories_order: 故事排序
         theme: "主题"
+        username: "用户名"
       user/stories_order:
         asc: 最旧的在前
         desc: 最新的在前

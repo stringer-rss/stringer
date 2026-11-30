@@ -16,8 +16,10 @@ es:
         turn_off: "Desactivar contraseña de aplicaciones"
       change_password: Cambiar contraseña
       change_username: Cambiar nombre de usuario
+      confirm_new_password: "Confirmar nueva contraseña"
       delete_account: Eliminar cuenta
       delete_account_description: Elimina para siempre tu cuenta y todos sus feeds e historias.
+      new_password: "Nueva contraseña"
       preferences: "Preferencias"
       save_preferences: "Guardar preferencias"
       title: Cuenta
@@ -33,8 +35,10 @@ es:
         app_password: "Contraseña de aplicaciones"
         app_password_confirmation: "Confirmar contraseña de aplicaciones"
         group_stories: Agrupar historias por feed
+        password_challenge: "Contraseña actual"
         stories_order: Orden de las historias
         theme: "Tema"
+        username: "Nombre de usuario"
       user/stories_order:
         asc: Más antiguas primero
         desc: Más recientes primero

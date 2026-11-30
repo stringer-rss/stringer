@@ -33,7 +33,7 @@ RSpec.describe "account page" do
     within_fieldset("Change password") do
       fill_in("Existing password", with: existing_password)
       fill_in("New password", with: new_password)
-      fill_in("Password confirmation", with: new_password)
+      fill_in("Confirm new password", with: new_password)
     end
   end
 
@@ -104,7 +104,7 @@ RSpec.describe "account page" do
     within_fieldset("Change password") do
       fill_in("Existing password", with: existing_password)
       fill_in("New password", with: "new_password")
-      fill_in("Password confirmation", with: "different_password")
+      fill_in("Confirm new password", with: "different_password")
     end
   end
 

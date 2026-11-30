@@ -16,8 +16,10 @@ pt-BR:
         turn_off: "Desativar senha de aplicativos"
       change_password: Alterar senha
       change_username: Alterar nome de usuário
+      confirm_new_password: "Confirmar nova senha"
       delete_account: Excluir conta
       delete_account_description: Exclua permanentemente sua conta e todos os seus feeds e histórias.
+      new_password: "Nova senha"
       preferences: "Preferências"
       save_preferences: "Salvar preferências"
       title: Conta
@@ -33,8 +35,10 @@ pt-BR:
         app_password: "Senha de aplicativos"
         app_password_confirmation: "Confirmar senha de aplicativos"
         group_stories: Agrupar histórias por feed
+        password_challenge: "Senha atual"
         stories_order: Ordem das histórias
         theme: "Tema"
+        username: "Nome de usuário"
       user/stories_order:
         asc: Mais antigas primeiro
         desc: Mais recentes primeiro
