@@ -3,7 +3,7 @@
 RSpec.describe AppPasswordsController do
   def params(challenge, app_password, confirmation = app_password)
     {
-      user: {
+      app_password: {
         password_challenge: challenge,
         app_password:,
         app_password_confirmation: confirmation
@@ -42,9 +42,9 @@ RSpec.describe AppPasswordsController do
     it "rejects a missing existing password" do
       user = create(:user, password: "secret")
       login_as(user)
-      user_params = { app_password: "x", app_password_confirmation: "x" }
+      fields = { app_password: "x", app_password_confirmation: "x" }
 
-      put(app_password_path, params: { user: user_params })
+      put(app_password_path, params: { app_password: fields })
 
       expect(user.reload.app_password_digest).to be_nil
     end

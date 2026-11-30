@@ -49,7 +49,7 @@ class Views::Accounts::Show < Views::Base
   end
 
   def password_form
-    form_with(model: user, url: password_path) do |form|
+    form_with(model: user, url: password_path, scope: :password) do |form|
       fieldset do
         legend { t("accounts.show.change_password") }
         password_field(form, :password_challenge, "Existing password")

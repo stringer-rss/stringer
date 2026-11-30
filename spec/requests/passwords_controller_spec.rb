@@ -55,7 +55,7 @@ RSpec.describe PasswordsController do
   describe "#update" do
     def params(old_password, new_password)
       {
-        user: {
+        password: {
           password_challenge: old_password,
           password: new_password,
           password_confirmation: new_password

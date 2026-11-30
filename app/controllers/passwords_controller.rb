@@ -43,7 +43,7 @@ class PasswordsController < ApplicationController
 
   def password_params
     params
-      .expect(user: [
+      .expect(password: [
                 :password_challenge,
                 :password,
                 :password_confirmation
