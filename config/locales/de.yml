@@ -16,8 +16,10 @@ de:
         turn_off: "App-Passwort deaktivieren"
       change_password: Passwort ändern
       change_username: Benutzernamen ändern
+      confirm_new_password: "Neues Passwort bestätigen"
       delete_account: Konto löschen
       delete_account_description: Lösche dein Konto mit allen Feeds und Geschichten endgültig.
+      new_password: "Neues Passwort"
       preferences: "Einstellungen"
       save_preferences: "Einstellungen speichern"
       title: Konto
@@ -33,8 +35,10 @@ de:
         app_password: "App-Passwort"
         app_password_confirmation: "App-Passwort bestätigen"
         group_stories: Geschichten nach Feed gruppieren
+        password_challenge: "Aktuelles Passwort"
         stories_order: Reihenfolge der Geschichten
         theme: "Farbschema"
+        username: "Benutzername"
       user/stories_order:
         asc: Älteste zuerst
         desc: Neueste zuerst

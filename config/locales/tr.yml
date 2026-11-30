@@ -16,8 +16,10 @@ tr:
         turn_off: "Uygulama parolasini kapat"
       change_password: Sifreyi degistir
       change_username: Kullanici adini degistir
+      confirm_new_password: "Yeni şifreyi onayla"
       delete_account: Hesabi sil
       delete_account_description: Hesabinizi tum beslemeleri ve hikayeleriyle birlikte kalici olarak silin.
+      new_password: "Yeni şifre"
       preferences: "Tercihler"
       save_preferences: "Tercihleri kaydet"
       title: Hesap
@@ -33,8 +35,10 @@ tr:
         app_password: "Uygulama parolasi"
         app_password_confirmation: "Uygulama parolasini onayla"
         group_stories: Hikayeleri beslemeye gore grupla
+        password_challenge: "Mevcut şifre"
         stories_order: Hikaye sirasi
         theme: "Tema"
+        username: "Kullanıcı adı"
       user/stories_order:
         asc: Once en eski
         desc: Once en yeni

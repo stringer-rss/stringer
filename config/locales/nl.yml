@@ -16,8 +16,10 @@ nl:
         turn_off: "App-wachtwoord uitschakelen"
       change_password: Wachtwoord wijzigen
       change_username: Gebruikersnaam wijzigen
+      confirm_new_password: "Nieuw wachtwoord bevestigen"
       delete_account: Account verwijderen
       delete_account_description: Verwijder je account met alle feeds en artikelen definitief.
+      new_password: "Nieuw wachtwoord"
       preferences: "Voorkeuren"
       save_preferences: "Voorkeuren opslaan"
       title: Account
@@ -33,8 +35,10 @@ nl:
         app_password: "App-wachtwoord"
         app_password_confirmation: "App-wachtwoord bevestigen"
         group_stories: Artikelen per feed groeperen
+        password_challenge: "Huidig wachtwoord"
         stories_order: Volgorde van artikelen
         theme: "Thema"
+        username: "Gebruikersnaam"
       user/stories_order:
         asc: Oudste eerst
         desc: Nieuwste eerst

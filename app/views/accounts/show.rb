@@ -43,7 +43,7 @@ class Views::Accounts::Show < Views::Base
         s.body do
           s.note { raw(t("accounts.show.warning_html")) }
           s.field(form, :username, type: :text_field)
-          s.field(form, :password_challenge, "Existing password")
+          s.field(form, :password_challenge)
         end
         s.footer { submit(form, t("accounts.show.update_username")) }
       end
@@ -53,14 +53,17 @@ class Views::Accounts::Show < Views::Base
   def password_form
     form_with(model: user, url: password_path, scope: :password) do |form|
       settings_section(t("accounts.show.change_password")) do |s|
-        s.body do
-          s.field(form, :password_challenge, "Existing password")
-          s.field(form, :password, "New password")
-          s.field(form, :password_confirmation)
-        end
+        s.body { password_fields(s, form) }
         s.footer { submit(form, t("accounts.show.update_password")) }
       end
     end
+  end
+
+  def password_fields(section, form)
+    section.field(form, :password_challenge)
+    section.field(form, :password, t("accounts.show.new_password"))
+    confirm = t("accounts.show.confirm_new_password")
+    section.field(form, :password_confirmation, confirm)
   end
 
   def delete_account

@@ -32,7 +32,7 @@ class Components::AppPasswordForm < Components::Base
   def fields(section, form)
     section.note { t("accounts.show.app_password.description") }
     section.note { t("accounts.show.app_password.server_url", url: server_url) }
-    section.field(form, :password_challenge, "Existing password")
+    section.field(form, :password_challenge)
     section.field(form, :app_password)
     section.field(form, :app_password_confirmation)
   end

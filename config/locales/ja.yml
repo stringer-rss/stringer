@@ -16,8 +16,10 @@ ja:
         turn_off: "アプリ用パスワードを無効にする"
       change_password: パスワードを変更
       change_username: ユーザー名を変更
+      confirm_new_password: "新しいパスワード（確認）"
       delete_account: アカウントの削除
       delete_account_description: アカウントと、そのすべてのフィードとストーリーを完全に削除します。
+      new_password: "新しいパスワード"
       preferences: "設定"
       save_preferences: "設定を保存"
       title: アカウント
@@ -33,8 +35,10 @@ ja:
         app_password: "アプリ用パスワード"
         app_password_confirmation: "アプリ用パスワード（確認）"
         group_stories: フィードごとにストーリーをまとめる
+        password_challenge: "現在のパスワード"
         stories_order: ストーリーの並び順
         theme: "テーマ"
+        username: "ユーザー名"
       user/stories_order:
         asc: 古い順
         desc: 新しい順

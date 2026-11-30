@@ -16,8 +16,10 @@ eo:
         turn_off: "Malŝalti aplikaĵan pasvorton"
       change_password: Ŝanĝi pasvorton
       change_username: Ŝanĝi uzantnomon
+      confirm_new_password: "Konfirmi novan pasvorton"
       delete_account: Forigi konton
       delete_account_description: Definitive forigi vian konton kaj ĉiujn ĝiajn fluojn kaj rakontojn.
+      new_password: "Nova pasvorto"
       preferences: "Preferoj"
       save_preferences: "Konservi preferojn"
       title: Konto
@@ -33,8 +35,10 @@ eo:
         app_password: "Aplikaĵa pasvorto"
         app_password_confirmation: "Konfirmu aplikaĵan pasvorton"
         group_stories: Grupigi rakontojn laŭ fluo
+        password_challenge: "Nuna pasvorto"
         stories_order: Ordo de rakontoj
         theme: "Etoso"
+        username: "Uzantnomo"
       user/stories_order:
         asc: Plej malnovaj unue
         desc: Plej novaj unue

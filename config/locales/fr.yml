@@ -16,8 +16,10 @@ fr:
         turn_off: "Désactiver le mot de passe d'application"
       change_password: Changer de mot de passe
       change_username: Changer de nom d'utilisateur
+      confirm_new_password: "Confirmer le nouveau mot de passe"
       delete_account: Supprimer le compte
       delete_account_description: Supprimez définitivement votre compte avec tous ses flux et articles.
+      new_password: "Nouveau mot de passe"
       preferences: "Préférences"
       save_preferences: "Enregistrer les préférences"
       title: Compte
@@ -33,8 +35,10 @@ fr:
         app_password: "Mot de passe d'application"
         app_password_confirmation: "Confirmer le mot de passe d'application"
         group_stories: Grouper les articles par flux
+        password_challenge: "Mot de passe actuel"
         stories_order: Ordre des articles
         theme: "Thème"
+        username: "Nom d’utilisateur"
       user/stories_order:
         asc: Les plus anciens d'abord
         desc: Les plus récents d'abord

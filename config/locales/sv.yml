@@ -16,8 +16,10 @@ sv:
         turn_off: "Stäng av app-lösenord"
       change_password: Byt lösenord
       change_username: Byt användarnamn
+      confirm_new_password: "Bekräfta nytt lösenord"
       delete_account: Ta bort konto
       delete_account_description: Ta bort ditt konto och alla dess feeds och berättelser permanent.
+      new_password: "Nytt lösenord"
       preferences: "Inställningar"
       save_preferences: "Spara inställningar"
       title: Konto
@@ -33,8 +35,10 @@ sv:
         app_password: "App-lösenord"
         app_password_confirmation: "Bekräfta app-lösenord"
         group_stories: Gruppera berättelser per feed
+        password_challenge: "Nuvarande lösenord"
         stories_order: Ordning för berättelser
         theme: "Tema"
+        username: "Användarnamn"
       user/stories_order:
         asc: Äldsta först
         desc: Nyaste först

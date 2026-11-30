@@ -21,9 +21,11 @@ en:
         turn_off: "Turn off app password"
       change_password: Change password
       change_username: Change username
+      confirm_new_password: "Confirm new password"
       delete_account: Delete account
       delete_account_description:
         Permanently delete your account and all of its feeds and stories.
+      new_password: "New password"
       preferences: "Preferences"
       save_preferences: "Save preferences"
       title: Account
@@ -257,8 +259,10 @@ en:
         app_password: "App password"
         app_password_confirmation: "Confirm app password"
         group_stories: "Group stories by feed"
+        password_challenge: "Existing password"
         stories_order: "Stories feed order"
         theme: "Theme"
+        username: "Username"
       user/stories_order:
         asc: "Oldest first"
         desc: "Newest first"
