@@ -1,0 +1,14 @@
+/** @define pagination; weak */
+
+/* Previous and next page links under the story list. */
+
+.pagination {
+  text-align: center;
+}
+
+.pagination a, .pagination a:hover {
+  margin: 0 7px;
+  color: var(--color-accent);
+  text-decoration: none;
+  border-bottom: 1px dotted var(--color-accent-hover);
+}

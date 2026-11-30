@@ -6,133 +6,16 @@
 @import "./components/button.css";
 @import "./components/dialog.css";
 @import "./components/feed.css";
+@import "./components/feed-heading.css";
+@import "./components/feed-list.css";
 @import "./components/feed_icon.css";
 @import "./components/field.css";
 @import "./components/footer.css";
+@import "./components/layout.css";
+@import "./components/pagination.css";
 @import "./components/setup.css";
 @import "./components/shortcuts.css";
 @import "./components/story.css";
+@import "./components/story-list.css";
 @import "./components/tutorial-overlay.css";
 @import "./components/zen.css";
-
-html, body {
-  color: var(--color-text);
-}
-
-/* The page content grows to fill the screen, keeping the footer at the bottom. */
-body {
-  display: flex;
-  flex-direction: column;
-  min-height: 100vh;
-  background-color: var(--color-bg);
-  overflow-x: hidden;
-  font: 14px/1.231 "Lato", sans-serif;
-}
-
-a {
-  color: var(--color-link);
-  text-decoration: underline;
-}
-
-a:hover {
-  color: var(--color-link-hover);
-  text-decoration: none;
-}
-
-textarea,
-input[type="text"],
-input[type="password"],
-input[type="email"],
-input[type="url"],
-input[type="search"],
-input[type="tel"] {
-  border: 2px solid var(--color-border);
-  color: var(--color-text);
-  background-color: var(--color-surface);
-  font-family: "Lato", sans-serif;
-  font-size: 14px;
-  padding: 8px 0 9px 10px;
-  border-radius: 6px;
-  box-shadow: none;
-}
-
-textarea:focus,
-input[type="text"]:focus,
-input[type="password"]:focus,
-input[type="email"]:focus,
-input[type="url"]:focus,
-input[type="search"]:focus,
-input[type="tel"]:focus {
-  border-color: var(--color-text);
-  box-shadow: none;
-}
-
-hr {
-  border-bottom: 0px;
-  border-top: 1px solid var(--color-border);
-  width: 100%;
-  margin: 20px auto;
-}
-
-code {
-  white-space: normal;
-}
-
-.warning {
-  background-color: var(--color-danger-bg);
-}
-
-.container {
-  width: 100%;
-  max-width: 720px;
-  padding: 0 12px;
-  margin: 0 auto;
-}
-
-#frame {
-  flex-grow: 1;
-  border-top: 7px solid var(--color-frame);
-}
-
-@media (width <= 768px) {
-  #frame {
-    padding-top: 7px;
-    border-top: none;
-  }
-}
-
-ul#story-list, ul#feed-list {
-  list-style-type: none;
-  margin-left: 0px;
-}
-
-kbd {
-  padding: 0.1em 0.6em;
-  border: 1px solid var(--color-border);
-  font-family: Arial,Helvetica,sans-serif;
-  color: var(--color-text);
-  box-shadow: 0 1px 0px color-mix(in srgb, var(--color-shadow) 20%, transparent),0 0 0 2px var(--color-surface) inset;
-  border-radius: 3px;
-  display: inline-block;
-  margin: 0 0.1em;
-  text-shadow: 0 1px 0 var(--color-surface);
-  line-height: 1.4;
-  white-space: nowrap;
-}
-
-#pagination {
-  text-align: center;
-}
-
-#pagination a {
-  color: var(--color-accent);
-  border-bottom: 1px dotted var(--color-accent-hover);
-  text-decoration: none;
-  margin: 0 7px;
-}
-
-#feed-title {
-  margin-bottom: 10px;
-  font-size: 28px;
-  text-align: center;
-}

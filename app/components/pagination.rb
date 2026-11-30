@@ -17,7 +17,7 @@ class Components::Pagination < Components::Base
   end
 
   def view_template
-    div(id: "pagination", data: HOTKEYS) do
+    div(id: "pagination", class: "pagination", data: HOTKEYS) do
       previous_link
       page_count
       next_link

@@ -37,7 +37,7 @@ class Components::StoryList < Components::Base
 
   def view_template
     div(id: "stories", data: stories_data) do
-      ul(id: "story-list") do
+      ul(id: "story-list", class: "story-list") do
         stories.each { |story| render(Components::Story.new(story:)) }
       end
     end

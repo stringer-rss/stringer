@@ -26,7 +26,7 @@ class Views::Feeds::Index < Views::Base
 
   def feed_list
     div(id: "feeds-container") do
-      ul(id: "feed-list") do
+      ul(id: "feed-list", class: "feed-list") do
         feeds.each { |feed| render(Components::FeedItem.new(feed:)) }
       end
     end

@@ -1,0 +1,29 @@
+/** @define layout; weak */
+
+/* The page shell (Views::Layouts::Application). */
+
+/* The page content grows to fill the screen, keeping the footer at the bottom. */
+.layout {
+  display: flex;
+  flex-direction: column;
+  min-height: 100vh;
+}
+
+.layout__frame {
+  flex-grow: 1;
+  border-top: 7px solid var(--color-frame);
+}
+
+.layout__container {
+  width: 100%;
+  max-width: 720px;
+  padding: 0 12px;
+  margin: 0 auto;
+}
+
+@media (width <= 768px) {
+  .layout__frame {
+    padding-top: 7px;
+    border-top: none;
+  }
+}

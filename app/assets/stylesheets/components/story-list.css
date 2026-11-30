@@ -1,0 +1,8 @@
+/** @define story-list; weak */
+
+/* The list of stories (Components::StoryList). */
+
+.story-list {
+  margin-left: 0;
+  list-style-type: none;
+}
