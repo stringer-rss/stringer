@@ -1,6 +1,8 @@
 # frozen_string_literal: true
 
 class Components::StoriesActionBar < Components::Base
+  include Components::IconButtons
+
   NAV_DATA = {
     controller: "hotkeys",
     action: "keydown@document->hotkeys#handleKeydown"
@@ -53,7 +55,7 @@ class Components::StoriesActionBar < Components::Base
     title = t("partials.action_bar.mark_all")
     button(
       type: "button",
-      class: "btn",
+      class: ICON_BUTTON,
       id: "mark-all",
       title:,
       aria_label: title,
@@ -64,7 +66,8 @@ class Components::StoriesActionBar < Components::Base
 
   def refresh_button
     title = t("partials.action_bar.refresh")
-    a(class: "btn", href: "/", id: "refresh", title:, data: hotkey("r")) do
+    data = hotkey("r")
+    a(class: ICON_BUTTON, href: "/", id: "refresh", title:, data:) do
       i(class: "fa fa-refresh")
     end
   end
@@ -72,7 +75,7 @@ class Components::StoriesActionBar < Components::Base
   def primary_button(icon:, title:, hotkey: nil, **attrs)
     whitespace
     data = hotkey ? hotkey(hotkey) : {}
-    a(class: "btn btn-primary", title: t(title), data:, **attrs) do
+    a(class: PRIMARY_ICON_BUTTON, title: t(title), data:, **attrs) do
       i(class: "fa #{icon}")
     end
   end

@@ -64,7 +64,7 @@ class Views::Accounts::Show < Views::Base
     fieldset do
       legend { t("accounts.show.delete_account") }
       p { t("accounts.show.delete_account_description") }
-      a(href: remove_account_path, class: "btn btn-danger") do
+      a(href: remove_account_path, class: "button button--danger") do
         t("accounts.show.delete_account")
       end
     end

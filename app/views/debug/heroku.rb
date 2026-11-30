@@ -27,7 +27,7 @@ class Views::Debug::Heroku < Views::Base
 
   def start_button
     div(class: "center") do
-      a(href: "/", id: "start", class: "btn btn-primary") do
+      a(href: "/", id: "start", class: "button button--primary") do
         t("tutorial.ready")
       end
     end

@@ -10,7 +10,7 @@ class Views::Tutorials::Index < Views::Base
     href: "/news",
     id: "start",
     style: "display: none",
-    class: "btn btn-primary",
+    class: "button button--primary",
     data: { tutorial_start_target: "start" }
   }.freeze
 

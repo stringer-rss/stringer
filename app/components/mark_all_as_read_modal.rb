@@ -46,10 +46,10 @@ class Components::MarkAllAsReadModal < Components::Base
   end
 
   def buttons
-    button(type: "button", class: "btn", command: "close", commandfor: ID) do
+    button(type: "button", class: "button", command: "close", commandfor: ID) do
       t("partials.action_bar.mark_all_cancel")
     end
-    button(type: "submit", class: "btn btn-primary") do
+    button(type: "submit", class: "button button--primary") do
       t("partials.action_bar.mark_all")
     end
   end

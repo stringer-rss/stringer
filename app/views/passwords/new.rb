@@ -47,7 +47,7 @@ class Views::Passwords::New < Views::Base
     input(
       type: "submit",
       id: "submit",
-      class: "btn btn-primary float-end",
+      class: "button button--primary float-end",
       value: t("first_run.password.fields.next")
     )
   end

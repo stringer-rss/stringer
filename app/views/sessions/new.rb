@@ -31,7 +31,7 @@ class Views::Sessions::New < Views::Base
       input(
         type: "submit",
         value: t("sessions.new.fields.submit"),
-        class: "btn btn-primary float-end"
+        class: "button button--primary float-end"
       )
     end
   end

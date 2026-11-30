@@ -82,7 +82,7 @@ class Views::Feeds::Edit < Views::Base
     input(
       type: "submit",
       id: "submit",
-      class: "btn btn-primary float-end",
+      class: "button button--primary float-end",
       value: t("feeds.edit.fields.submit")
     )
   end
