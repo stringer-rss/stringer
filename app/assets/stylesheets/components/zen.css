@@ -1,0 +1,37 @@
+/** @define zen; weak */
+
+/* Shown on the stories page when there's nothing left to read. */
+
+.zen {
+  text-align: center;
+}
+
+.zen p {
+  font-size: 50px;
+  line-height: 50px;
+}
+
+.zen small {
+  font-size: 20px;
+}
+
+.zen a, .zen a:hover {
+  font-size: 14px;
+  color: var(--color-accent-hover);
+  text-decoration: none;
+  border-bottom: 1px dotted var(--color-accent-hover);
+}
+
+.zen__zero {
+  font-size: 144px;
+}
+
+.zen__gtfo {
+  font-weight: bold;
+  color: var(--color-accent-hover);
+}
+
+/* Beats the line height on `.zen p`. */
+.zen .zen__view-all {
+  line-height: 18px;
+}

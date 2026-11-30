@@ -11,7 +11,7 @@ class Views::Feeds::New < Views::Base
   def page_title = t("page_titles.add_feed")
 
   def view_template
-    div(id: "action-bar") { render(Components::FeedActionBar.new) }
+    div(class: "action-bar") { render(Components::FeedActionBar.new) }
 
     div(class: "setup setup--compact", id: "add-feed-container") do
       h1 { t("feeds.add.title") }
