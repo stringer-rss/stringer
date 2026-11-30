@@ -48,6 +48,6 @@ class Views::Settings::Index < Views::Base
   end
 
   def submit(form, text)
-    form.submit(text, class: "button button--primary float-end")
+    form.submit(text, class: "button button--primary setup__button")
   end
 end

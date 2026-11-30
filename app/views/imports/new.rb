@@ -29,7 +29,7 @@ class Views::Imports::New < Views::Base
       file_input
       whitespace
       submit_tag(t("import.fields.import"), class: "button button--primary")
-      a(href: "/setup/tutorial", id: "skip", class: "button float-end") do
+      a(href: "/setup/tutorial", id: "skip", class: "button setup__button") do
         t("import.fields.not_now")
       end
     end

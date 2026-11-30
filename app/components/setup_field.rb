@@ -12,14 +12,14 @@ class Components::SetupField < Components::Base
   end
 
   def view_template
-    div(class: "setup-field") do
+    div(class: "field") do
       if type == :password
-        form.password_field(field, class: "form-control", required: true)
-        i(class: "fa fa-lock field-icon")
+        form.password_field(field, class: "field__input", required: true)
+        i(class: "fa fa-lock field__icon")
       else
-        form.text_field(field, class: "form-control", required: true)
+        form.text_field(field, class: "field__input", required: true)
       end
-      form.label(field, label, class: "field-label")
+      form.label(field, label, class: "field__label")
     end
   end
 end

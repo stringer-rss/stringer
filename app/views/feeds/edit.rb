@@ -14,7 +14,7 @@ class Views::Feeds::Edit < Views::Base
   def view_template
     div(id: "action-bar") { render(Components::FeedActionBar.new) }
 
-    div(class: "setup", id: "add-feed-container") do
+    div(class: "setup setup--compact", id: "add-feed-container") do
       h1 { feed.name }
       hr
       edit_feed_form
@@ -59,17 +59,17 @@ class Views::Feeds::Edit < Views::Base
   end
 
   def group_field
-    div(class: "setup-field") do
-      input(type: "text", class: "form-control", tabindex: "-1")
+    div(class: "field") do
+      input(type: "text", class: "field__input", tabindex: "-1")
       group_select
-      label(id: "group_id-label", class: "field-label", for: "group_id") do
+      label(id: "group_id-label", class: "field__label", for: "group_id") do
         t("feeds.edit.fields.group")
       end
     end
   end
 
   def group_select
-    select(name: "group_id", id: "group-id") do
+    select(name: "group_id", id: "group-id", class: "field__select") do
       option(value: "")
       groups.each do |group|
         selected = feed.group_id == group.id
@@ -82,7 +82,7 @@ class Views::Feeds::Edit < Views::Base
     input(
       type: "submit",
       id: "submit",
-      class: "button button--primary float-end",
+      class: "button button--primary setup__button",
       value: t("feeds.edit.fields.submit")
     )
   end

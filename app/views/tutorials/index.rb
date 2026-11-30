@@ -66,14 +66,14 @@ class Views::Tutorials::Index < Views::Base
         t("tutorial.description")
       end
       hr
-      div(class: "center") { start_button }
+      div(class: "setup__actions") { start_button }
     end
   end
 
   def heading
     h1 do
       plain("#{t('tutorial.title')} ")
-      span(class: "orange") { t("tutorial.simple") }
+      span(class: "setup__accent") { t("tutorial.simple") }
       plain(".")
     end
     h2 { t("tutorial.subtitle") }
