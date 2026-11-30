@@ -1,10 +1,15 @@
 /** @define tutorial-overlay; weak */
 
-/* The handwritten notes and arrows on the tutorial page. */
+/*
+ * The handwritten notes and arrows on the tutorial page. Their boxes are
+ * wider than their text and can reach over the buttons and stories, so they
+ * let clicks through.
+ */
 
 .tutorial-overlay {
   height: 0;
   font-family: "Reenie Beanie", cursive;
+  pointer-events: none;
 }
 
 .tutorial-overlay__instruction {
@@ -17,7 +22,6 @@
 .tutorial-overlay__instruction::before {
   position: absolute;
   inset: 0;
-  pointer-events: none;
   content: "";
   background-color: var(--color-text);
   mask: var(--tutorial-overlay-arrow);
@@ -39,25 +43,31 @@
   padding-left: 75px;
 }
 
+/*
+ * The feeds and add feed buttons sit at the right edge of the page, so these
+ * two notes are placed from that edge to stay next to them at any width.
+ */
 .tutorial-overlay__instruction--feeds {
-  --tutorial-overlay-arrow: url("/img/arrow-right.png") no-repeat top left 105px;
+  --tutorial-overlay-arrow: url("/img/arrow-right.png") no-repeat top right 2px;
 
   top: 28px;
-  left: 500px;
+  left: -50px;
+  padding-right: 50px;
+  text-align: right;
 }
 
 .tutorial-overlay__instruction--add-feed {
   --tutorial-overlay-arrow: url("/img/arrow-up-left.png") no-repeat top left;
 
   top: 27px;
-  left: 735px;
+  left: calc(100% + 39px);
   padding-top: 30px;
 }
 
 .tutorial-overlay__instruction--story {
   --tutorial-overlay-arrow: url("/img/arrow-right-up.png") no-repeat top left 150px;
 
-  top: 190px;
+  top: -10px;
   left: 200px;
   padding-top: 10px;
 }
