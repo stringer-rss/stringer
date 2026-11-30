@@ -14,13 +14,13 @@ RSpec.describe Components::FeedIcon do
     expect(render_icon(icon.feed)).to have_css("img.feed-icon[src='#{src}']")
   end
 
-  it "keeps the space empty when the lookup found no icon" do
+  it "shows the default symbol when the lookup found no icon" do
     icon = create(:feed_icon, :not_found)
 
-    expect(render_icon(icon.feed)).to have_css(".feed-icon--empty")
+    expect(render_icon(icon.feed)).to have_css(".feed-icon--default .fa-rss")
   end
 
-  it "keeps the space empty without a feed" do
-    expect(render_icon(nil)).to have_css(".feed-icon--empty")
+  it "shows the default symbol without a feed" do
+    expect(render_icon(nil)).to have_css(".feed-icon--default .fa-rss")
   end
 end
