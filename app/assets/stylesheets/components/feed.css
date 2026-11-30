@@ -8,7 +8,6 @@
   background-color: var(--color-surface);
   border: 3px solid var(--color-surface);
   border-radius: 5px;
-  transform: rotate(0);
 }
 
 .feed__line {

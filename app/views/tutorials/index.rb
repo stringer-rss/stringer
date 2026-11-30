@@ -31,11 +31,13 @@ class Views::Tutorials::Index < Views::Base
     div(data: stories_data) do
       render(Components::StoryList.new(stories:, title: site_title))
     end
+    story_instruction
     setup
   end
 
   private
 
+  # The notes for the action bar, which sit at the top of the page.
   def instructions
     overlay("mark-all") do
       two_lines("#{t('tutorial.mark_all')} ", t("tutorial.as_read"))
@@ -43,6 +45,10 @@ class Views::Tutorials::Index < Views::Base
     overlay("refresh") { t("tutorial.refresh") }
     overlay("feeds") { t("tutorial.your_feeds") }
     overlay("add-feed") { t("tutorial.add_feed") }
+  end
+
+  # Sits just below the stories, so it moves down when one opens.
+  def story_instruction
     overlay("story") do
       two_lines(t("tutorial.your_stories"), t("tutorial.click_to_read"))
     end
