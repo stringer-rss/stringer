@@ -25,6 +25,7 @@ class Components::FeedItem < Components::Base
     p(class: ["feed-title", ("feed-unread" if unread?)]) do
       status_icon
       whitespace
+      render(Components::FeedIcon.new(feed:))
       a(href: "/feed/#{feed.id}") do
         plain("(#{feed.unread_stories_count}) ") if unread?
         plain(feed.name)

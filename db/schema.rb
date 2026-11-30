@@ -10,10 +10,20 @@
 #
 # It's strongly recommended that you check this file into your version control system.
 
-ActiveRecord::Schema[8.1].define(version: 2026_11_30_163617) do
+ActiveRecord::Schema[8.1].define(version: 2026_11_30_170606) do
   # These are extensions that must be enabled in order to support this database
   enable_extension "pg_catalog.plpgsql"
   enable_extension "pgcrypto"
+
+  create_table "feed_icons", force: :cascade do |t|
+    t.integer "feed_id", null: false
+    t.string "content_type"
+    t.binary "data"
+    t.datetime "fetched_at", null: false
+    t.datetime "created_at", null: false
+    t.datetime "updated_at", null: false
+    t.index ["feed_id"], name: "index_feed_icons_on_feed_id", unique: true
+  end
 
   create_table "feeds", id: :serial, force: :cascade do |t|
     t.string "name", limit: 255
@@ -181,6 +191,7 @@ ActiveRecord::Schema[8.1].define(version: 2026_11_30_163617) do
     t.index ["username"], name: "index_users_on_username", unique: true
   end
 
+  add_foreign_key "feed_icons", "feeds", on_delete: :cascade
   add_foreign_key "feeds", "users"
   add_foreign_key "groups", "users"
   add_foreign_key "subscriptions", "users"

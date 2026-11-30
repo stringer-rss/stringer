@@ -3,6 +3,9 @@
 require "support/feed_server"
 
 RSpec.describe "Feed importing" do
+  # Fetching a feed queues its icon lookup; these specs are about stories.
+  around { |example| with_test_adapter(&example) }
+
   def create_server(url: "feed01_valid_feed/feed.xml")
     server = FeedServer.new
     server.response = sample_data(url)

@@ -61,6 +61,12 @@ RSpec.describe "Feed" do
     end
   end
 
+  it "deletes its icon along with it" do
+    feed = create(:feed_icon).feed
+
+    expect { feed.destroy! }.to change(FeedIcon, :count).by(-1)
+  end
+
   describe "site_url" do
     it "starts as the feed URL" do
       feed = create(:feed, site_url: nil)

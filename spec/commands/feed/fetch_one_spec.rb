@@ -3,6 +3,8 @@
 RSpec.describe Feed::FetchOne do
   include ActiveSupport::Testing::TimeHelpers
 
+  around { |example| with_test_adapter(&example) }
+
   def create_entry(**options)
     entry = {
       published: Time.zone.now,
@@ -34,6 +36,21 @@ RSpec.describe Feed::FetchOne do
 
     expect { described_class.call(feed) }
       .to change_record(feed, :site_url).to("https://example.com/blog")
+  end
+
+  it "queues an icon lookup when the feed's icon is stale" do
+    feed = create(:feed)
+    stub_raw_feed(feed)
+
+    expect { described_class.call(feed) }
+      .to enqueue_job(CallableJob).with(Feed::FetchIcon, feed)
+  end
+
+  it "doesn't queue an icon lookup when the icon is recent" do
+    feed = create(:feed_icon, fetched_at: 1.day.ago).feed
+    stub_raw_feed(feed)
+
+    expect { described_class.call(feed) }.not_to enqueue_job(CallableJob)
   end
 
   context "when no new posts have been added" do

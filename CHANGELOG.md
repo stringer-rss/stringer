@@ -11,6 +11,10 @@ the date the change landed on `main`.
   and the Fever and Google Reader APIs pass the author on to apps. Only
   stories fetched from now on have an author; refreshing an older story
   from its feed adds one if the feed still has it.
+- **Feed icons.** Stringer now fetches each site's icon and shows it next to
+  the feed's name in the story list and on the feeds page. Icons are stored
+  in the database and served by Stringer, so your browser never contacts
+  the sites you follow. Each feed gets its icon after its next fetch.
 
 ## 2026-11-29
 

@@ -39,9 +39,16 @@ class Components::StoryFrame < Components::Base
     div(class: "story__preview", data:) do
       div(class: "story__preview-source") do
         render(Components::StoryStar.new(story:, placement: :preview))
-        p(class: "story__source") { story.source }
+        source
       end
       div(class: "story__preview-details") { details }
+    end
+  end
+
+  def source
+    p(class: "story__source") do
+      render(Components::FeedIcon.new(feed: story.feed))
+      plain(story.source)
     end
   end
 

@@ -66,6 +66,7 @@ Rails.application.routes.draw do
   delete "/feeds/:id", to: "feeds#destroy"
   put "/feeds/:id", to: "feeds#update"
   get "/feeds/:id/edit", to: "feeds#edit"
+  get "/feeds/:feed_id/icon", to: "feed_icons#show", as: :feed_icon
   get "/export", to: "exports#index"
   get "/feeds/export", to: "exports#opml"
   post "/feeds/import", to: "imports#create"
