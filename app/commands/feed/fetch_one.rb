@@ -9,10 +9,9 @@ module Feed::FetchOne
         StoryRepository.add(entry, feed)
       end
 
-      FeedRepository.update_last_fetched(feed, raw_feed.last_modified)
-      FeedRepository.update_site_url(feed, raw_feed.url)
-
+      update_feed(feed, raw_feed)
       FeedRepository.set_status(:green, feed)
+      fetch_icon(feed)
     rescue StandardError => e
       FeedRepository.set_status(:red, feed)
 
@@ -20,6 +19,18 @@ module Feed::FetchOne
     end
 
     private
+
+    def update_feed(feed, raw_feed)
+      FeedRepository.update_last_fetched(feed, raw_feed.last_modified)
+      FeedRepository.update_site_url(feed, raw_feed.url)
+    end
+
+    # In its own job, so a missing icon never marks the feed as failing.
+    def fetch_icon(feed)
+      return unless FeedIconRepository.stale?(feed)
+
+      CallableJob.perform_later(Feed::FetchIcon, feed)
+    end
 
     def fetch_raw_feed(feed)
       response = SafeFetch.body(feed.url)

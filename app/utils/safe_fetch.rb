@@ -11,9 +11,29 @@ module SafeFetch
   class UnsafeUrl < StandardError
   end
 
+  class TooLarge < StandardError
+  end
+
   # Fetch a URL body under SSRF protection.
   def body(url)
     guard(url) { HTTParty.get(url).to_s }
+  end
+
+  # Fetch a URL body as binary, stopping once it passes `max_bytes`, for
+  # things like site icons where the server's answer can't be trusted to be
+  # small. Returns nil unless the final response is a 200.
+  def limited_body(url, max_bytes:)
+    guard(url) do
+      body = String.new(encoding: Encoding::BINARY)
+      response =
+        HTTParty.get(url, stream_body: true) do |fragment|
+          next unless fragment.code == 200
+
+          body << fragment
+          raise(TooLarge, url) if body.bytesize > max_bytes
+        end
+      body if response.code == 200
+    end
   end
 
   # Run a block (e.g. Feedbag discovery) under the same protections.

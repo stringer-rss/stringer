@@ -2,6 +2,7 @@
 @import "./base.css";
 @import "./custom.css";
 @import "./components/story.css";
+@import "./components/feed_icon.css";
 
 html, body {
   color: var(--color-text);

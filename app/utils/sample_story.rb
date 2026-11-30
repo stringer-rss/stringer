@@ -41,6 +41,8 @@ SampleStory =
 
     def author; end
 
+    def feed; end
+
     def lead
       "Tofu shoreditch intelligentsia umami, fashion axe photo booth try-hard"
     end

@@ -40,4 +40,36 @@ RSpec.describe SafeFetch do
         .to raise_error(SafeFetch::UnsafeUrl)
     end
   end
+
+  describe ".limited_body" do
+    def fetch(max_bytes: 10)
+      described_class.limited_body("http://example.com/a", max_bytes:)
+    end
+
+    it "returns the body as binary" do
+      stub_request(:get, "http://example.com/a").to_return(body: "small")
+
+      expect(fetch).to eq("small").and have_attributes(encoding: Encoding::BINARY)
+    end
+
+    it "returns nil when the response isn't a 200" do
+      stub_request(:get, "http://example.com/a").to_return(status: 404)
+
+      expect(fetch).to be_nil
+    end
+
+    it "raises TooLarge when the body passes the limit" do
+      stub_request(:get, "http://example.com/a").to_return(body: "x" * 11)
+
+      expect { fetch }.to raise_error(SafeFetch::TooLarge)
+    end
+
+    it "follows redirects" do
+      stub_request(:get, "http://example.com/a")
+        .to_return(status: 301, headers: { location: "http://example.com/b" })
+      stub_request(:get, "http://example.com/b").to_return(body: "moved")
+
+      expect(fetch).to eq("moved")
+    end
+  end
 end

@@ -200,4 +200,11 @@ RSpec.describe Components::Story do
   it "leaves out the author when there isn't one" do
     expect(render_story(create(:story))).to have_no_css(".story__author")
   end
+
+  it "shows the feed's icon" do
+    story = create(:story)
+    create(:feed_icon, feed: story.feed)
+
+    expect(render_story(story)).to have_css(".story__source img.feed-icon")
+  end
 end

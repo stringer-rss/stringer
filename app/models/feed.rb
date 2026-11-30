@@ -3,6 +3,13 @@
 class Feed < ApplicationRecord
   has_many :stories, -> { order(published: :desc) }, dependent: :delete_all
   has_many :unread_stories, -> { unread }, class_name: "Story"
+  has_one :icon, class_name: "FeedIcon", dependent: :delete
+  # Whether the feed has an icon, and when it was fetched, without loading
+  # the image. Preload it for lists of feeds or stories.
+  has_one :usable_icon,
+          -> { where.not(data: nil).select(:id, :feed_id, :fetched_at) },
+          class_name: "FeedIcon",
+          inverse_of: false
   belongs_to :group
   belongs_to :user
 

@@ -13,6 +13,15 @@ RSpec.describe FeedsController do
       expect(rendered).to have_css("li.feed", count: 2)
     end
 
+    it "shows each feed's icon" do
+      login_as(default_user)
+      create(:feed_icon)
+
+      get "/feeds"
+
+      expect(rendered).to have_css("li.feed img.feed-icon")
+    end
+
     it "titles the page with the page name and site name" do
       login_as(default_user)
 

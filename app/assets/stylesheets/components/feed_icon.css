@@ -1,0 +1,26 @@
+/*
+ * A feed's site icon, shown before its name in the story list and on the
+ * feeds page. Feeds without one get an empty space so names line up. In
+ * dark mode, icons sit centered on a light backdrop so dark icons stay
+ * visible; the padding keeps the backdrop even on every side.
+ */
+
+.feed-icon {
+  box-sizing: content-box;
+  display: inline-block;
+  width: 16px;
+  height: 16px;
+  padding: 2px;
+  margin-right: 4px;
+  vertical-align: -5px;
+  background-color: var(--color-icon-backdrop);
+  border-radius: 3px;
+}
+
+.feed-icon--empty {
+  background-color: transparent;
+}
+
+.feed .feed-icon {
+  margin-left: 2px;
+}

@@ -60,7 +60,9 @@ class StoryRepository
   end
 
   def self.unread(order: "desc")
-    Story.where(is_read: false).order("published #{order}").includes(:feed)
+    Story.where(is_read: false)
+         .order("published #{order}")
+         .includes(feed: :usable_icon)
   end
 
   # Keeps each feed's stories adjacent, with the feeds that have the most
@@ -71,7 +73,7 @@ class StoryRepository
          .order(Arel.sql("count(*) OVER (PARTITION BY feed_id) DESC"))
          .order(:feed_id)
          .order(published: order)
-         .includes(:feed)
+         .includes(feed: :usable_icon)
   end
 
   def self.unread_since_id(since_id)
@@ -115,16 +117,16 @@ class StoryRepository
   end
 
   def self.feed(feed_id)
-    Story.where(feed_id:).order(published: :desc).includes(:feed)
+    Story.where(feed_id:).order(published: :desc).includes(feed: :usable_icon)
   end
 
   def self.read(page = 1)
-    Story.where(is_read: true).includes(:feed)
+    Story.where(is_read: true).includes(feed: :usable_icon)
          .order(published: :desc).page(page).per_page(20)
   end
 
   def self.starred(page = 1)
-    Story.where(is_starred: true).includes(:feed)
+    Story.where(is_starred: true).includes(feed: :usable_icon)
          .order(published: :desc).page(page).per_page(20)
   end
 
