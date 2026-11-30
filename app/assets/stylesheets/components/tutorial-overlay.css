@@ -28,7 +28,7 @@
 }
 
 .tutorial-overlay__instruction--mark-all {
-  --tutorial-overlay-arrow: url("/img/arrow-up-right.png") no-repeat top left 30px;
+  --tutorial-overlay-arrow: url("/img/arrow-up-right.png") no-repeat left 30px top 0;
 
   top: 20px;
   left: -100px;
@@ -36,7 +36,7 @@
 }
 
 .tutorial-overlay__instruction--refresh {
-  --tutorial-overlay-arrow: url("/img/arrow-left.png") no-repeat top left 30px;
+  --tutorial-overlay-arrow: url("/img/arrow-left.png") no-repeat left 30px top 0;
 
   top: 25px;
   left: 50px;
@@ -48,7 +48,7 @@
  * two notes are placed from that edge to stay next to them at any width.
  */
 .tutorial-overlay__instruction--feeds {
-  --tutorial-overlay-arrow: url("/img/arrow-right.png") no-repeat top right 2px;
+  --tutorial-overlay-arrow: url("/img/arrow-right.png") no-repeat right 2px top 0;
 
   top: 28px;
   left: -50px;
@@ -65,7 +65,7 @@
 }
 
 .tutorial-overlay__instruction--story {
-  --tutorial-overlay-arrow: url("/img/arrow-right-up.png") no-repeat top left 150px;
+  --tutorial-overlay-arrow: url("/img/arrow-right-up.png") no-repeat left 150px top 0;
 
   top: -10px;
   left: 200px;
