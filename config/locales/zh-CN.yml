@@ -102,6 +102,17 @@ zh-CN:
         submit: 保存
       flash:
         updated_successfully: 你的订阅已经更新完毕，稍等一段时间就可以阅读啦
+      fetch_error: "上次获取失败：%{error}"
+    fetch_errors:
+      not_found: 在服务器上找不到该订阅源
+      forbidden: 服务器拒绝访问该订阅源
+      server_error: 服务器出错了
+      http_error: 服务器返回了意外的响应
+      timeout: 服务器响应超时
+      connection_failed: 无法连接到服务器
+      not_a_feed: 该页面不是有效的 RSS 或 Atom 订阅源
+      unsafe_url: 不允许使用该订阅源的地址
+      other: 获取订阅源时出了点问题
     index:
       add: 添加
       add_some_feeds: 你应该%{add}一些订阅哟~

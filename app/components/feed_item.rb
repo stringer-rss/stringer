@@ -95,7 +95,12 @@ class Components::FeedItem < Components::Base
 
   def status_text
     return unless feed.status_bubble
+    return fetch_error_text if feed.fetch_error && !feed.green?
 
     t(feed.status_bubble, scope: "partials.feed.status_bubble")
+  end
+
+  def fetch_error_text
+    t(feed.fetch_error, scope: "feeds.fetch_errors")
   end
 end

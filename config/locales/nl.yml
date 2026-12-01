@@ -102,6 +102,17 @@ nl:
         submit: Opslaan
       flash:
         updated_successfully: De feed is voor je bijgewerkt!
+      fetch_error: "Laatste keer ophalen mislukt: %{error}"
+    fetch_errors:
+      not_found: De feed is niet gevonden op de server
+      forbidden: De server weigert toegang tot de feed
+      server_error: Er is een fout opgetreden op de server
+      http_error: De server stuurde een onverwacht antwoord
+      timeout: De server deed er te lang over om te antwoorden
+      connection_failed: Kan geen verbinding maken met de server
+      not_a_feed: De pagina is geen geldige RSS- of Atom-feed
+      unsafe_url: Het adres van de feed is niet toegestaan
+      other: Er ging iets mis bij het ophalen van de feed
     index:
       add: toevoegen
       add_some_feeds: Hé, je zou eens wat feeds kunnen %{add}.

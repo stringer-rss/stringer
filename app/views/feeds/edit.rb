@@ -17,11 +17,24 @@ class Views::Feeds::Edit < Views::Base
     div(class: "setup setup--compact", id: "add-feed-container") do
       h1 { feed.name }
       hr
+      fetch_error_notice if feed.fetch_error
       edit_feed_form
     end
   end
 
   private
+
+  def fetch_error_notice
+    classes = "alert alert--danger setup__notice"
+    div(class: classes, role: "alert") do
+      plain(t("feeds.edit.fetch_error", error: fetch_error_text))
+      code(class: "alert__detail") { feed.fetch_error_message }
+    end
+  end
+
+  def fetch_error_text
+    t(feed.fetch_error, scope: "feeds.fetch_errors")
+  end
 
   def edit_feed_form
     url = "/feeds/#{feed.id}"

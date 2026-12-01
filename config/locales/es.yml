@@ -102,6 +102,17 @@ es:
         submit: Guardar
       flash:
         updated_successfully: la fuente ha sido actualizada para ti!
+      fetch_error: "La última descarga falló: %{error}"
+    fetch_errors:
+      not_found: No se encontró la fuente en el servidor
+      forbidden: El servidor denegó el acceso a la fuente
+      server_error: El servidor tuvo un error
+      http_error: El servidor envió una respuesta inesperada
+      timeout: El servidor tardó demasiado en responder
+      connection_failed: No se pudo conectar con el servidor
+      not_a_feed: La página no es una fuente RSS o Atom válida
+      unsafe_url: La dirección de la fuente no está permitida
+      other: Algo salió mal al descargar la fuente
     index:
       add: agregar
       add_some_feeds: Oye, deberias %{add} algunas feeds.

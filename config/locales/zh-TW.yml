@@ -85,6 +85,17 @@ zh-TW:
         submit: 儲存
       flash:
         updated_successfully: 已為您更新 RSS 訂閱！
+      fetch_error: "上次擷取失敗：%{error}"
+    fetch_errors:
+      not_found: 在伺服器上找不到此 RSS 訂閱
+      forbidden: 伺服器拒絕存取此 RSS 訂閱
+      server_error: 伺服器發生錯誤
+      http_error: 伺服器傳回了非預期的回應
+      timeout: 伺服器回應逾時
+      connection_failed: 無法連線到伺服器
+      not_a_feed: 此頁面不是有效的 RSS 或 Atom 訂閱
+      unsafe_url: 不允許使用此 RSS 訂閱的網址
+      other: 擷取 RSS 訂閱時發生問題
     index:
       add: 新增
       add_some_feeds: 嘿！您應該要%{add}一些 RSS 訂閱。

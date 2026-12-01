@@ -102,6 +102,17 @@ de:
         submit: Speichern
       flash:
         updated_successfully: Feed updaten
+      fetch_error: "Letzter Abruf fehlgeschlagen: %{error}"
+    fetch_errors:
+      not_found: Der Feed wurde auf dem Server nicht gefunden
+      forbidden: Der Server verweigert den Zugriff auf den Feed
+      server_error: Auf dem Server ist ein Fehler aufgetreten
+      http_error: Der Server hat eine unerwartete Antwort gesendet
+      timeout: Der Server hat zu lange nicht geantwortet
+      connection_failed: Keine Verbindung zum Server möglich
+      not_a_feed: Die Seite ist kein gültiger RSS- oder Atom-Feed
+      unsafe_url: Die Adresse des Feeds ist nicht erlaubt
+      other: Beim Abrufen des Feeds ist ein Fehler aufgetreten
     index:
       add: hinzufügen
       add_some_feeds: Hey, du solltest ein paar Feeds %{add}.

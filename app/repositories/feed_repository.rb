@@ -42,9 +42,12 @@ class FeedRepository
     Feed.destroy(feed_id)
   end
 
-  def self.set_status(status, feed)
-    feed.status = status
-    feed.save
+  def self.mark_fetched(feed)
+    feed.update(status: :green, fetch_error: nil, fetch_error_message: nil)
+  end
+
+  def self.mark_failed(feed, error:, message:)
+    feed.update(status: :red, fetch_error: error, fetch_error_message: message)
   end
 
   def self.list

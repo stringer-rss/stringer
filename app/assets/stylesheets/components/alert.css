@@ -1,6 +1,7 @@
 /** @define alert; weak */
 
-/* A flash message across the top of the page (Components::Flash). */
+/* A flash message across the top of the page (Components::Flash), or a
+   notice within a page. */
 
 .alert {
   padding: 1rem;
@@ -20,4 +21,11 @@
   color: var(--color-danger-text);
   background-color: var(--color-danger-bg);
   border-color: var(--color-danger-border);
+}
+
+/* Technical detail under the message, such as a raw error. */
+.alert__detail {
+  display: block;
+  margin-top: 0.5rem;
+  color: inherit;
 }

@@ -49,3 +49,8 @@
 .setup__button {
   float: right;
 }
+
+/* An alert above the form, such as why a feed's last fetch failed. */
+.setup__notice {
+  margin-bottom: 10px;
+}

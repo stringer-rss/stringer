@@ -19,3 +19,5 @@ ignore_unused:
   - "partials.action_bar.{archived,starred}_stories"
   # Components::FeedItem looks up the feed's status with t(status, scope:).
   - "partials.feed.status_bubble.*"
+  # Feed::ClassifyError categories, looked up with t(fetch_error, scope:).
+  - "feeds.fetch_errors.*"

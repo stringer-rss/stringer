@@ -102,6 +102,17 @@ fr:
         submit: Enregistrer
       flash:
         updated_successfully: Le flux a été mis à jour !
+      fetch_error: "La dernière récupération a échoué : %{error}"
+    fetch_errors:
+      not_found: Le flux est introuvable sur le serveur
+      forbidden: Le serveur a refusé l'accès au flux
+      server_error: Le serveur a rencontré une erreur
+      http_error: Le serveur a envoyé une réponse inattendue
+      timeout: Le serveur a mis trop de temps à répondre
+      connection_failed: Impossible de se connecter au serveur
+      not_a_feed: La page n'est pas un flux RSS ou Atom valide
+      unsafe_url: L'adresse du flux n'est pas autorisée
+      other: Un problème est survenu lors de la récupération du flux
     index:
       add: ajouter
       add_some_feeds: Vous devriez %{add} quelques flux.

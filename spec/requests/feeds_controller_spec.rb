@@ -57,6 +57,25 @@ RSpec.describe FeedsController do
       expect(rendered).to have_css(".sr-only", text: "Success!")
     end
 
+    it "explains why a failing feed failed" do
+      login_as(default_user)
+      create(:feed, status: :red, fetch_error: "not_found")
+
+      get "/feeds"
+
+      text = "The feed wasn't found on the server"
+      expect(rendered).to have_css(%(.feed__status[title="#{text}"]))
+    end
+
+    it "falls back to the generic status when the reason is unknown" do
+      login_as(default_user)
+      create(:feed, status: :red)
+
+      get "/feeds"
+
+      expect(rendered).to have_css(".sr-only", text: /Error parsing/)
+    end
+
     it "displays when the feed was last fetched" do
       login_as(default_user)
       create(:feed, last_fetched: Time.zone.local(2026, 1, 2, 3, 4))
@@ -123,6 +142,25 @@ RSpec.describe FeedsController do
       get "/feeds/#{feed.id}/edit"
 
       expect(rendered).to have_select("group_id", selected: feed.group.name)
+    end
+
+    it "shows why the last fetch failed" do
+      login_as(default_user)
+      feed = create(:feed, fetch_error: "timeout", fetch_error_message: "Boom")
+
+      get "/feeds/#{feed.id}/edit"
+
+      expect(rendered).to have_css(".alert--danger", text: /failed: The server/)
+        .and have_css(".alert__detail", text: "Boom")
+    end
+
+    it "shows no error notice for a working feed" do
+      login_as(default_user)
+      feed = create(:feed, status: :green)
+
+      get "/feeds/#{feed.id}/edit"
+
+      expect(rendered).to have_no_text("Last fetch failed")
     end
   end
 
