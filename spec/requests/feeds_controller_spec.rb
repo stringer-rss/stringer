@@ -85,6 +85,16 @@ RSpec.describe FeedsController do
       expect(rendered)
         .to have_css(".feed__last-updated-time", text: "Jan 02, 03:04")
     end
+
+    it "displays when the feed was last fetched in the user's time zone" do
+      login_as(default_user)
+      default_user.update!(time_zone: "Asia/Tokyo")
+      create(:feed, last_fetched: Time.utc(2026, 1, 2, 3, 4))
+
+      get "/feeds"
+
+      expect(rendered).to have_text("Jan 02, 12:04")
+    end
   end
 
   describe "#show" do

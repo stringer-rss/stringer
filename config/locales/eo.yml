@@ -39,6 +39,7 @@ eo:
         password_challenge: "Nuna pasvorto"
         stories_order: Ordo de rakontoj
         theme: "Etoso"
+        time_zone: "Horzono"
         username: "Uzantnomo"
       user/stories_order:
         asc: Plej malnovaj unue

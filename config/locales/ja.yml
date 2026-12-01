@@ -39,6 +39,7 @@ ja:
         password_challenge: "現在のパスワード"
         stories_order: ストーリーの並び順
         theme: "テーマ"
+        time_zone: "タイムゾーン"
         username: "ユーザー名"
       user/stories_order:
         asc: 古い順

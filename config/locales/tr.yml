@@ -39,6 +39,7 @@ tr:
         password_challenge: "Mevcut şifre"
         stories_order: Hikaye sirasi
         theme: "Tema"
+        time_zone: "Saat dilimi"
         username: "Kullanıcı adı"
       user/stories_order:
         asc: Once en eski

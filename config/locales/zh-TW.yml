@@ -263,6 +263,7 @@ zh-TW:
         password_challenge: "目前密碼"
         stories_order: "文章排序方式"
         theme: "主題"
+        time_zone: "時區"
         username: "使用者名稱"
       user/stories_order:
         asc: "最舊優先"

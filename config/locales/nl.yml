@@ -39,6 +39,7 @@ nl:
         password_challenge: "Huidig wachtwoord"
         stories_order: Volgorde van artikelen
         theme: "Thema"
+        time_zone: "Tijdzone"
         username: "Gebruikersnaam"
       user/stories_order:
         asc: Oudste eerst

@@ -41,6 +41,16 @@ RSpec.describe User do
     end
   end
 
+  describe "time zone validation" do
+    it "accepts a known time zone" do
+      expect(build(:user, time_zone: "Asia/Tokyo")).to be_valid
+    end
+
+    it "rejects an unknown time zone" do
+      expect(build(:user, time_zone: "Mars/Olympus")).not_to be_valid
+    end
+  end
+
   describe "#update_api_key" do
     it "updates the api key when the username changed" do
       user = create(:user, username: "stringer", password: "super-secret")

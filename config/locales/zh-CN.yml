@@ -39,6 +39,7 @@ zh-CN:
         password_challenge: "当前密码"
         stories_order: 故事排序
         theme: "主题"
+        time_zone: "时区"
         username: "用户名"
       user/stories_order:
         asc: 最旧的在前

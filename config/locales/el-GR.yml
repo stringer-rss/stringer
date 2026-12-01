@@ -39,6 +39,7 @@ el-GR:
         password_challenge: "Τρέχων κωδικός πρόσβασης"
         stories_order: Σειρά ειδήσεων
         theme: "Θέμα"
+        time_zone: "Ζώνη ώρας"
         username: "Όνομα χρήστη"
       user/stories_order:
         asc: Παλαιότερες πρώτα

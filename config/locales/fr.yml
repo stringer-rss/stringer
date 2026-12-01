@@ -39,6 +39,7 @@ fr:
         password_challenge: "Mot de passe actuel"
         stories_order: Ordre des articles
         theme: "Thème"
+        time_zone: "Fuseau horaire"
         username: "Nom d’utilisateur"
       user/stories_order:
         asc: Les plus anciens d'abord

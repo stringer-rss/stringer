@@ -39,6 +39,7 @@ sv:
         password_challenge: "Nuvarande lösenord"
         stories_order: Ordning för berättelser
         theme: "Tema"
+        time_zone: "Tidszon"
         username: "Användarnamn"
       user/stories_order:
         asc: Äldsta först

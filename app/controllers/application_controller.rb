@@ -6,6 +6,7 @@ class ApplicationController < ActionController::Base
   around_action :use_locale
   before_action :complete_setup
   before_action :authenticate_user
+  around_action :use_time_zone
   after_action -> { authorization.verify }
 
   private
@@ -13,6 +14,10 @@ class ApplicationController < ActionController::Base
   # The language chosen with LOCALE; see LocaleSetting.
   def use_locale(&)
     I18n.with_locale(Rails.configuration.x.locale, &)
+  end
+
+  def use_time_zone(&)
+    Time.use_zone(current_user&.time_zone || Time.zone_default, &)
   end
 
   def authorization
