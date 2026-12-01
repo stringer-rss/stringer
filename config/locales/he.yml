@@ -181,8 +181,6 @@ he:
       last_updated: עדכון אחרון ב-
       status_bubble:
         green: הצליח!
-        red: טעות בפענוח (וזה לא עבד אף פעם)
-        yellow: טעות בפענוח (כנראה זמני)
     feed_action_bar:
       add_feed: הוסף פיד
       archived_stories: סיפורים ישנים

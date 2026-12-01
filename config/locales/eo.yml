@@ -181,8 +181,6 @@ eo:
       last_updated: Pastine ĝisdatigita
       status_bubble:
         green: Sukcesa!
-        red: Eraro okazis dum sintakse analizado. Neniam funkcias antaŭ.
-        yellow: Eraro okazis dum sintaskse analizado, probable malpermanenta.
     feed_action_bar:
       add_feed: Aldoni fluon
       archived_stories: Arĥivitaj rakontoj

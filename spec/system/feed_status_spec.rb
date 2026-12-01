@@ -10,23 +10,14 @@ RSpec.describe "feed status bubbles" do
     expect(page).to have_css(".feed__status--green")
   end
 
-  it "shows a red status for a feed that has never successfully fetched" do
-    login_as(default_user)
-    create(:feed, status: :red)
-
-    visit("/feeds")
-
-    expect(page).to have_css(".feed__status--red")
-  end
-
-  it "shows a yellow status for a red feed that has stories" do
+  it "shows a red status for a failing feed, even if it has stories" do
     login_as(default_user)
     feed = create(:feed, status: :red)
     create(:story, feed:)
 
     visit("/feeds")
 
-    expect(page).to have_css(".feed__status--yellow")
+    expect(page).to have_css(".feed__status--red")
   end
 
   it "shows the status text as a title" do

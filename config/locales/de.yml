@@ -181,8 +181,6 @@ de:
       last_updated: Zuletzt aktualisiert um
       status_bubble:
         green: Erfolg!
-        red: Fehler beim Analysieren (und es funktionierte nie vor, entweder)
-        yellow: Fehler beim Analysieren der (wahrscheinlich temporäre)
     feed_action_bar:
       add_feed: Füge einen Feed hinzu
       archived_stories: Archivierte Geschichten

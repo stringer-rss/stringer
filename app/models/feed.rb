@@ -26,7 +26,7 @@ class Feed < ApplicationRecord
   # record status and last_fetched updates.
   validate :url_scheme_is_allowed, if: :url_changed?
 
-  enum :status, { green: 0, yellow: 1, red: 2 }
+  enum :status, { green: 0, red: 2 }
 
   scope :with_unread_stories_counts,
         lambda {
@@ -34,12 +34,6 @@ class Feed < ApplicationRecord
             .select("feeds.*, count(stories.id) as unread_stories_count")
             .group("feeds.id")
         }
-
-  def status_bubble
-    return "yellow" if status == "red" && stories.any?
-
-    status
-  end
 
   def as_fever_json
     {

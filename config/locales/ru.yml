@@ -181,8 +181,6 @@ ru:
       last_updated: Последние обновление в
       status_bubble:
         green: Получилось!
-        red: Ошибка при анализе (и это никогда не работало раньше)
-        yellow: Ошибка при анализе (возможно временно)
     feed_action_bar:
       add_feed: Добавить фид
       archived_stories: Архив историй

@@ -67,13 +67,14 @@ RSpec.describe FeedsController do
       expect(rendered).to have_css(%(.feed__status[title="#{text}"]))
     end
 
-    it "falls back to the generic status when the reason is unknown" do
+    it "gives a general reason when the failure's cause wasn't saved" do
       login_as(default_user)
       create(:feed, status: :red)
 
       get "/feeds"
 
-      expect(rendered).to have_css(".sr-only", text: /Error parsing/)
+      text = "Something went wrong fetching the feed"
+      expect(rendered).to have_css(".sr-only", text:)
     end
 
     it "displays when the feed was last fetched" do

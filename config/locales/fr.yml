@@ -181,8 +181,6 @@ fr:
       last_updated: Dernière mise à jour
       status_bubble:
         green: Succès !
-        red: Erreur d'analyse (n'ayant jamais fonctionné avant)
-        yellow: Erreur d'analyse (probablement temporaire)
     feed_action_bar:
       add_feed: Ajouter un flux
       archived_stories: Articles archivés

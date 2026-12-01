@@ -181,8 +181,6 @@ tr:
       last_updated: En son guncellendi
       status_bubble:
         green: Basari!
-        red: Hata veriyor (daha oncede hic calismadi zaten)
-        yellow: Hata veriyor (buyuk ihtimal gecici)
     feed_action_bar:
       add_feed: Besleme ekle
       archived_stories: Arsivlenmis hikayeler

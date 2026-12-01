@@ -181,8 +181,6 @@ pt:
       last_updated: Última atualização em
       status_bubble:
         green: Sucesso!
-        red: Erro ao analisar (e nunca funcionou antes, também)
-        yellow: Erro ao analizar (provavelmente temporário)
     feed_action_bar:
       add_feed: Adicionar uma feed
       archived_stories: Arquivo de histórias

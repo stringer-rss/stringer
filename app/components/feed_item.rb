@@ -39,8 +39,8 @@ class Components::FeedItem < Components::Base
   end
 
   def status_classes
-    bubble = feed.status_bubble
-    ["fa fa-circle feed__status", ("feed__status--#{bubble}" if bubble)]
+    status = feed.status
+    ["fa fa-circle feed__status", ("feed__status--#{status}" if status)]
   end
 
   def actions
@@ -94,13 +94,13 @@ class Components::FeedItem < Components::Base
   end
 
   def status_text
-    return unless feed.status_bubble
-    return fetch_error_text if feed.fetch_error && !feed.green?
+    return t("partials.feed.status_bubble.green") if feed.green?
 
-    t(feed.status_bubble, scope: "partials.feed.status_bubble")
+    fetch_error_text if feed.red?
   end
 
+  # Feeds that failed before reasons were saved have no fetch_error.
   def fetch_error_text
-    t(feed.fetch_error, scope: "feeds.fetch_errors")
+    t(feed.fetch_error || "other", scope: "feeds.fetch_errors")
   end
 end

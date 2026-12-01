@@ -181,8 +181,6 @@ ja:
       last_updated: 最終更新
       status_bubble:
         green: 成功！
-        red: パースエラー（以前にも動いていない)
-        yellow: パースエラー（たぶん一時的）
     feed_action_bar:
       add_feed: フィードを追加
       archived_stories: アーカイブ

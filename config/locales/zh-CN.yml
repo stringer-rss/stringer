@@ -181,8 +181,6 @@ zh-CN:
       last_updated: 最后更新于
       status_bubble:
         green: 成功
-        red: 此订阅可能已失效
-        yellow: 解析时出现错误
     feed_action_bar:
       add_feed: 添加新订阅
       archived_stories: 已读故事
