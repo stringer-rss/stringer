@@ -43,7 +43,8 @@ class AccountsController < ApplicationController
         :password_challenge,
         :stories_order,
         :group_stories,
-        :theme
+        :theme,
+        :time_zone
       ]
     )
   end

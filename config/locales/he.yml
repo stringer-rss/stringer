@@ -39,6 +39,7 @@ he:
         password_challenge: "סיסמה נוכחית"
         stories_order: סדר הסיפורים
         theme: "ערכת נושא"
+        time_zone: "אזור זמן"
         username: "שם משתמש"
       user/stories_order:
         asc: הישנים קודם

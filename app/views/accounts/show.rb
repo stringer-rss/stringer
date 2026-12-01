@@ -27,14 +27,17 @@ class Views::Accounts::Show < Views::Base
   def preferences_form
     form_with(model: user, url: account_path) do |form|
       settings_section(t("accounts.show.preferences")) do |s|
-        s.body do
-          s.select_field(form, :stories_order, enum_options(:stories_order))
-          s.check_box_field(form, :group_stories)
-          s.select_field(form, :theme, enum_options(:theme))
-        end
+        s.body { preference_fields(s, form) }
         s.footer { submit(form, t("accounts.show.save_preferences")) }
       end
     end
+  end
+
+  def preference_fields(section, form)
+    section.select_field(form, :stories_order, enum_options(:stories_order))
+    section.check_box_field(form, :group_stories)
+    section.select_field(form, :theme, enum_options(:theme))
+    section.select_field(form, :time_zone, User::TIME_ZONES)
   end
 
   def username_form

@@ -19,6 +19,16 @@ RSpec.describe PasswordsController do
   end
 
   describe "#create" do
+    def signup_params(**overrides)
+      {
+        username: "foo",
+        password: "foo",
+        password_confirmation: "foo",
+        time_zone: "UTC",
+        **overrides
+      }
+    end
+
     it "rejects empty passwords" do
       post "/setup/password",
            params: { user: { password: "", password_confirmation: "" } }
@@ -34,12 +44,17 @@ RSpec.describe PasswordsController do
     end
 
     it "accepts confirmed passwords and redirects to next step" do
-      user_params =
-        { username: "foo", password: "foo", password_confirmation: "foo" }
+      post "/setup/password", params: { user: signup_params }
+
+      expect(response).to redirect_to("/feeds/import")
+    end
+
+    it "saves the time zone sent by the browser" do
+      user_params = signup_params(time_zone: "Asia/Tokyo")
 
       post "/setup/password", params: { user: user_params }
 
-      expect(response).to redirect_to("/feeds/import")
+      expect(User.last.time_zone).to eq("Asia/Tokyo")
     end
 
     it "redirects to the login page when signups are not enabled" do

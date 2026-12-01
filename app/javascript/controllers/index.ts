@@ -18,6 +18,9 @@ application.register("story", StoryController);
 import StoryListController from "./story_list_controller";
 application.register("story-list", StoryListController);
 
+import TimeZoneController from "./time_zone_controller";
+application.register("time-zone", TimeZoneController);
+
 import TutorialStartController from "./tutorial_start_controller";
 application.register("tutorial-start", TutorialStartController);
 

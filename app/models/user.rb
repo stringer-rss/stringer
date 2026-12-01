@@ -1,6 +1,9 @@
 # frozen_string_literal: true
 
 class User < ApplicationRecord
+  # Names like "America/Chicago", the same names browsers report.
+  TIME_ZONES = TZInfo::Timezone.all_identifiers.freeze
+
   has_secure_password
   # A separate password for Google Reader API clients, so the main password
   # never goes to third-party apps. Blank means the API is turned off.
@@ -21,6 +24,7 @@ class User < ApplicationRecord
               maximum: ActiveModel::SecurePassword::MAX_PASSWORD_LENGTH_ALLOWED
             },
             allow_nil: true
+  validates :time_zone, inclusion: { in: TIME_ZONES }
 
   before_save :update_api_key
   before_save :update_google_reader_token

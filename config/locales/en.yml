@@ -269,6 +269,7 @@ en:
         password_challenge: "Existing password"
         stories_order: "Stories feed order"
         theme: "Theme"
+        time_zone: "Time zone"
         username: "Username"
       user/stories_order:
         asc: "Oldest first"

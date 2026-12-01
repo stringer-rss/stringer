@@ -5,5 +5,6 @@ FactoryBot.define do
     sequence(:username, 100) { |n| "user-#{n}" }
     password { "super-secret" }
     admin { false }
+    time_zone { "UTC" }
   end
 end

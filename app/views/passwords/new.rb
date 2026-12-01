@@ -37,6 +37,9 @@ class Views::Passwords::New < Views::Base
     field(form, :password, t("first_run.password.fields.password"), :password)
     confirmation = t("first_run.password.fields.password_confirmation")
     field(form, :password_confirmation, confirmation, :password)
+    # The time-zone controller fills in the browser's time zone.
+    data = { controller: "time-zone" }
+    form.hidden_field(:time_zone, value: "UTC", data:)
   end
 
   def field(form, field, label, type = :text)

@@ -52,7 +52,7 @@ class PasswordsController < ApplicationController
 
   def user_params
     params
-      .expect(user: [:username, :password, :password_confirmation])
+      .expect(user: [:username, :password, :password_confirmation, :time_zone])
       .merge(admin: User.none?)
       .to_h.symbolize_keys
   end

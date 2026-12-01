@@ -39,6 +39,7 @@ ru:
         password_challenge: "Текущий пароль"
         stories_order: Порядок историй
         theme: "Тема"
+        time_zone: "Часовой пояс"
         username: "Имя пользователя"
       user/stories_order:
         asc: Сначала старые

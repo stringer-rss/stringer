@@ -73,14 +73,23 @@ RSpec.describe "account page" do
     fill_in_preferences
     click_on("Save preferences")
 
-    expected = { stories_order: "asc", group_stories: true, theme: "dark" }
-    expect(default_user.reload).to have_attributes(expected)
+    expect(default_user.reload).to have_attributes(expected_preferences)
+  end
+
+  def expected_preferences
+    {
+      stories_order: "asc",
+      group_stories: true,
+      theme: "dark",
+      time_zone: "Asia/Tokyo"
+    }
   end
 
   def fill_in_preferences
     select("Oldest first", from: "Stories feed order")
     check("Group stories by feed")
     select("Dark", from: "Theme")
+    select("Asia/Tokyo", from: "Time zone")
   end
 
   it "allows the user to turn off their app password" do
