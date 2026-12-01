@@ -1,6 +1,6 @@
 # Builds the JS and CSS bundles. Only the output is copied into the final
 # image, so it doesn't need Node or node_modules.
-FROM node:26.13.1-slim AS assets
+FROM node:26.14.0-slim AS assets
 
 WORKDIR /app
 RUN npm install --global pnpm@12.21.0
