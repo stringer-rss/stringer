@@ -35,32 +35,6 @@ RSpec.describe "Feed" do
     end
   end
 
-  describe "#status_bubble" do
-    it "returns 'yellow' when status == 'red' and there are stories" do
-      feed = Feed.new(status: :red, stories: [Story.new])
-
-      expect(feed.status_bubble).to eq("yellow")
-    end
-
-    it "returns 'red' if status is 'red' and there are no stories" do
-      feed = Feed.new(status: :red)
-
-      expect(feed.status_bubble).to eq("red")
-    end
-
-    it "returns nil when no status is set" do
-      feed = Feed.new
-
-      expect(feed.status_bubble).to be_nil
-    end
-
-    it "returns :green when status is :green" do
-      feed = Feed.new(status: :green)
-
-      expect(feed.status_bubble).to eq("green")
-    end
-  end
-
   it "deletes its icon along with it" do
     feed = create(:feed_icon).feed
 

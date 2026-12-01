@@ -170,8 +170,6 @@ en:
       last_updated: Last updated at
       status_bubble:
         green: Success!
-        red: Error parsing (and it ain't never worked before, either)
-        yellow: Error parsing (probably temporary)
     feed_action_bar:
       add_feed: Add a feed
       archived_stories: Archived stories

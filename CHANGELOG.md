@@ -12,7 +12,9 @@ the date the change landed on `main`.
   found, or the server took too long to respond), and the feed's edit page
   shows the reason along with the full error. Feeds that answer with an
   error page (like a 404) are now reported as such, rather than as a
-  parsing error.
+  parsing error. Failing feeds are always shown in red; the yellow status,
+  which guessed from a feed's saved stories whether a failure was
+  temporary, is gone.
 
 - **Theme setting.** The account page has a new Appearance section where
   you can pick a light or dark theme, or keep following your device's

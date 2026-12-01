@@ -181,8 +181,6 @@ sv:
       last_updated: Senast uppdaterad
       status_bubble:
         green: Lyckad!
-        red: Problem med parsning (och det har inte fungerat förr heller)
-        yellow: Problem med parsning (troligtvis temporärt)
     feed_action_bar:
       add_feed: Lägg till en feed
       archived_stories: Arkiverade berättelser

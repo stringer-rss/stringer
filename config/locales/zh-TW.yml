@@ -164,8 +164,6 @@ zh-TW:
       last_updated: 最後更新於
       status_bubble:
         green: 成功！
-        red: 解析時出現錯誤（而且從來沒成功過！此訂閱可能已經失效！）
-        yellow: 解析時出現錯誤（可能只是暫時的）
     feed_action_bar:
       add_feed: 新增訂閱
       archived_stories: 已封存的文章

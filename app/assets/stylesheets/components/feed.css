@@ -55,10 +55,6 @@
   color: var(--color-success);
 }
 
-.feed__status--yellow {
-  color: var(--color-warning);
-}
-
 .feed__status--red {
   color: var(--color-danger);
 }
