@@ -10,15 +10,23 @@ module Feed::FetchOne
       end
 
       update_feed(feed, raw_feed)
-      FeedRepository.set_status(:green, feed)
+      FeedRepository.mark_fetched(feed)
       fetch_icon(feed)
     rescue StandardError => e
-      FeedRepository.set_status(:red, feed)
-
-      Rails.logger.error("Something went wrong when parsing #{feed.url}: #{e}")
+      record_failure(feed, e)
     end
 
     private
+
+    def record_failure(feed, error)
+      category = Feed::ClassifyError.call(error)
+      message = "#{error.class}: #{error.message}"
+      FeedRepository.mark_failed(feed, error: category, message:)
+
+      Rails.logger.error(
+        "Failed to fetch #{feed.url} (#{category}): #{message}"
+      )
+    end
 
     def update_feed(feed, raw_feed)
       FeedRepository.update_last_fetched(feed, raw_feed.last_modified)

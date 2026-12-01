@@ -102,6 +102,17 @@ ru:
         submit: Сохранить
       flash:
         updated_successfully: Фид обновлён!
+      fetch_error: "Последняя загрузка не удалась: %{error}"
+    fetch_errors:
+      not_found: Фид не найден на сервере
+      forbidden: Сервер отказал в доступе к фиду
+      server_error: На сервере произошла ошибка
+      http_error: Сервер прислал неожиданный ответ
+      timeout: Сервер слишком долго не отвечал
+      connection_failed: Не удалось подключиться к серверу
+      not_a_feed: Страница не является корректным RSS- или Atom-фидом
+      unsafe_url: Адрес фида не разрешён
+      other: Что-то пошло не так при загрузке фида
     index:
       add: добавить
       add_some_feeds: Эй, Вы должны %{add} некоторые фид каналы.

@@ -102,6 +102,17 @@ he:
         submit: שמירה
       flash:
         updated_successfully: הפיד עודכן!
+      fetch_error: "ההורדה האחרונה נכשלה: %{error}"
+    fetch_errors:
+      not_found: הפיד לא נמצא בשרת
+      forbidden: השרת סירב לגישה לפיד
+      server_error: אירעה שגיאה בשרת
+      http_error: השרת שלח תשובה לא צפויה
+      timeout: השרת לא הגיב בזמן
+      connection_failed: לא ניתן להתחבר לשרת
+      not_a_feed: הדף אינו פיד RSS או Atom תקין
+      unsafe_url: כתובת הפיד אינה מותרת
+      other: משהו השתבש בהורדת הפיד
     index:
       add: להוסיף
       add_some_feeds: הי, כדאי %{add} קצת פידים.

@@ -91,6 +91,17 @@ en:
         submit: Save
       flash:
         updated_successfully: Updated the feed for ya'!
+      fetch_error: "Last fetch failed: %{error}"
+    fetch_errors:
+      not_found: The feed wasn't found on the server
+      forbidden: The server refused access to the feed
+      server_error: The server had an error
+      http_error: The server sent an unexpected response
+      timeout: The server took too long to respond
+      connection_failed: Couldn't connect to the server
+      not_a_feed: The page isn't a valid RSS or Atom feed
+      unsafe_url: The feed's address isn't allowed
+      other: Something went wrong fetching the feed
     index:
       add: add
       add_some_feeds: Hey, you should %{add} some feeds.

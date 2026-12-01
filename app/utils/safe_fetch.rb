@@ -18,9 +18,24 @@ module SafeFetch
   class TooLarge < StandardError
   end
 
-  # Fetch a URL body under SSRF protection.
+  class HttpError < StandardError
+    attr_reader :status
+
+    def initialize(status)
+      @status = status
+      super("HTTP #{status}")
+    end
+  end
+
+  # Fetch a URL body under SSRF protection. Raises HttpError unless the
+  # server answers with a 2xx, so an error page isn't mistaken for content.
   def body(url)
-    guard(url) { HTTParty.get(url, headers: HEADERS).to_s }
+    guard(url) do
+      response = HTTParty.get(url, headers: HEADERS)
+      raise(HttpError, response.code) unless response.success?
+
+      response.to_s
+    end
   end
 
   # Fetch a URL body as binary, stopping once it passes `max_bytes`, for

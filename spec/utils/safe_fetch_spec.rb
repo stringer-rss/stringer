@@ -28,11 +28,18 @@ RSpec.describe SafeFetch do
 
   describe ".body" do
     it "fetches the url body through the guard" do
-      response = instance_double(HTTParty::Response, to_s: "<rss/>")
-      expect(HTTParty)
-        .to receive(:get).with("http://example.com", headers: SafeFetch::HEADERS).and_return(response)
+      stub_request(:get, "http://example.com")
+        .with(headers: SafeFetch::HEADERS)
+        .to_return(body: "<rss/>")
 
       expect(described_class.body("http://example.com")).to eq("<rss/>")
+    end
+
+    it "raises HttpError with the status when the response isn't a 2xx" do
+      stub_request(:get, "http://example.com").to_return(status: 404)
+
+      expect { described_class.body("http://example.com") }
+        .to raise_error(SafeFetch::HttpError, "HTTP 404") { expect(it.status).to eq(404) }
     end
 
     it "raises UnsafeUrl without fetching for non-http(s) schemes" do

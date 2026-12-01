@@ -102,6 +102,17 @@ pt-BR:
         submit: Salvar
       flash:
         updated_successfully: Feed atualizado!
+      fetch_error: "A última atualização falhou: %{error}"
+    fetch_errors:
+      not_found: O feed não foi encontrado no servidor
+      forbidden: O servidor recusou o acesso ao feed
+      server_error: O servidor teve um erro
+      http_error: O servidor enviou uma resposta inesperada
+      timeout: O servidor demorou demais para responder
+      connection_failed: Não foi possível conectar ao servidor
+      not_a_feed: A página não é um feed RSS ou Atom válido
+      unsafe_url: O endereço do feed não é permitido
+      other: Algo deu errado ao buscar o feed
     index:
       add: adicionar
       add_some_feeds: Ei, você deveria %{add} alguns feeds.

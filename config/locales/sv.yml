@@ -102,6 +102,17 @@ sv:
         submit: Spara
       flash:
         updated_successfully: Uppdaterade feeden åt dig!
+      fetch_error: "Senaste hämtningen misslyckades: %{error}"
+    fetch_errors:
+      not_found: Feeden hittades inte på servern
+      forbidden: Servern nekade åtkomst till feeden
+      server_error: Ett fel uppstod på servern
+      http_error: Servern skickade ett oväntat svar
+      timeout: Servern tog för lång tid att svara
+      connection_failed: Kunde inte ansluta till servern
+      not_a_feed: Sidan är inte en giltig RSS- eller Atom-feed
+      unsafe_url: Feedens adress är inte tillåten
+      other: Något gick fel när feeden hämtades
     index:
       add: lägga till
       add_some_feeds: Hej, du borde %{add} några feeds.

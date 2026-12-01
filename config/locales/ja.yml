@@ -102,6 +102,17 @@ ja:
         submit: 保存
       flash:
         updated_successfully: フィードが更新されました！
+      fetch_error: "前回の取得に失敗しました：%{error}"
+    fetch_errors:
+      not_found: サーバーにフィードが見つかりません
+      forbidden: サーバーがフィードへのアクセスを拒否しました
+      server_error: サーバーでエラーが発生しました
+      http_error: サーバーから予期しない応答がありました
+      timeout: サーバーの応答に時間がかかりすぎました
+      connection_failed: サーバーに接続できませんでした
+      not_a_feed: このページは有効な RSS または Atom フィードではありません
+      unsafe_url: このフィードのアドレスは使用できません
+      other: フィードの取得中に問題が発生しました
     index:
       add: 追加
       add_some_feeds: 何かフィードを%{add}する必要があります

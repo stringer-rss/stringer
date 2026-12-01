@@ -102,6 +102,17 @@ eo:
         submit: Konservi
       flash:
         updated_successfully: La fluo ĝisdatiĝis por vi.
+      fetch_error: "La lasta elŝuto malsukcesis: %{error}"
+    fetch_errors:
+      not_found: La fluo ne troviĝis ĉe la servilo
+      forbidden: La servilo rifuzis aliron al la fluo
+      server_error: La servilo havis eraron
+      http_error: La servilo sendis neatenditan respondon
+      timeout: La servilo tro longe ne respondis
+      connection_failed: Ne eblis konektiĝi al la servilo
+      not_a_feed: La paĝo ne estas valida RSS- aŭ Atom-fluo
+      unsafe_url: La adreso de la fluo ne estas permesata
+      other: Io misfunkciis dum elŝuto de la fluo
     index:
       add: aldoni
       add_some_feeds: He, vi devas %{add} kelkajn fluojn.

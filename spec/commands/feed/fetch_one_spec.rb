@@ -97,19 +97,47 @@ RSpec.describe Feed::FetchOne do
       expect { described_class.call(feed) }.to change(feed, :status).to("green")
     end
 
+    it "clears the last error when a fetch works again" do
+      feed = create(:feed, fetch_error: "timeout", fetch_error_message: "x")
+      stub_raw_feed(feed)
+
+      described_class.call(feed)
+
+      expect(feed.reload)
+        .to have_attributes(fetch_error: nil, fetch_error_message: nil)
+    end
+
     it "sets the status to red if things go wrong" do
       feed = create(:feed)
-      allow(described_class).to receive(:fetch_raw_feed).and_return(404)
+      stub_request(:get, feed.url).to_return(status: 404)
 
       expect { described_class.call(feed) }.to change(feed, :status).to("red")
     end
 
-    it "outputs a message when things go wrong" do
+    it "saves the error's message" do
       feed = create(:feed)
-      allow(described_class).to receive(:fetch_raw_feed).and_return(404)
+      stub_request(:get, feed.url).to_return(status: 404)
+      message = "SafeFetch::HttpError: HTTP 404"
 
       expect { described_class.call(feed) }
-        .to invoke(:error).on(Rails.logger).with(/Something went wrong/)
+        .to change_record(feed, :fetch_error_message).to(message)
+    end
+
+    it "saves when the page isn't a feed" do
+      feed = create(:feed)
+      stub_request(:get, feed.url).to_return(status: 200, body: "<html/>")
+
+      expect { described_class.call(feed) }
+        .to change_record(feed, :fetch_error).to("not_a_feed")
+    end
+
+    it "logs the category and message when things go wrong" do
+      feed = create(:feed)
+      stub_request(:get, feed.url).to_return(status: 500)
+
+      message = "(server_error): SafeFetch::HttpError: HTTP 500"
+      expect { described_class.call(feed) }
+        .to invoke(:error).on(Rails.logger).with(/#{Regexp.escape(message)}/)
     end
   end
 end

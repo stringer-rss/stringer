@@ -5,8 +5,12 @@ RSpec.describe FeedDiscovery do
   invalid_discovered_url = "http://not-a-valid-feed.com"
   valid_discovered_url = "http://a-valid-feed.com"
 
+  def ok_response
+    instance_double(HTTParty::Response, success?: true, to_s: "")
+  end
+
   it "returns false if url is not a feed and feed url cannot be discovered" do
-    expect(HTTParty).to receive(:get).with(url, headers: SafeFetch::HEADERS)
+    expect(HTTParty).to receive(:get).with(url, headers: SafeFetch::HEADERS).and_return(ok_response)
     expect(Feedjira).to receive(:parse).and_raise(StandardError)
     expect(Feedbag).to receive(:find).and_return([])
 
@@ -17,7 +21,7 @@ RSpec.describe FeedDiscovery do
 
   it "returns a feed if the url provided is parsable" do
     feed = double(feed_url: url)
-    expect(HTTParty).to receive(:get).with(url, headers: SafeFetch::HEADERS)
+    expect(HTTParty).to receive(:get).with(url, headers: SafeFetch::HEADERS).and_return(ok_response)
     expect(Feedjira).to receive(:parse).and_return(feed)
 
     result = described_class.call(url)
@@ -26,7 +30,7 @@ RSpec.describe FeedDiscovery do
   end
 
   it "tells Feedbag it's Stringer" do
-    expect(HTTParty).to receive(:get).with(url, headers: SafeFetch::HEADERS)
+    expect(HTTParty).to receive(:get).with(url, headers: SafeFetch::HEADERS).and_return(ok_response)
     expect(Feedjira).to receive(:parse).and_raise(StandardError)
     expect(Feedbag).to receive(:find)
       .with(url, { "User-Agent" => SafeFetch::USER_AGENT }).and_return([])
@@ -35,12 +39,12 @@ RSpec.describe FeedDiscovery do
   end
 
   it "returns false if the discovered feed is not parsable" do
-    expect(HTTParty).to receive(:get).with(url, headers: SafeFetch::HEADERS)
+    expect(HTTParty).to receive(:get).with(url, headers: SafeFetch::HEADERS).and_return(ok_response)
     expect(Feedjira).to receive(:parse).and_raise(StandardError)
 
     expect(Feedbag).to receive(:find).and_return([invalid_discovered_url])
 
-    expect(HTTParty).to receive(:get).with(invalid_discovered_url, headers: SafeFetch::HEADERS)
+    expect(HTTParty).to receive(:get).with(invalid_discovered_url, headers: SafeFetch::HEADERS).and_return(ok_response)
     expect(Feedjira).to receive(:parse).and_raise(StandardError)
 
     result = described_class.call(url)
@@ -59,12 +63,12 @@ RSpec.describe FeedDiscovery do
 
   it "returns the feed if the discovered feed is parsable" do
     feed = double(feed_url: url)
-    expect(HTTParty).to receive(:get).with(url, headers: SafeFetch::HEADERS)
+    expect(HTTParty).to receive(:get).with(url, headers: SafeFetch::HEADERS).and_return(ok_response)
     expect(Feedjira).to receive(:parse).and_raise(StandardError)
 
     expect(Feedbag).to receive(:find).and_return([valid_discovered_url])
 
-    expect(HTTParty).to receive(:get).with(valid_discovered_url, headers: SafeFetch::HEADERS)
+    expect(HTTParty).to receive(:get).with(valid_discovered_url, headers: SafeFetch::HEADERS).and_return(ok_response)
     expect(Feedjira).to receive(:parse).and_return(feed)
 
     result = described_class.call(url)

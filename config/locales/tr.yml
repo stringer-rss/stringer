@@ -102,6 +102,17 @@ tr:
         submit: Kaydet
       flash:
         updated_successfully: Besleme guncellendi!
+      fetch_error: "Son güncelleme başarısız oldu: %{error}"
+    fetch_errors:
+      not_found: Besleme sunucuda bulunamadı
+      forbidden: Sunucu beslemeye erişimi reddetti
+      server_error: Sunucuda bir hata oluştu
+      http_error: Sunucu beklenmeyen bir yanıt gönderdi
+      timeout: Sunucunun yanıt vermesi çok uzun sürdü
+      connection_failed: Sunucuya bağlanılamadı
+      not_a_feed: Sayfa geçerli bir RSS veya Atom beslemesi değil
+      unsafe_url: Beslemenin adresine izin verilmiyor
+      other: Besleme alınırken bir sorun oluştu
     index:
       add: ekle
       add_some_feeds: Hey, you should %{add} some feeds.
