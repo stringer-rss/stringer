@@ -230,6 +230,10 @@ zh-TW:
     by_author: "作者：%{author}"
     keep_unread: 保持未讀
     refresh: 從訂閱來源重新整理文章
+    search:
+      clear: 清除搜尋
+      label: 搜尋
+      no_results: 沒有符合搜尋的文章。
     star: 加上星號
     unstar: 移除星號
   time:

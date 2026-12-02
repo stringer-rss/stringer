@@ -238,6 +238,10 @@ en:
     by_author: "by %{author}"
     keep_unread: Keep unread
     refresh: Refresh story from feed
+    search:
+      clear: Clear search
+      label: Search
+      no_results: No stories match your search.
     star: Star
     unstar: Unstar
   time:

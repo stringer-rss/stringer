@@ -247,6 +247,10 @@ eo:
     by_author: "de %{author}"
     keep_unread: Preservi mallegita
     refresh: Aktualigi la rakonton el la fluo
+    search:
+      clear: Forigi serĉon
+      label: Serĉi
+      no_results: Neniu rakonto kongruas kun via serĉo.
     star: Steligi
     unstar: Malsteligi
   time:

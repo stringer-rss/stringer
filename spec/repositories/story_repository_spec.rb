@@ -429,6 +429,20 @@ RSpec.describe StoryRepository do
       expect(described_class.read).to eq(stories[0...20])
       expect(described_class.read(2)).to eq([stories.last])
     end
+
+    it "filters by title, ignoring case" do
+      match = create(:story, :read, title: "Rails Tips and Tricks")
+      create(:story, :read, title: "Something else")
+
+      expect(described_class.read(query: "tips")).to eq([match])
+    end
+
+    it "matches % and _ in the query literally" do
+      match = create(:story, :read, title: "100% done")
+      create(:story, :read, title: "100 percent done")
+
+      expect(described_class.read(query: "0%")).to eq([match])
+    end
   end
 
   describe ".starred" do
@@ -457,6 +471,20 @@ RSpec.describe StoryRepository do
 
       expect(described_class.starred).to eq(stories[0...20])
       expect(described_class.starred(2)).to eq([stories.last])
+    end
+
+    it "filters by title, ignoring case" do
+      match = create(:story, :starred, title: "Rails Tips and Tricks")
+      create(:story, :starred, title: "Something else")
+
+      expect(described_class.starred(query: "tips")).to eq([match])
+    end
+
+    it "matches % and _ in the query literally" do
+      match = create(:story, :starred, title: "100% done")
+      create(:story, :starred, title: "100 percent done")
+
+      expect(described_class.starred(query: "0%")).to eq([match])
     end
   end
 

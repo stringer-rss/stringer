@@ -247,6 +247,10 @@ fr:
     by_author: "par %{author}"
     keep_unread: Marquer comme non lu
     refresh: Rafraîchir l'article depuis le flux
+    search:
+      clear: Effacer la recherche
+      label: Rechercher
+      no_results: Aucun article ne correspond à votre recherche.
     star: Ajouter aux favoris
     unstar: Retirer des favoris
   time:

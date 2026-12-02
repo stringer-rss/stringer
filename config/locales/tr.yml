@@ -247,6 +247,10 @@ tr:
     by_author: "Yazar: %{author}"
     keep_unread: Okunmadi olarak tut
     refresh: Hikayeyi beslemeden yenile
+    search:
+      clear: Aramayı temizle
+      label: Ara
+      no_results: Aramanızla eşleşen hikaye yok.
     star: Yıldızla
     unstar: Yıldızı kaldır
   time:

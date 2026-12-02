@@ -247,6 +247,10 @@ he:
     by_author: "מאת %{author}"
     keep_unread: סמן כלא נקרא
     refresh: רענון הסיפור מהפיד
+    search:
+      clear: ניקוי החיפוש
+      label: חיפוש
+      no_results: אין סיפורים התואמים לחיפוש שלך.
     star: סימון בכוכב
     unstar: הסרת כוכב
   time:

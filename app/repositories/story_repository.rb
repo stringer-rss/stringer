@@ -120,14 +120,25 @@ class StoryRepository
     Story.where(feed_id:).order(published: :desc).includes(feed: :usable_icon)
   end
 
-  def self.read(page = 1)
-    Story.where(is_read: true).includes(feed: :usable_icon)
-         .order(published: :desc).page(page).per_page(20)
+  def self.read(page = 1, query: nil)
+    title_matching(Story.where(is_read: true), query)
+      .includes(feed: :usable_icon)
+      .order(published: :desc).page(page).per_page(20)
   end
 
-  def self.starred(page = 1)
-    Story.where(is_starred: true).includes(feed: :usable_icon)
-         .order(published: :desc).page(page).per_page(20)
+  def self.starred(page = 1, query: nil)
+    title_matching(Story.where(is_starred: true), query)
+      .includes(feed: :usable_icon)
+      .order(published: :desc).page(page).per_page(20)
+  end
+
+  # Case-insensitive match anywhere in the title. `%` and `_` in the query
+  # match themselves rather than acting as wildcards.
+  def self.title_matching(stories, query)
+    return stories if query.blank?
+
+    pattern = "%#{Story.sanitize_sql_like(query)}%"
+    stories.where(Story.arel_table[:title].matches(pattern))
   end
 
   def self.all_starred
