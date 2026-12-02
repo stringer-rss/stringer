@@ -247,6 +247,10 @@ nl:
     by_author: "door %{author}"
     keep_unread: Behouden als ongelezen
     refresh: Artikel vernieuwen vanuit de feed
+    search:
+      clear: Zoekopdracht wissen
+      label: Zoeken
+      no_results: Geen artikelen gevonden voor je zoekopdracht.
     star: Ster toevoegen
     unstar: Ster verwijderen
   time:

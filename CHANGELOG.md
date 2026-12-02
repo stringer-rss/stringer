@@ -7,10 +7,16 @@ the date the change landed on `main`.
 
 ### New features
 
+- **Search archived and starred stories.** The archive and starred pages
+  have a search box that finds stories by title. Note that
+  `rake cleanup_old_stories` deletes read, unstarred stories after 30 days,
+  so they can't be found after that.
+
 - **Time zone setting.** Story dates and feed fetch times were always shown
   in UTC. Each user can now pick their time zone on the account page. New
   accounts start with the browser's time zone; existing accounts stay on
   UTC until you change it.
+
 - **Why a feed is failing.** When a feed can't be fetched, hovering its
   status dot on the feeds page now says why (for example, the feed wasn't
   found, or the server took too long to respond), and the feed's edit page

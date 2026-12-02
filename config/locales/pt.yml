@@ -247,6 +247,10 @@ pt:
     by_author: "por %{author}"
     keep_unread: Continuar como não lido
     refresh: Atualizar a história a partir da feed
+    search:
+      clear: Limpar pesquisa
+      label: Pesquisar
+      no_results: Nenhuma história corresponde à sua pesquisa.
     star: Adicionar aos favoritos
     unstar: Remover dos favoritos
   time:

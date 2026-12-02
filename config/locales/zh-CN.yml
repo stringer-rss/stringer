@@ -247,6 +247,10 @@ zh-CN:
     by_author: "作者：%{author}"
     keep_unread: 保持未读状态
     refresh: 从订阅源刷新故事
+    search:
+      clear: 清除搜索
+      label: 搜索
+      no_results: 没有与搜索匹配的故事。
     star: 加星标
     unstar: 取消星标
   time:

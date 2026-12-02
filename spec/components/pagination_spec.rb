@@ -1,10 +1,10 @@
 # frozen_string_literal: true
 
 RSpec.describe Components::Pagination do
-  def render_page(page, total)
+  def render_page(page, total, query: nil)
     stories = WillPaginate::Collection.create(page, 20, total) { |p| p.replace([]) }
     html = ApplicationController.render(
-      described_class.new(stories:, scope: "archive"),
+      described_class.new(stories:, scope: "archive", query:),
       layout: false
     )
     Capybara.string(html)
@@ -25,5 +25,10 @@ RSpec.describe Components::Pagination do
   it "shows no links or page count for a single page" do
     expect(render_page(1, 5)).to have_no_css("#pagination *")
       .and have_no_text("of")
+  end
+
+  it "keeps the search in the page links" do
+    expect(render_page(1, 21, query: "rails tips"))
+      .to have_link("Next", href: "?page=2&query=rails+tips")
   end
 end

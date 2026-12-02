@@ -247,6 +247,10 @@ sv:
     by_author: "av %{author}"
     keep_unread: Behåll oläst
     refresh: Uppdatera berättelsen från feeden
+    search:
+      clear: Rensa sökning
+      label: Sök
+      no_results: Inga berättelser matchar din sökning.
     star: Stjärnmärk
     unstar: Ta bort stjärnmärkning
   time:

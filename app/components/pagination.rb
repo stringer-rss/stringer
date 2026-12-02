@@ -1,19 +1,21 @@
 # frozen_string_literal: true
 
 # Previous/next links for a paginated story list. `scope` is the locale scope
-# holding the `previous`, `of` and `next` labels.
+# holding the `previous`, `of` and `next` labels. `query` is the title search,
+# kept in the page links.
 class Components::Pagination < Components::Base
   HOTKEYS = {
     controller: "hotkeys",
     action: "keydown@document->hotkeys#handleKeydown"
   }.freeze
 
-  attr_accessor :stories, :scope
+  attr_accessor :stories, :scope, :query
 
-  def initialize(stories:, scope:)
+  def initialize(stories:, scope:, query: nil)
     super()
     self.stories = stories
     self.scope = scope
+    self.query = query
   end
 
   def view_template
@@ -50,7 +52,7 @@ class Components::Pagination < Components::Base
   def page_link(id, page, hotkey, label_key)
     a(
       id:,
-      href: "?page=#{page}",
+      href: "?#{{ page:, query: }.compact.to_query}",
       data: { hotkeys_target: "click", hotkey: }
     ) { t(label_key, scope:) }
   end

@@ -18,6 +18,7 @@
 @import "./components/shortcuts.css";
 @import "./components/story.css";
 @import "./components/story-list.css";
+@import "./components/story-search.css";
 @import "./components/tutorial-guide.css";
 @import "./components/tutorial-overlay.css";
 @import "./components/zen.css";

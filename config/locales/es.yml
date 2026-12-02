@@ -247,6 +247,10 @@ es:
     by_author: "por %{author}"
     keep_unread: Dejar sin leer
     refresh: Refrescar la historia desde el feed
+    search:
+      clear: Borrar búsqueda
+      label: Buscar
+      no_results: Ninguna historia coincide con tu búsqueda.
     star: Destacar
     unstar: Quitar destacado
   time:

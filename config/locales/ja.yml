@@ -247,6 +247,10 @@ ja:
     by_author: "著者: %{author}"
     keep_unread: 未読にする
     refresh: フィードからストーリーを再取得
+    search:
+      clear: 検索をクリア
+      label: 検索
+      no_results: 検索に一致するストーリーはありません。
     star: スターを付ける
     unstar: スターを外す
   time:

@@ -88,6 +88,26 @@ RSpec.describe StoriesController do
 
       expect(rendered).to have_text("you haven't read any stories yet")
     end
+
+    it "shows only stories whose title matches the search" do
+      login_as(default_user)
+      create(:story, :read, title: "Rails tips")
+      create(:story, :read, title: "Other news")
+
+      get "/archive", params: { query: "rails" }
+
+      expect(rendered).to have_text("Rails tips").and have_no_text("Other news")
+    end
+
+    it "says when no stories match the search" do
+      login_as(default_user)
+      create(:story, :read, title: "Rails tips")
+
+      get "/archive", params: { query: "python" }
+
+      expect(rendered).to have_text("No stories match your search")
+        .and have_field("query", with: "python")
+    end
   end
 
   describe "#starred" do
@@ -106,6 +126,26 @@ RSpec.describe StoriesController do
       get "/starred"
 
       expect(rendered).to have_text("you haven't starred any stories yet")
+    end
+
+    it "shows only stories whose title matches the search" do
+      login_as(default_user)
+      create(:story, :starred, title: "Rails tips")
+      create(:story, :starred, title: "Other news")
+
+      get "/starred", params: { query: "rails" }
+
+      expect(rendered).to have_text("Rails tips").and have_no_text("Other news")
+    end
+
+    it "says when no stories match the search" do
+      login_as(default_user)
+      create(:story, :starred, title: "Rails tips")
+
+      get "/starred", params: { query: "python" }
+
+      expect(rendered).to have_text("No stories match your search")
+        .and have_field("query", with: "python")
     end
   end
 

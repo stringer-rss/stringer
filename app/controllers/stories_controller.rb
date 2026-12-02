@@ -61,16 +61,22 @@ class StoriesController < ApplicationController
   end
 
   def archived
-    stories = authorization.scope(StoryRepository.read(params[:page]))
-    render(Views::Stories::Archived.new(stories:))
+    stories = StoryRepository.read(params[:page], query: search_query)
+    stories = authorization.scope(stories)
+    render(Views::Stories::Archived.new(stories:, query: search_query))
   end
 
   def starred
-    stories = authorization.scope(StoryRepository.starred(params[:page]))
-    render(Views::Stories::Starred.new(stories:))
+    stories = StoryRepository.starred(params[:page], query: search_query)
+    stories = authorization.scope(stories)
+    render(Views::Stories::Starred.new(stories:, query: search_query))
   end
 
   private
+
+  def search_query
+    params[:query].to_s.strip.presence
+  end
 
   def render_replacements(replacements)
     render(

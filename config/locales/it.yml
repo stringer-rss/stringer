@@ -247,6 +247,10 @@ it:
     by_author: "di %{author}"
     keep_unread: Mantieni come non letta
     refresh: Aggiorna la storia dal feed
+    search:
+      clear: Cancella ricerca
+      label: Cerca
+      no_results: Nessuna storia corrisponde alla tua ricerca.
     star: Aggiungi ai preferiti
     unstar: Rimuovi dai preferiti
   time:

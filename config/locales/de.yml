@@ -247,6 +247,10 @@ de:
     by_author: "von %{author}"
     keep_unread: Als ungelesen behalten
     refresh: Geschichte aus dem Feed aktualisieren
+    search:
+      clear: Suche löschen
+      label: Suche
+      no_results: Keine Geschichten passen zu deiner Suche.
     star: Als Favorit markieren
     unstar: Favorit entfernen
   time:
