@@ -51,11 +51,12 @@ RSpec.describe Components::Story do
     expect(li["data-action"]).to eq("turbo:frame-missing->story#frameMissing")
   end
 
-  it "makes the li a story-list and unread-count target", :aggregate_failures do
-    li = story_li(create(:story))
+  it "makes the li a story-list and unread-count target" do
+    page = render_story(create(:story))
 
-    expect(li["data-story-list-target"]).to eq("story")
-    expect(li["data-unread-count-target"]).to eq("story")
+    expect(page).to have_css(
+      ".story[data-story-list-target=story][data-unread-count-target=story]"
+    )
   end
 
   it "adds the read and keepUnread classes from the story's state" do

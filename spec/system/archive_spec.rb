@@ -31,7 +31,7 @@ RSpec.describe "archive" do
     expect(page).to have_link("Next")
   end
 
-  it "navigates to the next page", :aggregate_failures do
+  it "navigates to the next page" do
     login_as(default_user)
     create_read_stories(21)
     visit(archive_path)
@@ -42,7 +42,7 @@ RSpec.describe "archive" do
     expect(page).to have_link("Previous")
   end
 
-  it "navigates pages with arrow keys", :aggregate_failures do
+  it "navigates pages with arrow keys" do
     login_as(default_user)
     create_read_stories(21)
     visit(archive_path)

@@ -61,7 +61,7 @@ RSpec.describe "stories/index" do
     expect(page).to have_text("My Body")
   end
 
-  it "closes the open story when another is clicked", :aggregate_failures do
+  it "closes the open story when another is clicked" do
     create(:story, title: "First Story")
     create(:story, title: "Second Story")
     login_as(default_user)
@@ -138,7 +138,7 @@ RSpec.describe "stories/index" do
     find(".story__actions .story__keep-unread i")
   end
 
-  it "changes the keep unread icon on toggle", :aggregate_failures do
+  it "changes the keep unread icon on toggle" do
     create(:story, title: "My Story")
     login_as(default_user)
     visit(news_path)
@@ -216,7 +216,7 @@ RSpec.describe "stories/index" do
       .to receive(:resolves_to_private_address?).and_return(false)
   end
 
-  it "refreshes a story from its feed", :aggregate_failures do
+  it "refreshes a story from its feed" do
     story = create(
       :story,
       title: "Podcast Episode",
@@ -246,7 +246,7 @@ RSpec.describe "stories/index" do
     JS
   end
 
-  it "spins the refresh icon while the refresh loads", :aggregate_failures do
+  it "spins the refresh icon while the refresh loads" do
     story = create(:story, title: "Podcast Episode", entry_id: "episode-1")
     serve_feed_with_entry(
       story.feed, delay: 1, entry_id: "episode-1", enclosure_url: nil
@@ -271,7 +271,7 @@ RSpec.describe "stories/index" do
     expect(page).to have_css(".story--read")
   end
 
-  it "persists read state across page reload", :aggregate_failures do
+  it "persists read state across page reload" do
     create(:story, title: "My Story")
     login_as(default_user)
     visit news_path
@@ -283,8 +283,7 @@ RSpec.describe "stories/index" do
     expect(page).to have_no_text("My Story")
   end
 
-  it "marks a story as read when opened in a background tab with ctrl-click",
-     :aggregate_failures do
+  it "marks a story as read when opened in a background tab with ctrl-click" do
     create(:story, title: "My Story")
     login_as(default_user)
     visit news_path
@@ -304,8 +303,7 @@ RSpec.describe "stories/index" do
   end
 
   it "marks a story as read when opened in a background tab with a " \
-     "middle click",
-     :aggregate_failures do
+     "middle click" do
     create(:story, title: "My Story", permalink: archive_path)
     login_as(default_user)
     visit news_path
@@ -363,8 +361,7 @@ RSpec.describe "stories/index" do
     expect(page).to have_title("(1)")
   end
 
-  it "clears the unread count in the title when the last story is read",
-     :aggregate_failures do
+  it "clears the unread count in the title when the last story is read" do
     create(:story, title: "My Story")
     login_as(default_user)
     visit news_path
