@@ -38,7 +38,7 @@ RSpec.describe "starred" do
     ".story__actions .story__star i.#{css_class}"
   end
 
-  it "changes the star icon on toggle", :aggregate_failures do
+  it "changes the star icon on toggle" do
     login_as(default_user)
     create(:story, title: "My Story")
     visit(news_path)
