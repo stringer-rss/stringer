@@ -184,6 +184,10 @@ GEM
       rainbow (>= 2.2.2, < 4.0)
       ruby-progressbar (~> 1.8, >= 1.8.1)
       terminal-table (>= 1.5.1)
+    importmap-rails (2.2.3)
+      actionpack (>= 6.0.0)
+      activesupport (>= 6.0.0)
+      railties (>= 6.0.0)
     io-console (0.9.5)
     irb (1.19.0)
       pp (>= 0.6.0)
@@ -297,6 +301,13 @@ GEM
     rails-i18n (8.1.0)
       i18n (>= 0.7, < 2)
       railties (>= 8.0.0, < 9)
+    rails-jsdom (0.5.0)
+      actioncable (>= 8.1)
+      actionpack (>= 8.1)
+      importmap-rails (>= 2.0)
+      nokogiri (>= 1.15)
+      propshaft (>= 1.0)
+      turbo-rails (>= 2.0)
     railties (8.1.4.1)
       actionpack (= 8.1.4.1)
       activesupport (= 8.1.4.1)
@@ -497,6 +508,7 @@ DEPENDENCIES
   puma
   rack-ssl
   rails (~> 8.1.0)
+  rails-jsdom
   rspec
   rspec-rails
   rspec_junit_formatter

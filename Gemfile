@@ -65,6 +65,7 @@ end
 
 group :test do
   gem "axe-core-rspec"
+  gem "rails-jsdom"
   gem "rspec_junit_formatter"
   gem "selenium-webdriver"
   gem "shoulda-matchers"

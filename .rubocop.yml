@@ -31,13 +31,14 @@ Metrics/ClassLength: { Exclude: [db/migrate/*_create_solid_queue_tables.rb] }
 Metrics/MethodLength: { Exclude: [db/migrate/*.rb] }
 Rails/FilePath: { EnforcedStyle: slashes }
 Rails/SkipsModelValidations: { AllowedMethods: [decrement!, increment!, update_all] }
-RSpec/DescribeClass: { Exclude: [spec/system/**/*] }
+RSpec/DescribeClass: { Exclude: [spec/interactions/**/*, spec/system/**/*] }
 RSpec/MessageExpectation:
   EnforcedStyle: expect
   Exclude: [spec/support/matchers/**/*.rb]
 RSpec/MessageSpies: { EnforcedStyle: receive }
 RSpec/MultipleExpectations:
   Exclude:
+    - spec/interactions/**/*.rb
     - spec/system/**/*.rb
 RSpec/MultipleMemoizedHelpers:
   Max: 0

@@ -3,23 +3,6 @@
 RSpec.describe "tutorial" do
   around { |example| with_test_adapter(&example) }
 
-  it "displays the tutorial page" do
-    login_as(default_user)
-
-    visit(setup_tutorial_path)
-
-    expect(page).to have_text("Stringer is simple")
-    expect(CallableJob).to have_been_enqueued
-  end
-
-  it "displays sample stories" do
-    login_as(default_user)
-
-    visit(setup_tutorial_path)
-
-    expect(page).to have_text("Darin' Fireballs")
-  end
-
   def open_sample_story(source)
     login_as(default_user)
     visit(setup_tutorial_path)
@@ -33,22 +16,6 @@ RSpec.describe "tutorial" do
 
     expect(page).to have_css(".story--open [aria-busy='true'] .fa-refresh")
       .and have_current_path(setup_tutorial_path)
-  end
-
-  it "stars a sample story without saving it" do
-    open_sample_story("Darin' Fireballs")
-
-    find(".story__actions .story__star").click
-
-    expect(page).to have_css(".story--open .story__star .fa-star", count: 2)
-  end
-
-  it "keeps a sample story unread without saving it" do
-    open_sample_story("Darin' Fireballs")
-
-    find(".story__actions .story__keep-unread").click
-
-    expect(page).to have_css(".story--open.story--keep-unread .fa-check")
   end
 
   def image_loaded?(selector)

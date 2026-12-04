@@ -9,8 +9,9 @@
 # Offense count: 4
 Capybara/RSpec/NegationMatcherAfterVisit:
   Exclude:
-    - 'spec/system/account_setup_spec.rb'
+    - 'spec/interactions/account_setup_spec.rb'
     - 'spec/system/stories_index_spec.rb'
+    - 'spec/interactions/stories_index_spec.rb'
 
 # Offense count: 6
 # This cop supports safe autocorrection (--autocorrect).
@@ -132,16 +133,19 @@ RSpec/ExampleLength:
     - 'spec/models/story_spec.rb'
     - 'spec/repositories/group_repository_spec.rb'
     - 'spec/repositories/story_repository_spec.rb'
-    - 'spec/system/add_feed_spec.rb'
-    - 'spec/system/archive_spec.rb'
-    - 'spec/system/feed_edit_spec.rb'
-    - 'spec/system/feed_show_spec.rb'
-    - 'spec/system/feeds_index_spec.rb'
+    - 'spec/interactions/add_feed_spec.rb'
+    - 'spec/interactions/archive_spec.rb'
+    - 'spec/interactions/feed_edit_spec.rb'
+    - 'spec/interactions/feed_show_spec.rb'
+    - 'spec/interactions/feeds_index_spec.rb'
     - 'spec/system/good_job_spec.rb'
-    - 'spec/system/import_spec.rb'
+    - 'spec/interactions/good_job_spec.rb'
+    - 'spec/interactions/import_spec.rb'
     - 'spec/system/keyboard_shortcuts_spec.rb'
-    - 'spec/system/starred_spec.rb'
+    - 'spec/interactions/keyboard_shortcuts_spec.rb'
+    - 'spec/interactions/starred_spec.rb'
     - 'spec/system/stories_index_spec.rb'
+    - 'spec/interactions/stories_index_spec.rb'
     - 'spec/tasks/remove_old_stories_spec.rb'
     - 'spec/utils/feed_discovery_spec.rb'
     - 'spec/utils/opml_parser_spec.rb'
@@ -166,6 +170,7 @@ RSpec/MessageExpectation:
     - 'spec/models/migration_status_spec.rb'
     - 'spec/repositories/story_repository_spec.rb'
     - 'spec/system/stories_index_spec.rb'
+    - 'spec/interactions/stories_index_spec.rb'
     - 'spec/tasks/remove_old_stories_spec.rb'
     - 'spec/utils/i18n_support_spec.rb'
 
@@ -178,10 +183,12 @@ RSpec/MultipleExpectations:
     - 'spec/commands/feed/import_from_opml_spec.rb'
     - 'spec/repositories/feed_repository_spec.rb'
     - 'spec/repositories/story_repository_spec.rb'
-    - 'spec/system/add_feed_spec.rb'
+    - 'spec/interactions/add_feed_spec.rb'
     - 'spec/system/keyboard_shortcuts_spec.rb'
-    - 'spec/system/starred_spec.rb'
+    - 'spec/interactions/keyboard_shortcuts_spec.rb'
+    - 'spec/interactions/starred_spec.rb'
     - 'spec/system/stories_index_spec.rb'
+    - 'spec/interactions/stories_index_spec.rb'
     - 'spec/tasks/remove_old_stories_spec.rb'
     - 'spec/utils/feed_discovery_spec.rb'
     - 'spec/utils/i18n_support_spec.rb'
@@ -205,7 +212,7 @@ RSpec/NestedGroups:
 RSpec/NoBeforeHook:
   Exclude:
     - 'spec/commands/feed/import_from_opml_spec.rb'
-    - 'spec/system/authentication_spec.rb'
+    - 'spec/interactions/authentication_spec.rb'
 
 # Offense count: 6
 # Configuration parameters: IgnoreNameless, IgnoreSymbolicNames.

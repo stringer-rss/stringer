@@ -23,6 +23,7 @@ end
 RSpec.configure do |config|
   config.include(RequestHelpers, type: :request)
   config.include(SystemHelpers, type: :system)
+  config.include(SystemHelpers, type: :interaction)
   config.include(JobHelpers)
   config.include(ActiveSupport::Testing::TimeHelpers)
 

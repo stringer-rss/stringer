@@ -13,6 +13,7 @@ Toolchain versions (Ruby, Node, Postgres, pnpm) are pinned in `.tool-versions`; 
 - **Setup:** `bin/setup` (runs `bundle install`, `db:prepare`, clears logs/tmp, then launches the dev server). Pass `--skip-server` to stop before launching.
 - **Run dev server:** `bin/dev` (foreman against `Procfile.dev` — boots Puma on port 3000 plus `js`/`css` esbuild watchers). The app is at `http://localhost:3000`.
 - **Ruby tests:** `bundle exec rspec`. Run a single file/example with `bundle exec rspec spec/path/to/file_spec.rb:LINE`.
+- **Interaction specs:** `spec/interactions/` holds the specs that drive pages with `visit`, `click_on` and `have_text`. They run with [rails-jsdom](https://github.com/jakehow/rails-jsdom): Rails renders the pages and the real Stimulus controllers and Turbo run in jsdom, inside the test process, with no browser and no server. They run with `bundle exec rspec` like any other spec, and they keep the axe accessibility checks. Put new browser behavior there. Keep `spec/system/` for what needs a real browser: new tabs, downloads, image loading, and states that last only while a request is in flight. jsdom does not apply stylesheets, so list what the CSS hides in `spec/support/rails_jsdom.rb`.
 - **JS tests:** `pnpm test` (vitest + jsdom with coverage). Specs live in `spec/javascript/**/*_spec.ts`. `pnpm test` runs `pretest` first, which runs `tscheck` and `eslint`.
 - **Type check:** `pnpm tscheck` (`tsc --noEmit`).
 - **Lint (Ruby):** `bundle exec rubocop`. **Lint (JS):** `pnpm eslint`. **Lint (CSS):** `pnpm stylelint`.
@@ -72,4 +73,4 @@ Stringer doesn't cut releases; people run whatever is on `main`. When a change m
 
 ## CI
 
-CircleCI (`.circleci/config.yml`) runs, in order: `tscheck`, eslint (incl. unused-rule check and autogen drift check), vitest, brakeman, stylelint (+ autogen drift), rubocop, then rspec (with `xvfb-run` for system specs). Match this locally before pushing.
+CircleCI (`.circleci/config.yml`) runs, in order: `tscheck`, eslint (incl. unused-rule check and autogen drift check), vitest, brakeman, stylelint (+ autogen drift), rubocop, then rspec (the interaction specs run with the unit tests; the system specs run in their own job, with `xvfb-run`). Match this locally before pushing.
