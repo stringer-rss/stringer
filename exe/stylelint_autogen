@@ -2,6 +2,7 @@
 # frozen_string_literal: true
 
 require "active_support/all"
+require "open3"
 require "stringio"
 require "tempfile"
 
@@ -15,11 +16,20 @@ HEADING = <<~COMMENTS.freeze
   # one by one as the offenses are removed from the code base.
 COMMENTS
 
+original_todo = File.read(TODO_FILE_PATH)
 File.write(TODO_FILE_PATH, "{}")
 results =
   Tempfile.create(["stylelint", ".json"]) do |file|
-    system("#{COMMAND} --output-file #{file.path}", [:out, :err] => File::NULL)
-    JSON.parse(File.read(file.path))
+    _out, err, _status = Open3.capture3("#{COMMAND} --output-file #{file.path}")
+    json = File.read(file.path)
+
+    if json.empty?
+      File.write(TODO_FILE_PATH, original_todo)
+      warn(err)
+      abort("stylelint failed; #{TODO_FILE_PATH} left unchanged")
+    end
+
+    JSON.parse(json)
   end
 
 by_rule =
