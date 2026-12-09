@@ -5,6 +5,10 @@ class GroupRepository
     Group.order(Group.arel_table[:name].lower)
   end
 
+  def self.fetch(id)
+    Group.find(id)
+  end
+
   def self.find_or_create(user, name)
     user.groups.find_or_create_by!(name:)
   end

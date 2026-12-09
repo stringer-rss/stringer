@@ -73,8 +73,11 @@ class FeedsController < ApplicationController
   end
 
   def update_feed
+    group_id = params[:group_id].presence
+    authorization.check(GroupRepository.fetch(group_id)) if group_id
+
     FeedRepository.update_feed(
-      @feed, params[:feed_name], params[:feed_url], params[:group_id]
+      @feed, params[:feed_name], params[:feed_url], group_id
     )
   end
 
