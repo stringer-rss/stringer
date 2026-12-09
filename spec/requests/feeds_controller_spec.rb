@@ -196,12 +196,34 @@ RSpec.describe FeedsController do
         .to change_record(feed, :url).to(feed_url)
     end
 
+    def put_feed(feed, **overrides)
+      put("/feeds/#{feed.id}", params: params(feed, **overrides))
+    end
+
     it "updates a feed group given the id" do
       login_as(default_user)
       feed = create(:feed, url: "http://example.com/atom")
+      group = create(:group)
 
-      expect { put("/feeds/#{feed.id}", params: params(feed, group_id: 321)) }
-        .to change_record(feed, :group_id).to(321)
+      expect { put_feed(feed, group_id: group.id) }
+        .to change_record(feed, :group_id).to(group.id)
+    end
+
+    it "ungroups a feed given a blank group id" do
+      login_as(default_user)
+      feed = create(:feed, :with_group)
+
+      expect { put_feed(feed, group_id: "") }
+        .to change_record(feed, :group_id).to(nil)
+    end
+
+    it "raises an error when the group belongs to another user" do
+      login_as(default_user)
+      feed = create(:feed)
+      group = create(:group, user: create(:user))
+
+      expect { put_feed(feed, group_id: group.id) }
+        .to raise_error(Authorization::NotAuthorizedError)
     end
 
     it "does not store a url with a disallowed scheme" do
