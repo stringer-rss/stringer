@@ -3,6 +3,16 @@
 Changes that matter to people running Stringer, newest first. Each heading is
 the date the change landed on `main`.
 
+## 2026-12-09
+
+### Security
+
+- **Feeds could be put in another user's group.** On instances with more
+  than one user, someone could move their own feed into another user's
+  group and then see that group's name in their OPML export or Google
+  Reader client. Only group names were exposed. Update to get the fix.
+  See [GHSA-cv66-34qc-xxx9](https://github.com/stringer-rss/stringer/security/advisories/GHSA-cv66-34qc-xxx9).
+
 ## 2026-11-30
 
 ### New features
