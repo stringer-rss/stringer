@@ -1,9 +1,0 @@
-/** @define feed-heading; weak */
-
-/* The feed's name above its stories (Views::Feeds::Show). */
-
-.feed-heading {
-  margin-bottom: 10px;
-  font-size: 28px;
-  text-align: center;
-}

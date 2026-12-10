@@ -211,6 +211,7 @@ ja:
     group:
       delete: "グループを削除"
       name: "グループ名"
+      read: "記事を読む"
       rename: "名前を保存"
     shortcuts:
       keys:

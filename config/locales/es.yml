@@ -211,6 +211,7 @@ es:
     group:
       delete: "Eliminar grupo"
       name: "Nombre del grupo"
+      read: "Leer historias"
       rename: "Guardar nombre"
     shortcuts:
       keys:

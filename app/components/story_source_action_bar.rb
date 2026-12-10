@@ -1,6 +1,8 @@
 # frozen_string_literal: true
 
-class Components::SingleFeedActionBar < Components::Base
+# The action bar on a page of one feed's or one group's stories. Refresh
+# reloads that page.
+class Components::StorySourceActionBar < Components::Base
   include Components::IconButtons
 
   NAV_DATA = {
@@ -42,11 +44,11 @@ class Components::SingleFeedActionBar < Components::Base
     }
   ].freeze
 
-  attr_accessor :feed
+  attr_accessor :refresh_href
 
-  def initialize(feed:)
+  def initialize(refresh_href:)
     super()
-    self.feed = feed
+    self.refresh_href = refresh_href
   end
 
   def view_template
@@ -88,7 +90,7 @@ class Components::SingleFeedActionBar < Components::Base
 
   def refresh_button
     title = t("partials.action_bar.refresh")
-    href = "/feed/#{feed.id}"
+    href = refresh_href
     a(class: ICON_BUTTON, id: "refresh", href:, title:, data: hotkey("r")) do
       i(class: "fa fa-refresh")
     end

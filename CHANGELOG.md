@@ -13,6 +13,10 @@ the date the change landed on `main`.
   keeps its feeds; they just no longer have a group. To put a feed in a
   group, edit the feed.
 
+- **Read one group's stories.** Each group on the groups page has a link
+  to a page of just that group's unread stories, with its own refresh and
+  mark all as read buttons.
+
 ## 2026-12-09
 
 ### Security

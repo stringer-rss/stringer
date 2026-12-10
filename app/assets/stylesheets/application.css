@@ -6,7 +6,6 @@
 @import "./components/button.css";
 @import "./components/dialog.css";
 @import "./components/feed.css";
-@import "./components/feed-heading.css";
 @import "./components/feed-list.css";
 @import "./components/feed_icon.css";
 @import "./components/field.css";
@@ -17,6 +16,7 @@
 @import "./components/layout.css";
 @import "./components/pagination.css";
 @import "./components/settings-section.css";
+@import "./components/source-heading.css";
 @import "./components/setup.css";
 @import "./components/shortcuts.css";
 @import "./components/story.css";

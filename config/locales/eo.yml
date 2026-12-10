@@ -211,6 +211,7 @@ eo:
     group:
       delete: "Forigi grupon"
       name: "Nomo de grupo"
+      read: "Legi rakontojn"
       rename: "Konservi nomon"
     shortcuts:
       keys:

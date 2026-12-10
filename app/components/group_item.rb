@@ -1,6 +1,7 @@
 # frozen_string_literal: true
 
-# One group on the groups page: a form to rename it and a button to delete it.
+# One group on the groups page: a form to rename it, a link to read its
+# stories and a button to delete it.
 class Components::GroupItem < Components::Base
   include Phlex::Rails::Helpers::ButtonTo
 
@@ -14,6 +15,7 @@ class Components::GroupItem < Components::Base
   def view_template
     li(class: "group", id: "group-#{group.id}") do
       rename_form
+      read_link
       delete_button
     end
   end
@@ -42,6 +44,14 @@ class Components::GroupItem < Components::Base
     title = t("partials.group.rename")
     button(type: "submit", class: "group__rename", title:, aria_label: title) do
       i(class: "fa fa-check")
+    end
+  end
+
+  def read_link
+    title = t("partials.group.read")
+    href = "/groups/#{group.id}"
+    a(href:, class: "group__read", title:, aria_label: title) do
+      i(class: "fa fa-eye")
     end
   end
 

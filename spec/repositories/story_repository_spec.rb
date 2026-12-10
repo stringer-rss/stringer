@@ -327,6 +327,37 @@ RSpec.describe StoryRepository do
     end
   end
 
+  describe ".unread_for" do
+    it "orders unread stories by the user's order" do
+      default_user.update!(stories_order: "asc")
+      older = create(:story, published: 2.days.ago)
+      newer = create(:story, published: 1.day.ago)
+
+      expect(described_class.unread_for(default_user)).to eq([older, newer])
+    end
+
+    it "groups stories by feed when the user asks for it" do
+      default_user.update!(group_stories: true)
+      lonely = create(:story, published: 1.day.ago)
+      feed = create(:feed)
+      newer = create(:story, feed:, published: 2.days.ago)
+      older = create(:story, feed:, published: 3.days.ago)
+
+      expect(described_class.unread_for(default_user))
+        .to eq([newer, older, lonely])
+    end
+  end
+
+  describe ".in_group" do
+    it "keeps only stories from the group's feeds" do
+      feed = create(:feed, :with_group)
+      story = create(:story, feed:)
+      create(:story)
+
+      expect(described_class.in_group(Story.all, feed.group_id)).to eq([story])
+    end
+  end
+
   describe ".unread_grouped_by_feed" do
     it "keeps a feed's stories adjacent, most-unread feed first" do
       feed_few = create(:feed)

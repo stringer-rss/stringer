@@ -199,6 +199,7 @@ en:
     group:
       delete: "Delete group"
       name: "Group name"
+      read: "Read stories"
       rename: "Save name"
     shortcuts:
       keys:

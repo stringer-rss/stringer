@@ -211,6 +211,7 @@ el-GR:
     group:
       delete: "Διαγραφή ομάδας"
       name: "Όνομα ομάδας"
+      read: "Ανάγνωση ιστοριών"
       rename: "Αποθήκευση ονόματος"
     shortcuts:
       keys:

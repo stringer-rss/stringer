@@ -20,6 +20,15 @@ RSpec.describe GroupsController do
       expect(rendered).to have_no_field("group_name", with: "Theirs")
     end
 
+    it "links each group to its stories" do
+      login_as(default_user)
+      group = create(:group)
+
+      get "/groups"
+
+      expect(rendered).to have_link("Read stories", href: "/groups/#{group.id}")
+    end
+
     it "says when there are no groups" do
       login_as(default_user)
 
@@ -34,6 +43,84 @@ RSpec.describe GroupsController do
       get "/groups"
 
       expect(rendered).to have_title("Groups | stringer", exact: true)
+    end
+  end
+
+  describe "#show" do
+    it "shows the group's unread stories" do
+      login_as(default_user)
+      feed = create(:feed, :with_group)
+      create(:story, feed:, title: "In the group")
+
+      get "/groups/#{feed.group_id}"
+
+      expect(rendered).to have_css(".story", text: "In the group")
+    end
+
+    it "leaves out stories from other feeds" do
+      login_as(default_user)
+      group = create(:group)
+      create(:story, title: "Elsewhere")
+
+      get "/groups/#{group.id}"
+
+      expect(rendered).to have_no_css(".story", text: "Elsewhere")
+    end
+
+    it "leaves out read stories" do
+      login_as(default_user)
+      feed = create(:feed, :with_group)
+      create(:story, :read, feed:)
+
+      get "/groups/#{feed.group_id}"
+
+      expect(rendered).to have_css("#zen")
+    end
+
+    it "leaves out other users' feeds in the group" do
+      login_as(default_user)
+      group = create(:group)
+      create(:story, feed: create(:feed, group:, user: create(:user)))
+
+      get "/groups/#{group.id}"
+
+      expect(rendered).to have_css("#zen")
+    end
+
+    it "shows the group's name" do
+      login_as(default_user)
+      group = create(:group, name: "Tech")
+
+      get "/groups/#{group.id}"
+
+      expect(rendered).to have_css(".source-heading", text: "Tech")
+    end
+
+    it "titles the page with the group's name" do
+      login_as(default_user)
+      group = create(:group, name: "Tech")
+
+      get "/groups/#{group.id}"
+
+      expect(rendered).to have_title("Tech | stringer", exact: true)
+    end
+
+    it "refreshes to the same page" do
+      login_as(default_user)
+      group = create(:group)
+
+      get "/groups/#{group.id}"
+
+      expect(rendered).to have_css("#refresh[href='/groups/#{group.id}']")
+    end
+
+    it "does not show another user's group" do
+      login_as(default_user)
+      group = create(:group, user: create(:user))
+
+      get "/groups/#{group.id}"
+
+      expect(response).to have_http_status(:not_found)
     end
   end
 

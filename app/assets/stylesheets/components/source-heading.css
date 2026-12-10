@@ -1,0 +1,9 @@
+/** @define source-heading; weak */
+
+/* The feed's or group's name above its stories. */
+
+.source-heading {
+  margin-bottom: 10px;
+  font-size: 28px;
+  text-align: center;
+}

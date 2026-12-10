@@ -211,6 +211,7 @@ nl:
     group:
       delete: "Groep verwijderen"
       name: "Groepsnaam"
+      read: "Verhalen lezen"
       rename: "Naam opslaan"
     shortcuts:
       keys:
