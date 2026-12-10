@@ -132,6 +132,23 @@ sv:
       title: Stringer är
   flash:
     js_required: Jaha, det här var tråkigt. Javascript behövs för att appen ska fungera.
+  groups:
+    create:
+      success: "Gruppen har lagts till."
+    destroy:
+      success: "Gruppen har tagits bort. Dess feeds är nu utan grupp."
+    errors:
+      blank: "Ge gruppen ett namn."
+      taken: "Du har redan en grupp med det namnet."
+    index:
+      description: "Sortera dina feeds i grupper. Redigera en feed för att lägga den i en grupp."
+      fields:
+        name: "Namn"
+        submit: "Lägg till"
+      none: "Du har inga grupper än."
+      title: "Grupper"
+    update:
+      success: "Gruppen har bytt namn."
   import:
     description: Importera dina flöden från en annan tjänst.
     fields:
@@ -166,6 +183,7 @@ sv:
     starred_stories: Stjärnmärkta berättelser
     stories: Berättelser
     tutorial: Introduktion
+    groups: "Grupper"
   partials:
     action_bar:
       add_feed: Lägg till en feed
@@ -176,6 +194,7 @@ sv:
       refresh: Uppdatera
       starred_stories: Stjärnmärkta berättelser
       view_feeds: Visa feeds
+      groups: "Grupper"
     feed:
       last_fetched:
         never: Aldrig
@@ -188,6 +207,11 @@ sv:
       feeds: Visa feeds
       home: Tillbaks till berättelser
       starred_stories: Stjärnmärkta berättelser
+      groups: "Grupper"
+    group:
+      delete: "Ta bort grupp"
+      name: "Gruppnamn"
+      rename: "Spara namn"
     shortcuts:
       keys:
         a: Lägg till en feed

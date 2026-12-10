@@ -28,6 +28,12 @@ class Components::SingleFeedActionBar < Components::Base
       title: "partials.action_bar.view_feeds"
     },
     {
+      icon: "fa-folder",
+      id: "groups",
+      href: "/groups",
+      title: "partials.action_bar.groups"
+    },
+    {
       icon: "fa-plus",
       id: "add-feed",
       href: "/feeds/new",

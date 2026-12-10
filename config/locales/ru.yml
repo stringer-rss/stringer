@@ -132,6 +132,23 @@ ru:
       title: Stringer это
   flash:
     js_required: Ну, это неудобно. Javascript необходим, чтобы приложение работало корректно.
+  groups:
+    create:
+      success: "Группа добавлена."
+    destroy:
+      success: "Группа удалена. Её фиды теперь без группы."
+    errors:
+      blank: "Дайте группе название."
+      taken: "У вас уже есть группа с таким названием."
+    index:
+      description: "Распределите свои фиды по группам. Чтобы добавить фид в группу, отредактируйте фид."
+      fields:
+        name: "Название"
+        submit: "Добавить"
+      none: "У вас пока нет групп."
+      title: "Группы"
+    update:
+      success: "Группа переименована."
   import:
     description: Импортируйте свои каналы из другого сервиса.
     fields:
@@ -166,6 +183,7 @@ ru:
     starred_stories: Избранные истории
     stories: Истории
     tutorial: Обучение
+    groups: "Группы"
   partials:
     action_bar:
       add_feed: Добавить фид канал
@@ -176,6 +194,7 @@ ru:
       refresh: Обновить
       starred_stories: Избранные истории
       view_feeds: Посмотреть фид каналы
+      groups: "Группы"
     feed:
       last_fetched:
         never: Никогда
@@ -188,6 +207,11 @@ ru:
       feeds: Посмотреть фиды
       home: Вернуться к историям
       starred_stories: Избранные истории
+      groups: "Группы"
+    group:
+      delete: "Удалить группу"
+      name: "Название группы"
+      rename: "Сохранить название"
     shortcuts:
       keys:
         a: Добавить фид канал

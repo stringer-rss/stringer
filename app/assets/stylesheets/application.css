@@ -10,6 +10,9 @@
 @import "./components/feed-list.css";
 @import "./components/feed_icon.css";
 @import "./components/field.css";
+@import "./components/group.css";
+@import "./components/group-form.css";
+@import "./components/group-list.css";
 @import "./components/footer.css";
 @import "./components/layout.css";
 @import "./components/pagination.css";

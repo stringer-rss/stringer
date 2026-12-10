@@ -132,6 +132,23 @@ zh-CN:
       title: Stringer是
   flash:
     js_required: 抱歉，你的浏览器禁用了Javascript脚本。为了你的正常使用，请开启脚本功能。
+  groups:
+    create:
+      success: "已添加分组。"
+    destroy:
+      success: "已删除分组。其中的订阅现在不属于任何分组。"
+    errors:
+      blank: "请给分组起个名字。"
+      taken: "已有同名的分组。"
+    index:
+      description: "把订阅整理成分组。要把订阅放进分组，请编辑该订阅。"
+      fields:
+        name: "名称"
+        submit: "添加"
+      none: "你还没有分组。"
+      title: "分组"
+    update:
+      success: "已重命名分组。"
   import:
     description: 从其他服务导入您的提要。
     fields:
@@ -166,6 +183,7 @@ zh-CN:
     starred_stories: 加星标的故事
     stories: 故事
     tutorial: 教程
+    groups: "分组"
   partials:
     action_bar:
       add_feed: 添加新订阅
@@ -176,6 +194,7 @@ zh-CN:
       refresh: 刷新
       starred_stories: 加星标的故事
       view_feeds: 查看订阅列表
+      groups: "分组"
     feed:
       last_fetched:
         never: 尚未成功读取过
@@ -188,6 +207,11 @@ zh-CN:
       feeds: 查看订阅列表
       home: 返回未读故事列表
       starred_stories: 加星标的故事
+      groups: "分组"
+    group:
+      delete: "删除分组"
+      name: "分组名称"
+      rename: "保存名称"
     shortcuts:
       keys:
         a: 添加新订阅

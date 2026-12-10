@@ -3,6 +3,16 @@
 Changes that matter to people running Stringer, newest first. Each heading is
 the date the change landed on `main`.
 
+## 2026-12-10
+
+### New features
+
+- **Groups page.** A new page, linked by the folder button in the top bar,
+  lets you add, rename and delete groups. Before, groups could only be
+  made by importing OPML or from a Google Reader app. Deleting a group
+  keeps its feeds; they just no longer have a group. To put a feed in a
+  group, edit the feed.
+
 ## 2026-12-09
 
 ### Security

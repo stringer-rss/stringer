@@ -1,0 +1,18 @@
+/** @define group-form; weak */
+
+/* The form to add a group on the groups page (Views::Groups::Index). */
+
+.group-form {
+  display: flex;
+  gap: 8px;
+  align-items: center;
+  margin-bottom: 20px;
+}
+
+.group-form .field {
+  flex: 1;
+}
+
+.group-form__button {
+  flex: none;
+}

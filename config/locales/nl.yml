@@ -132,6 +132,23 @@ nl:
       title: Stringer is
   flash:
     js_required: 'Wel, dit is vervelend: deze applicatie heeft Javascript nodig om goed te werken.'
+  groups:
+    create:
+      success: "Groep toegevoegd."
+    destroy:
+      success: "Groep verwijderd. De feeds ervan zitten nu niet meer in een groep."
+    errors:
+      blank: "Geef de groep een naam."
+      taken: "Je hebt al een groep met die naam."
+    index:
+      description: "Deel je feeds in groepen in. Bewerk een feed om hem in een groep te zetten."
+      fields:
+        name: "Naam"
+        submit: "Toevoegen"
+      none: "Je hebt nog geen groepen."
+      title: "Groepen"
+    update:
+      success: "Groep hernoemd."
   import:
     description: Importeer uw feeds van een andere service.
     fields:
@@ -166,6 +183,7 @@ nl:
     starred_stories: Artikelen met ster
     stories: Artikelen
     tutorial: Handleiding
+    groups: "Groepen"
   partials:
     action_bar:
       add_feed: Een feed toevoegen
@@ -176,6 +194,7 @@ nl:
       refresh: Vernieuwen
       starred_stories: Artikelen met ster
       view_feeds: Feeds bekijken
+      groups: "Groepen"
     feed:
       last_fetched:
         never: Nooit
@@ -188,6 +207,11 @@ nl:
       feeds: Feeds bekijken
       home: Terug naar artikelen
       starred_stories: Artikelen met ster
+      groups: "Groepen"
+    group:
+      delete: "Groep verwijderen"
+      name: "Groepsnaam"
+      rename: "Naam opslaan"
     shortcuts:
       keys:
         a: Een feed toevoegen

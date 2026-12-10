@@ -1,0 +1,60 @@
+/** @define group; weak */
+
+/* One group in the groups list (Components::GroupItem). */
+
+.group {
+  display: flex;
+  gap: 10px;
+  align-items: center;
+  padding: 3px 10px 3px 3px;
+  margin-bottom: 7px;
+  background-color: var(--color-surface);
+  border-radius: 5px;
+}
+
+.group__form {
+  display: flex;
+  flex: 1;
+  gap: 10px;
+  align-items: center;
+}
+
+/* Beats the border and padding on `input[type="text"]`. */
+.group .group__name {
+  flex: 1;
+  min-width: 0;
+  padding: 4px 7px;
+  border-color: transparent;
+}
+
+.group .group__name:hover {
+  border-color: var(--color-border);
+}
+
+.group .group__name:focus {
+  border-color: var(--color-text);
+}
+
+.group__rename,
+.group__delete {
+  padding: 0;
+  cursor: pointer;
+  background: none;
+  border: 0;
+}
+
+.group__rename .fa {
+  color: var(--color-text);
+}
+
+.group__delete .fa {
+  color: var(--color-danger-dark);
+}
+
+.group__rename .fa:hover {
+  color: var(--color-text-hover);
+}
+
+.group__delete .fa:hover {
+  color: var(--color-danger);
+}

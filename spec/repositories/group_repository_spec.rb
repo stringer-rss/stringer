@@ -12,4 +12,18 @@ RSpec.describe GroupRepository do
       expect(described_class.list).to eq(expected_groups)
     end
   end
+
+  describe ".create" do
+    it "creates a group for the user" do
+      described_class.create(default_user, "Tech")
+
+      expect(default_user.groups.pluck(:name)).to eq(["Tech"])
+    end
+
+    it "returns false when the name is taken" do
+      create(:group, name: "Tech")
+
+      expect(described_class.create(default_user, "Tech")).to be(false)
+    end
+  end
 end
