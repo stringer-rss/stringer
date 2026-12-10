@@ -114,6 +114,23 @@ zh-TW:
       title: Stringer 是
   flash:
     js_required: 抱歉，您的瀏覽器似乎停用了 JavaScript，請啟用瀏覽器的 JavaScript 功能才能正常使用。
+  groups:
+    create:
+      success: "已新增群組。"
+    destroy:
+      success: "已刪除群組。其中的訂閱現在不屬於任何群組。"
+    errors:
+      blank: "請為群組取個名字。"
+      taken: "已有同名的群組。"
+    index:
+      description: "將訂閱整理成群組。要把訂閱放進群組，請編輯該訂閱。"
+      fields:
+        name: "名稱"
+        submit: "新增"
+      none: "你還沒有群組。"
+      title: "群組"
+    update:
+      success: "已重新命名群組。"
   import:
     description: 從其他服務匯入您的 RSS 訂閱。
     fields:
@@ -148,6 +165,7 @@ zh-TW:
     starred_stories: 星號標記的文章
     stories: 文章
     tutorial: 教學
+    groups: "群組"
   partials:
     action_bar:
       add_feed: 新增訂閱
@@ -158,6 +176,7 @@ zh-TW:
       refresh: 重新整理
       starred_stories: 星號標記的文章
       view_feeds: 檢視訂閱列表
+      groups: "群組"
     feed:
       last_fetched:
         never: 尚未成功讀取過
@@ -170,6 +189,11 @@ zh-TW:
       feeds: 檢視訂閱列表
       home: 返回文章列表
       starred_stories: 星號標記的文章
+      groups: "群組"
+    group:
+      delete: "刪除群組"
+      name: "群組名稱"
+      rename: "儲存名稱"
     shortcuts:
       keys:
         a: 新增訂閱

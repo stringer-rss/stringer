@@ -9,6 +9,14 @@ class GroupRepository
     Group.find(id)
   end
 
+  # Returns false when the name is blank or taken.
+  def self.create(user, name)
+    user.groups.create!(name:)
+    true
+  rescue ActiveRecord::RecordInvalid
+    false
+  end
+
   def self.find_or_create(user, name)
     user.groups.find_or_create_by!(name:)
   end

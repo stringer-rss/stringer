@@ -132,6 +132,23 @@ ja:
       title: Stringerは
   flash:
     js_required: 正常に動作するためにJavascriptを有効にして下さい
+  groups:
+    create:
+      success: "グループを追加しました。"
+    destroy:
+      success: "グループを削除しました。そのフィードはグループなしになりました。"
+    errors:
+      blank: "グループに名前を付けてください。"
+      taken: "その名前のグループはすでにあります。"
+    index:
+      description: "フィードをグループに分けて整理できます。フィードをグループに入れるには、フィードを編集してください。"
+      fields:
+        name: "名前"
+        submit: "追加"
+      none: "まだグループがありません。"
+      title: "グループ"
+    update:
+      success: "グループの名前を変更しました。"
   import:
     description: 別のサービスからフィードをインポートします。
     fields:
@@ -166,6 +183,7 @@ ja:
     starred_stories: スター付きストーリー
     stories: ストーリー
     tutorial: チュートリアル
+    groups: "グループ"
   partials:
     action_bar:
       add_feed: フィードを追加する
@@ -176,6 +194,7 @@ ja:
       refresh: リフレッシュ
       starred_stories: スター付きストーリー
       view_feeds: フィード一覧
+      groups: "グループ"
     feed:
       last_fetched:
         never: まだない
@@ -188,6 +207,11 @@ ja:
       feeds: フィード一覧
       home: ストーリーに戻る
       starred_stories: スター付きストーリー
+      groups: "グループ"
+    group:
+      delete: "グループを削除"
+      name: "グループ名"
+      rename: "名前を保存"
     shortcuts:
       keys:
         a: フィードを追加

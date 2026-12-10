@@ -25,6 +25,8 @@ class Components::FeedActionBar < Components::Base
     primary_button("archive", "/archive", title, "fa-clock-o")
     title = t("partials.feed_action_bar.feeds")
     primary_button("feeds", "/feeds", title, "fa-list")
+    title = t("partials.feed_action_bar.groups")
+    primary_button("groups", "/groups", title, "fa-folder")
     title = t("partials.feed_action_bar.add_feed")
     primary_button("add-feed", "/feeds/new", title, "fa-plus")
   end

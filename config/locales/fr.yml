@@ -132,6 +132,23 @@ fr:
       title: Stringer est
   flash:
     js_required: 'C''est embêtant : Javascript est obligatoire pour le bon fonctionnement de l''application.'
+  groups:
+    create:
+      success: "Groupe ajouté."
+    destroy:
+      success: "Groupe supprimé. Ses flux ne sont plus dans aucun groupe."
+    errors:
+      blank: "Donnez un nom au groupe."
+      taken: "Vous avez déjà un groupe avec ce nom."
+    index:
+      description: "Classez vos flux en groupes. Pour mettre un flux dans un groupe, modifiez le flux."
+      fields:
+        name: "Nom"
+        submit: "Ajouter"
+      none: "Vous n'avez encore aucun groupe."
+      title: "Groupes"
+    update:
+      success: "Groupe renommé."
   import:
     description: Importez vos flux depuis un autre service.
     fields:
@@ -166,6 +183,7 @@ fr:
     starred_stories: Articles favoris
     stories: Articles
     tutorial: Tutoriel
+    groups: "Groupes"
   partials:
     action_bar:
       add_feed: Ajouter un flux
@@ -176,6 +194,7 @@ fr:
       refresh: Rafraîchir
       starred_stories: Articles favoris
       view_feeds: Voir vos flux
+      groups: "Groupes"
     feed:
       last_fetched:
         never: Jamais
@@ -188,6 +207,11 @@ fr:
       feeds: Voir vos flux
       home: Revenir aux Articles
       starred_stories: Articles favoris
+      groups: "Groupes"
+    group:
+      delete: "Supprimer le groupe"
+      name: "Nom du groupe"
+      rename: "Enregistrer le nom"
     shortcuts:
       keys:
         a: Ajouter un flux

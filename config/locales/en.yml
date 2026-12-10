@@ -120,6 +120,23 @@ en:
       title: Stringer is
   flash:
     js_required: Well, this is awkward. Javascript is required for the app to work properly.
+  groups:
+    create:
+      success: "Group added."
+    destroy:
+      success: "Group deleted. Its feeds are now ungrouped."
+    errors:
+      blank: "Give the group a name."
+      taken: "You already have a group with that name."
+    index:
+      description: "Sort your feeds into groups. To put a feed in a group, edit the feed."
+      fields:
+        name: "Name"
+        submit: "Add"
+      none: "You don't have any groups yet."
+      title: "Groups"
+    update:
+      success: "Group renamed."
   import:
     description: Import your feeds from another service.
     fields:
@@ -154,6 +171,7 @@ en:
     starred_stories: Starred stories
     stories: Stories
     tutorial: Tutorial
+    groups: "Groups"
   partials:
     action_bar:
       add_feed: Add a feed
@@ -164,6 +182,7 @@ en:
       refresh: Refresh
       starred_stories: Starred stories
       view_feeds: View feeds
+      groups: "Groups"
     feed:
       last_fetched:
         never: Never
@@ -176,6 +195,11 @@ en:
       feeds: View feeds
       home: Return to Stories
       starred_stories: Starred stories
+      groups: "Groups"
+    group:
+      delete: "Delete group"
+      name: "Group name"
+      rename: "Save name"
     shortcuts:
       keys:
         a: Add a feed

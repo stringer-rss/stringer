@@ -1,0 +1,9 @@
+/** @define group-list; weak */
+
+/* The list of groups on the groups page. */
+
+.group-list {
+  padding-left: 0;
+  margin-left: 0;
+  list-style-type: none;
+}

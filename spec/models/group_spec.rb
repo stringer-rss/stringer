@@ -8,4 +8,8 @@ RSpec.describe Group do
       expect(group.as_fever_json).to eq(id: 5, title: "wat group")
     end
   end
+
+  it "strips spaces around the name" do
+    expect(described_class.new(name: " Tech ").name).to eq("Tech")
+  end
 end

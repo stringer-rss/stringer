@@ -132,6 +132,23 @@ es:
       title: Stringer es
   flash:
     js_required: Bueno esto es incomodo. JavaScript es requerido para que la aplicación funcione correctamente.
+  groups:
+    create:
+      success: "Grupo añadido."
+    destroy:
+      success: "Grupo eliminado. Sus feeds ya no tienen grupo."
+    errors:
+      blank: "Ponle un nombre al grupo."
+      taken: "Ya tienes un grupo con ese nombre."
+    index:
+      description: "Organiza tus feeds en grupos. Para poner un feed en un grupo, edita el feed."
+      fields:
+        name: "Nombre"
+        submit: "Añadir"
+      none: "Aún no tienes grupos."
+      title: "Grupos"
+    update:
+      success: "Grupo renombrado."
   import:
     description: Importa tus feeds desde otro servicio.
     fields:
@@ -166,6 +183,7 @@ es:
     starred_stories: Historias destacadas
     stories: Historias
     tutorial: Tutorial
+    groups: "Grupos"
   partials:
     action_bar:
       add_feed: Añadir feed
@@ -176,6 +194,7 @@ es:
       refresh: Refrescar
       starred_stories: Historias destacadas
       view_feeds: Ver feeds
+      groups: "Grupos"
     feed:
       last_fetched:
         never: Nunca
@@ -188,6 +207,11 @@ es:
       feeds: Ver feeds
       home: Regresar a Historias
       starred_stories: Historias destacadas
+      groups: "Grupos"
+    group:
+      delete: "Eliminar grupo"
+      name: "Nombre del grupo"
+      rename: "Guardar nombre"
     shortcuts:
       keys:
         a: Añadir una feed

@@ -132,6 +132,23 @@ eo:
       title: Stringer estas
   flash:
     js_required: Nu, mallerteco. JavaScript estas postulita por funkcii dece.
+  groups:
+    create:
+      success: "Grupo aldonita."
+    destroy:
+      success: "Grupo forigita. Ĝiaj fluoj nun estas sen grupo."
+    errors:
+      blank: "Donu nomon al la grupo."
+      taken: "Vi jam havas grupon kun tiu nomo."
+    index:
+      description: "Ordigu viajn fluojn en grupojn. Por meti fluon en grupon, redaktu la fluon."
+      fields:
+        name: "Nomo"
+        submit: "Aldoni"
+      none: "Vi ankoraŭ ne havas grupojn."
+      title: "Grupoj"
+    update:
+      success: "Grupo renomita."
   import:
     description: Importu viajn fluojn de alia servo.
     fields:
@@ -166,6 +183,7 @@ eo:
     starred_stories: Stelitaj rakontoj
     stories: Rakontoj
     tutorial: Lernilo
+    groups: "Grupoj"
   partials:
     action_bar:
       add_feed: Aldoni fluo
@@ -176,6 +194,7 @@ eo:
       refresh: Aktualigi
       starred_stories: Stelitaj rakontoj
       view_feeds: Montri fluojn
+      groups: "Grupoj"
     feed:
       last_fetched:
         never: Neniam
@@ -188,6 +207,11 @@ eo:
       feeds: Montru fluojn
       home: Alreveni rakontojn
       starred_stories: Stelitaj rakontoj
+      groups: "Grupoj"
+    group:
+      delete: "Forigi grupon"
+      name: "Nomo de grupo"
+      rename: "Konservi nomon"
     shortcuts:
       keys:
         a: Aldoni fluon

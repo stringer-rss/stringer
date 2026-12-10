@@ -132,6 +132,23 @@ tr:
       title: Stringer is
   flash:
     js_required: Aaa, garip. Uygulamanin duzgun calismasi icin Javascript gerekli.
+  groups:
+    create:
+      success: "Grup eklendi."
+    destroy:
+      success: "Grup silindi. Beslemeleri artık grupsuz."
+    errors:
+      blank: "Gruba bir ad verin."
+      taken: "Bu adda bir grubunuz zaten var."
+    index:
+      description: "Beslemelerinizi gruplara ayırın. Bir beslemeyi gruba eklemek için beslemeyi düzenleyin."
+      fields:
+        name: "Ad"
+        submit: "Ekle"
+      none: "Henüz hiç grubunuz yok."
+      title: "Gruplar"
+    update:
+      success: "Grubun adı değiştirildi."
   import:
     description: Beslemelerinizi başka bir hizmetten içe aktarın.
     fields:
@@ -166,6 +183,7 @@ tr:
     starred_stories: Yildizli hikayeler
     stories: Hikayeler
     tutorial: Egitim
+    groups: "Gruplar"
   partials:
     action_bar:
       add_feed: Besleme Ekle
@@ -176,6 +194,7 @@ tr:
       refresh: Yenile
       starred_stories: Yildizli hikayeler
       view_feeds: Beslemeleri Goruntule
+      groups: "Gruplar"
     feed:
       last_fetched:
         never: Asla
@@ -188,6 +207,11 @@ tr:
       feeds: Beslemeleri Goruntule
       home: Hikayelere geri don
       starred_stories: Yildizli hikayeler
+      groups: "Gruplar"
+    group:
+      delete: "Grubu sil"
+      name: "Grup adı"
+      rename: "Adı kaydet"
     shortcuts:
       keys:
         a: Besleme ekle

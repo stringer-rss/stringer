@@ -132,6 +132,23 @@ he:
       title: סטרינגר זה
   flash:
     js_required: זה קצת מביך, אבל האפליקציה צריכה Javascript כדי לעבוד כראוי.
+  groups:
+    create:
+      success: "הקבוצה נוספה."
+    destroy:
+      success: "הקבוצה נמחקה. הפידים שלה כבר לא בקבוצה."
+    errors:
+      blank: "תנו שם לקבוצה."
+      taken: "כבר יש לכם קבוצה בשם הזה."
+    index:
+      description: "מיינו את הפידים שלכם לקבוצות. כדי לשים פיד בקבוצה, ערכו את הפיד."
+      fields:
+        name: "שם"
+        submit: "הוספה"
+      none: "אין לכם עדיין קבוצות."
+      title: "קבוצות"
+    update:
+      success: "שם הקבוצה שונה."
   import:
     description: ייבא את העדכונים שלך משירות אחר.
     fields:
@@ -166,6 +183,7 @@ he:
     starred_stories: סיפורים מסומנים בכוכב
     stories: סיפורים
     tutorial: מדריך
+    groups: "קבוצות"
   partials:
     action_bar:
       add_feed: הוסף פיד
@@ -176,6 +194,7 @@ he:
       refresh: רענון
       starred_stories: סיפורים מסומנים בכוכב
       view_feeds: בדוק את הפיד
+      groups: "קבוצות"
     feed:
       last_fetched:
         never: לעולם
@@ -188,6 +207,11 @@ he:
       feeds: ראה פיד
       home: חזור לסיפורים
       starred_stories: סיפורים מסומנים בכוכב
+      groups: "קבוצות"
+    group:
+      delete: "מחיקת הקבוצה"
+      name: "שם הקבוצה"
+      rename: "שמירת השם"
     shortcuts:
       keys:
         a: הוסף פיד

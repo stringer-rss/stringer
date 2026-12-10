@@ -16,6 +16,6 @@ ignore_unused:
   - "date.*"
   - "time.*"
   # Stored as strings in the action bars' button lists, then passed to t().
-  - "partials.action_bar.{archived,starred}_stories"
+  - "partials.action_bar.{archived_stories,groups,starred_stories}"
   # Feed::ClassifyError categories, looked up with t(fetch_error, scope:).
   - "feeds.fetch_errors.*"

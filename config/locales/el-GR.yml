@@ -132,6 +132,23 @@ el-GR:
       title: Το Stringer είναι
   flash:
     js_required: Δεν είναι και τόσο περίεργο, αλλά η εφαρμογή στηρίζεται στην Javascript.
+  groups:
+    create:
+      success: "Η ομάδα προστέθηκε."
+    destroy:
+      success: "Η ομάδα διαγράφηκε. Τα ιστολόγιά της δεν ανήκουν πλέον σε ομάδα."
+    errors:
+      blank: "Δώστε ένα όνομα στην ομάδα."
+      taken: "Έχετε ήδη μια ομάδα με αυτό το όνομα."
+    index:
+      description: "Οργανώστε τα ιστολόγιά σας σε ομάδες. Για να βάλετε ένα ιστολόγιο σε ομάδα, επεξεργαστείτε το ιστολόγιο."
+      fields:
+        name: "Όνομα"
+        submit: "Προσθήκη"
+      none: "Δεν έχετε ακόμη ομάδες."
+      title: "Ομάδες"
+    update:
+      success: "Η ομάδα μετονομάστηκε."
   import:
     description: Εισαγάγετε τις ροές σας από άλλη υπηρεσία.
     fields:
@@ -166,6 +183,7 @@ el-GR:
     starred_stories: Αγαπημένες ειδήσεις
     stories: Ειδήσεις
     tutorial: Οδηγός
+    groups: "Ομάδες"
   partials:
     action_bar:
       add_feed: Προσθήκη ιστολογίου
@@ -176,6 +194,7 @@ el-GR:
       refresh: Ανανέωση
       starred_stories: Αγαπημένες ειδήσεις
       view_feeds: Εμφάνιση ιστολογίων
+      groups: "Ομάδες"
     feed:
       last_fetched:
         never: Ποτέ
@@ -188,6 +207,11 @@ el-GR:
       feeds: Εμφάνιση ιστολογίων
       home: Επιστροφή στις ειδήσεις
       starred_stories: Αγαπημένες ειδήσεις
+      groups: "Ομάδες"
+    group:
+      delete: "Διαγραφή ομάδας"
+      name: "Όνομα ομάδας"
+      rename: "Αποθήκευση ονόματος"
     shortcuts:
       keys:
         a: Προσθήκη ιστολογίου
