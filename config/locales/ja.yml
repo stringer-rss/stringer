@@ -117,6 +117,7 @@ ja:
     index:
       add: 追加
       add_some_feeds: 何かフィードを%{add}する必要があります
+      ungrouped: "グループなし"
     destroy:
       success: フィードを削除しました。
   first_run:

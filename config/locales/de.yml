@@ -117,6 +117,7 @@ de:
     index:
       add: hinzufügen
       add_some_feeds: Hey, du solltest ein paar Feeds %{add}.
+      ungrouped: "Ohne Gruppe"
     destroy:
       success: Feed gelöscht.
   first_run:

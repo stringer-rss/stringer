@@ -117,6 +117,7 @@ pt:
     index:
       add: adicionar
       add_some_feeds: Ei, você deveria %{add} algumas feeds.
+      ungrouped: "Sem grupo"
     destroy:
       success: Feed apagada.
   first_run:

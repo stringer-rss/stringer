@@ -117,6 +117,7 @@ eo:
     index:
       add: aldoni
       add_some_feeds: He, vi devas %{add} kelkajn fluojn.
+      ungrouped: "Sen grupo"
     destroy:
       success: Fluo forigita.
   first_run:

@@ -117,6 +117,7 @@ ru:
     index:
       add: добавить
       add_some_feeds: Эй, Вы должны %{add} некоторые фид каналы.
+      ungrouped: "Без группы"
     destroy:
       success: Фид удален.
   first_run:

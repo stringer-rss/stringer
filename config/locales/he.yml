@@ -117,6 +117,7 @@ he:
     index:
       add: להוסיף
       add_some_feeds: הי, כדאי %{add} קצת פידים.
+      ungrouped: "ללא קבוצה"
     destroy:
       success: הפיד נמחק.
   first_run:

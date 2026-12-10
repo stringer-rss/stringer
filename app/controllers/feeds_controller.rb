@@ -3,7 +3,8 @@
 class FeedsController < ApplicationController
   def index
     feeds = authorization.scope(
-      FeedRepository.list.with_unread_stories_counts.includes(:usable_icon)
+      FeedRepository.list.with_unread_stories_counts
+        .includes(:usable_icon, :group)
     )
     render(Views::Feeds::Index.new(feeds:))
   end

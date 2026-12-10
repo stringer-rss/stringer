@@ -117,6 +117,7 @@ fr:
     index:
       add: ajouter
       add_some_feeds: Vous devriez %{add} quelques flux.
+      ungrouped: "Sans groupe"
     destroy:
       success: Flux supprimé.
   first_run:

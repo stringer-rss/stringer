@@ -4,6 +4,14 @@ RSpec.describe FeedsController do
   include ActiveJob::TestHelper
 
   describe "#index" do
+    def create_feed_in(group_name)
+      create(:feed, group: create(:group, name: group_name))
+    end
+
+    def headings
+      rendered.all("h2").map(&:text)
+    end
+
     it "renders a list of feeds" do
       login_as(default_user)
       create_pair(:feed)
@@ -28,6 +36,73 @@ RSpec.describe FeedsController do
       get "/feeds"
 
       expect(rendered).to have_title("Feeds | stringer", exact: true)
+    end
+
+    it "lists feeds without headings when none are in a group" do
+      login_as(default_user)
+      create(:feed)
+
+      get "/feeds"
+
+      expect(rendered).to have_no_css(".feed-group")
+    end
+
+    it "lists feeds under their group's heading" do
+      login_as(default_user)
+      create(:feed, name: "Blog", group: create(:group, name: "Tech"))
+
+      get "/feeds"
+
+      expect(rendered).to have_css(".feed-group", text: /Tech.*Blog/m)
+    end
+
+    it "orders groups by name" do
+      login_as(default_user)
+      create_feed_in("beta")
+      create_feed_in("Alpha")
+
+      get "/feeds"
+
+      expect(headings).to eq(["Alpha", "beta"])
+    end
+
+    it "puts feeds without a group last" do
+      login_as(default_user)
+      create(:feed)
+      create_feed_in("Tech")
+
+      get "/feeds"
+
+      expect(headings).to eq(["Tech", "Ungrouped"])
+    end
+
+    it "links each group heading to the group's stories" do
+      login_as(default_user)
+      feed = create(:feed, :with_group)
+
+      get "/feeds"
+
+      expect(rendered).to have_link(href: "/groups/#{feed.group_id}")
+    end
+
+    it "shows a group's unread count in its heading" do
+      login_as(default_user)
+      create_pair(:story, feed: create_feed_in("Tech"))
+
+      get "/feeds"
+
+      expect(rendered)
+        .to have_css(".feed-group__heading--unread", text: "(2) Tech")
+    end
+
+    it "does not link the ungrouped heading" do
+      login_as(default_user)
+      create(:feed)
+      create(:feed, :with_group)
+
+      get "/feeds"
+
+      expect(rendered).to have_no_link("Ungrouped")
     end
 
     it "displays message to add feeds if there are none" do

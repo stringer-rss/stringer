@@ -117,6 +117,7 @@ sv:
     index:
       add: lägga till
       add_some_feeds: Hej, du borde %{add} några feeds.
+      ungrouped: "Utan grupp"
     destroy:
       success: Flödet raderat.
   first_run:

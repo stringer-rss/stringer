@@ -117,6 +117,7 @@ es:
     index:
       add: agregar
       add_some_feeds: Oye, deberias %{add} algunas feeds.
+      ungrouped: "Sin grupo"
     destroy:
       success: Feed eliminado.
   first_run:

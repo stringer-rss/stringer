@@ -117,6 +117,7 @@ el-GR:
     index:
       add: εισάγεις
       add_some_feeds: Επ! Γιατί δεν %{add} μερικά ιστολόγια στη συλλογή σου?
+      ungrouped: "Χωρίς ομάδα"
     destroy:
       success: Η ροή διαγράφηκε.
   first_run:
