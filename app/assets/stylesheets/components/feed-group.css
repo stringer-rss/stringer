@@ -1,0 +1,28 @@
+/** @define feed-group; weak */
+
+/* A group's heading and its feeds on the feeds page (Views::Feeds::Index). */
+
+.feed-group {
+  margin-bottom: 20px;
+}
+
+.feed-group__heading {
+  margin: 0 0 8px;
+  font-size: 18px;
+  font-weight: normal;
+  line-height: 1.4;
+  color: var(--color-text);
+}
+
+.feed-group__heading--unread {
+  font-weight: bold;
+}
+
+.feed-group__link {
+  color: var(--color-text);
+  text-decoration: none;
+}
+
+.feed-group__link:hover {
+  color: var(--color-text-hover);
+}

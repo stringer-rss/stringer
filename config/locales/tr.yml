@@ -117,6 +117,7 @@ tr:
     index:
       add: ekle
       add_some_feeds: Hey, you should %{add} some feeds.
+      ungrouped: "Grupsuz"
     destroy:
       success: Besleme silindi.
   first_run:

@@ -17,6 +17,10 @@ the date the change landed on `main`.
   to a page of just that group's unread stories, with its own refresh and
   mark all as read buttons.
 
+- **Feeds page grouped.** Once any feed is in a group, the feeds page
+  lists feeds under their group's name, with each group's unread count
+  and a link to its stories. Feeds without a group come last.
+
 ## 2026-12-09
 
 ### Security

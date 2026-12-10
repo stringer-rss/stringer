@@ -117,6 +117,7 @@ nl:
     index:
       add: toevoegen
       add_some_feeds: Hé, je zou eens wat feeds kunnen %{add}.
+      ungrouped: "Zonder groep"
     destroy:
       success: Voer verwijderd.
   first_run:

@@ -105,6 +105,7 @@ en:
     index:
       add: add
       add_some_feeds: Hey, you should %{add} some feeds.
+      ungrouped: "Ungrouped"
     destroy:
       success: Feed deleted.
   first_run:

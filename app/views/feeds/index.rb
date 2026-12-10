@@ -26,9 +26,32 @@ class Views::Feeds::Index < Views::Base
 
   def feed_list
     div(id: "feeds-container") do
-      ul(id: "feed-list", class: "feed-list") do
-        feeds.each { |feed| render(Components::FeedItem.new(feed:)) }
+      if feeds.any?(&:group)
+        grouped_feed_lists
+      else
+        feed_items(feeds)
       end
+    end
+  end
+
+  # Groups by name, then the feeds without a group.
+  def grouped_feed_lists
+    grouped, ungrouped = feeds.partition(&:group)
+    by_group = grouped.group_by(&:group).sort_by { it.first.name.downcase }
+    by_group.each { |group, members| feed_group(group, members) }
+    feed_group(nil, ungrouped) if ungrouped.any?
+  end
+
+  def feed_group(group, members)
+    section(class: "feed-group") do
+      render(Components::FeedGroupHeading.new(group:, feeds: members))
+      feed_items(members)
+    end
+  end
+
+  def feed_items(members)
+    ul(class: "feed-list") do
+      members.each { |feed| render(Components::FeedItem.new(feed:)) }
     end
   end
 

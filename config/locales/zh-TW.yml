@@ -99,6 +99,7 @@ zh-TW:
     index:
       add: 新增
       add_some_feeds: 嘿！您應該要%{add}一些 RSS 訂閱。
+      ungrouped: "未分組"
     destroy:
       success: RSS 已刪除。
   first_run:
