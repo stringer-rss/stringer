@@ -1,7 +1,9 @@
+import type { Config } from "stylelint";
+
 const KEBAB = "[a-z][a-z0-9]*(-[a-z0-9]+)*";
 
 export default {
-  extends: [
+  "extends": [
     "stylelint-config-standard",
     "stylelint-config-recess-order",
     "./.stylelint_todo.yml",
@@ -24,4 +26,4 @@ export default {
       { message: "Expected a kebab-case BEM class, e.g. block__elem--mod" },
     ],
   },
-};
+} satisfies Config;
