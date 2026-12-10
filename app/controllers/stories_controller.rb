@@ -2,15 +2,7 @@
 
 class StoriesController < ApplicationController
   def index
-    order = current_user.stories_order
-    scope =
-      if current_user.group_stories
-        StoryRepository.unread_grouped_by_feed(order:)
-      else
-        StoryRepository.unread(order:)
-      end
-
-    stories = authorization.scope(scope)
+    stories = authorization.scope(StoryRepository.unread_for(current_user))
     render(Views::Stories::Index.new(stories:))
   end
 

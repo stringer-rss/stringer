@@ -59,6 +59,16 @@ class StoryRepository
     Story.where(entry_id: entry_ids, feed_id:).pluck(:entry_id)
   end
 
+  # Unread stories, in the order the user's settings ask for.
+  def self.unread_for(user)
+    order = user.stories_order
+    user.group_stories ? unread_grouped_by_feed(order:) : unread(order:)
+  end
+
+  def self.in_group(stories, group_id)
+    stories.where(feed_id: Feed.where(group_id:).select(:id))
+  end
+
   def self.unread(order: "desc")
     Story.where(is_read: false)
          .order("published #{order}")
@@ -86,9 +96,7 @@ class StoryRepository
   def self.stream(group_id: nil, fetched: nil, **conditions)
     stories = Story.where(conditions)
     stories = stories.where(created_at: fetched) if fetched
-    return stories unless group_id
-
-    stories.where(feed_id: Feed.where(group_id:).select(:id))
+    group_id ? in_group(stories, group_id) : stories
   end
 
   # One page of stories in id order, which is the order Stringer fetched them.

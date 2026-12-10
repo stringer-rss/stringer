@@ -193,6 +193,7 @@ zh-TW:
     group:
       delete: "刪除群組"
       name: "群組名稱"
+      read: "閱讀文章"
       rename: "儲存名稱"
     shortcuts:
       keys:

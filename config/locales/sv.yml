@@ -211,6 +211,7 @@ sv:
     group:
       delete: "Ta bort grupp"
       name: "Gruppnamn"
+      read: "Läs berättelser"
       rename: "Spara namn"
     shortcuts:
       keys:

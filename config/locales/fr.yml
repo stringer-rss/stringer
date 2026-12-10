@@ -211,6 +211,7 @@ fr:
     group:
       delete: "Supprimer le groupe"
       name: "Nom du groupe"
+      read: "Lire les articles"
       rename: "Enregistrer le nom"
     shortcuts:
       keys:

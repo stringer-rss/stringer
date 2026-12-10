@@ -211,6 +211,7 @@ zh-CN:
     group:
       delete: "删除分组"
       name: "分组名称"
+      read: "阅读文章"
       rename: "保存名称"
     shortcuts:
       keys:

@@ -211,6 +211,7 @@ he:
     group:
       delete: "מחיקת הקבוצה"
       name: "שם הקבוצה"
+      read: "קריאת הכתבות"
       rename: "שמירת השם"
     shortcuts:
       keys:

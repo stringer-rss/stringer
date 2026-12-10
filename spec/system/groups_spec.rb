@@ -42,4 +42,13 @@ RSpec.describe "groups" do
 
     expect(page).to have_css("h1", text: "Groups")
   end
+
+  it "links to a group's stories" do
+    create(:story, feed: create(:feed, :with_group), title: "Hello there")
+    visit_groups
+
+    click_on("Read stories")
+
+    expect(page).to have_text("Hello there")
+  end
 end

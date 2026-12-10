@@ -211,6 +211,7 @@ ru:
     group:
       delete: "Удалить группу"
       name: "Название группы"
+      read: "Читать истории"
       rename: "Сохранить название"
     shortcuts:
       keys:

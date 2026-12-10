@@ -43,7 +43,14 @@
   border: 0;
 }
 
-.group__rename .fa {
+/* Beats the dotted underline `.setup` gives links. */
+.group .group__read:any-link,
+.group .group__read:any-link:hover {
+  border-bottom: 0;
+}
+
+.group__rename .fa,
+.group__read .fa {
   color: var(--color-text);
 }
 
@@ -51,7 +58,8 @@
   color: var(--color-danger-dark);
 }
 
-.group__rename .fa:hover {
+.group__rename .fa:hover,
+.group__read .fa:hover {
   color: var(--color-text-hover);
 }
 

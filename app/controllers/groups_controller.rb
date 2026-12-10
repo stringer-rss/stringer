@@ -5,6 +5,14 @@ class GroupsController < ApplicationController
     render(Views::Groups::Index.new(groups: users_groups))
   end
 
+  def show
+    group = find_group
+    unread = StoryRepository.unread_for(current_user)
+    stories = StoryRepository.in_group(unread, group.id)
+    stories = authorization.scope(stories)
+    render(Views::Groups::Show.new(group:, stories:))
+  end
+
   def create
     authorization.skip
     name = params[:group_name].to_s
@@ -20,7 +28,7 @@ class GroupsController < ApplicationController
   def update
     name = params[:group_name].to_s
 
-    if GroupRepository.rename(group, name)
+    if GroupRepository.rename(find_group, name)
       flash[:success] = t(".success")
     else
       flash[:error] = name_error(name)
@@ -29,7 +37,7 @@ class GroupsController < ApplicationController
   end
 
   def destroy
-    GroupRepository.delete(group)
+    GroupRepository.delete(find_group)
 
     flash[:success] = t(".success")
     redirect_to("/groups")
@@ -42,7 +50,7 @@ class GroupsController < ApplicationController
   end
 
   # Another user's group isn't found.
-  def group
+  def find_group
     users_groups.find(params.expect(:id))
   end
 

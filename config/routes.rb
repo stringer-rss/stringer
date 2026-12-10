@@ -73,7 +73,7 @@ Rails.application.routes.draw do
   post "/feeds/import", to: "imports#create"
   get "/feeds/import", to: "imports#new"
   get "/feeds/new", to: "feeds#new"
-  resources :groups, only: [:index, :create, :update, :destroy]
+  resources :groups, only: [:index, :show, :create, :update, :destroy]
   get "/heroku", to: "debug#heroku"
   post "/login", to: "sessions#create"
   get "/login", to: "sessions#new"

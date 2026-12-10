@@ -211,6 +211,7 @@ tr:
     group:
       delete: "Grubu sil"
       name: "Grup adı"
+      read: "Hikayeleri oku"
       rename: "Adı kaydet"
     shortcuts:
       keys:
