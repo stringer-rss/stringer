@@ -231,7 +231,8 @@
   margin-bottom: 16px;
 }
 
-.story__body img {
+.story__body img,
+.story__body video {
   max-width: 100%;
   height: auto;
 }
