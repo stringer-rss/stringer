@@ -20,6 +20,7 @@ But it does have keyboard shortcuts and was made with love!
 Stringer is a Ruby app based on Rails, PostgreSQL, Hotwire (Turbo and Stimulus) and GoodJob.
 
 [![Deploy to Heroku](https://cdn.herokuapp.com/deploy/button.svg)](https://heroku.com/deploy?template=https://github.com/stringer-rss/stringer)
+[![Deploy to ZopDay](https://zop.dev/deploytozopday-inkhard.svg)](https://zop.dev/zopday/app/deploy?image=stringerrss%2Fstringer%3Alatest&port=8080&name=stringer&db=postgres&env=PG_HOST%3D%7Bpostgres.host%7D&env=PG_PORT%3D%7Bpostgres.port%7D&env=PG_USER%3D%7Bpostgres.user%7D&env=PG_PASSWORD%3D%7Bpostgres.password%7D&env=PG_DB%3D%7Bpostgres.name%7D&cmd=export%20DATABASE_URL%3D%22postgresql%3A%2F%2F%24PG_USER%3A%24PG_PASSWORD%40%24PG_HOST%3A%24PG_PORT%2F%24PG_DB%22%20%26%26%20touch%20%2Fapp%2F.env%20%26%26%20%2Fapp%2Fstart.sh&utm_source=github&utm_medium=one_click&utm_content=stringer)
 
 Stringer will run just fine on the Eco/Basic Heroku plans.
 
