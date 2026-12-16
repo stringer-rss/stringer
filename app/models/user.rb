@@ -12,6 +12,8 @@ class User < ApplicationRecord
   encrypts :api_key, deterministic: true
   encrypts :google_reader_token, deterministic: true
 
+  has_many(:push_subscriptions, dependent: :delete_all)
+
   has_many :feeds, dependent: :destroy
   has_many :groups, dependent: :delete_all
   has_one :subscription, dependent: :delete

@@ -33,6 +33,7 @@ gem "stripe"
 gem "strong_migrations"
 gem "thread"
 gem "turbo-rails"
+gem "web-push"
 gem "will_paginate"
 
 group :development do

@@ -8,6 +8,10 @@ eo:
       title: Forigi konton
       warning: Tio definitive forigos la konton de %{username}, kune kun ĉiuj ĝiaj fluoj kaj rakontoj. Ĉi tio ne estas malfarebla.
     show:
+      push_notifications:
+        label: "Sciigoj en ĉi tiu aparato"
+        unsupported: "Ĉi tiu retumilo ne subtenas sciigojn. En iPhone aŭ iPad, unue aldonu Stringer al via hejmekrano."
+        blocked: "Sciigoj estas blokitaj por ĉi tiu retejo. Permesu ilin en la retejaj agordoj de via retumilo por ŝalti ilin."
       app_password:
         title: "Aplikaĵa pasvorto"
         description: "Aparta pasvorto por aplikaĵoj, kiuj uzas la Google Reader API, ekzemple Reeder aŭ RSS Guard. Enigu en la aplikaĵon vian uzantnomon kaj ĉi tiun pasvorton anstataŭ via ĉefa pasvorto."

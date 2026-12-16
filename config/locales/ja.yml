@@ -8,6 +8,10 @@ ja:
       title: アカウントの削除
       warning: "%{username} のアカウントを、すべてのフィードとストーリーとともに完全に削除します。この操作は取り消せません。"
     show:
+      push_notifications:
+        label: "このデバイスで通知を受け取る"
+        unsupported: "このブラウザは通知に対応していません。iPhone や iPad では、まず Stringer をホーム画面に追加してください。"
+        blocked: "このサイトの通知はブロックされています。オンにするには、ブラウザのサイト設定で通知を許可してください。"
       app_password:
         title: "アプリ用パスワード"
         description: "Reeder や RSS Guard など、Google Reader API を使うアプリ専用のパスワードです。アプリにはメインのパスワードではなく、ユーザー名とこのパスワードを入力してください。"

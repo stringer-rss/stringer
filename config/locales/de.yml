@@ -8,6 +8,10 @@ de:
       title: Konto löschen
       warning: Damit wird das Konto von %{username} mit allen Feeds und Geschichten endgültig gelöscht. Das kann nicht rückgängig gemacht werden.
     show:
+      push_notifications:
+        label: "Benachrichtigungen auf diesem Gerät"
+        unsupported: "Dieser Browser unterstützt keine Benachrichtigungen. Füge Stringer auf iPhone oder iPad zuerst zum Home-Bildschirm hinzu."
+        blocked: "Benachrichtigungen sind für diese Seite blockiert. Erlaube sie in den Website-Einstellungen deines Browsers, um sie einzuschalten."
       app_password:
         title: "App-Passwort"
         description: "Ein eigenes Passwort für Apps, die die Google-Reader-API nutzen, etwa Reeder oder RSS Guard. Gib in der App deinen Benutzernamen und dieses Passwort statt deines Hauptpassworts ein."

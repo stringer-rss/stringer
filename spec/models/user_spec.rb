@@ -1,6 +1,8 @@
 # frozen_string_literal: true
 
 RSpec.describe User do
+  it { is_expected.to have_many(:push_subscriptions).dependent(:delete_all) }
+
   describe "#update_google_reader_token" do
     it "sets a token when the app password is set" do
       user = create(:user)

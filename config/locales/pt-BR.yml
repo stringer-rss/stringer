@@ -8,6 +8,10 @@ pt-BR:
       title: Excluir conta
       warning: Isto vai excluir permanentemente a conta de %{username}, junto com todos os seus feeds e histórias. Não é possível desfazer.
     show:
+      push_notifications:
+        label: "Notificações neste dispositivo"
+        unsupported: "Este navegador não suporta notificações. No iPhone ou iPad, adicione primeiro o Stringer à tela de início."
+        blocked: "As notificações estão bloqueadas para este site. Permita-as nas configurações do site no navegador para ativá-las."
       app_password:
         title: "Senha de aplicativos"
         description: "Uma senha separada para aplicativos que usam a API do Google Reader, como Reeder ou RSS Guard. Digite no aplicativo seu nome de usuário e esta senha em vez da sua senha principal."

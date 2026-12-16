@@ -19,3 +19,5 @@ ignore_unused:
   - "partials.action_bar.{archived_stories,groups,starred_stories}"
   # Feed::ClassifyError categories, looked up with t(fetch_error, scope:).
   - "feeds.fetch_errors.*"
+  # Components::PushNotificationToggle looks these up by its message targets.
+  - "accounts.show.push_notifications.{blocked,unsupported}"

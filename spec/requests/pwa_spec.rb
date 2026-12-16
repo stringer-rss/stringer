@@ -3,13 +3,6 @@
 RSpec.describe "PWA" do
   def asset_path(path) = ActionController::Base.helpers.asset_path(path)
 
-  def with_service_worker
-    Rails.configuration.x.service_worker = true
-    yield
-  ensure
-    Rails.configuration.x.service_worker = false
-  end
-
   describe "manifest" do
     it "renders the manifest as JSON" do
       get(pwa_manifest_path)
@@ -66,6 +59,24 @@ RSpec.describe "PWA" do
       get(account_path)
 
       expect(response.body).not_to include(%(name="service-worker"))
+    end
+  end
+
+  describe "account page" do
+    it "shows the notifications toggle when push notifications are on" do
+      login_as(create(:user))
+
+      with_service_worker { get(account_path) }
+
+      expect(response.body).to include("Notifications on this device")
+    end
+
+    it "hides the notifications toggle when push notifications are off" do
+      login_as(create(:user))
+
+      get(account_path)
+
+      expect(response.body).not_to include("Notifications on this device")
     end
   end
 end

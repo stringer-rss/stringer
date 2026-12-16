@@ -8,6 +8,10 @@ fr:
       title: Supprimer le compte
       warning: Le compte de %{username} sera supprimé définitivement, avec tous ses flux et articles. Cette action est irréversible.
     show:
+      push_notifications:
+        label: "Notifications sur cet appareil"
+        unsupported: "Ce navigateur ne prend pas en charge les notifications. Sur iPhone ou iPad, ajoutez d'abord Stringer à l'écran d'accueil."
+        blocked: "Les notifications sont bloquées pour ce site. Autorisez-les dans les paramètres du site de votre navigateur pour les activer."
       app_password:
         title: "Mot de passe d'application"
         description: "Un mot de passe distinct pour les applications qui utilisent l'API Google Reader, comme Reeder ou RSS Guard. Saisissez dans l'application votre nom d'utilisateur et ce mot de passe au lieu de votre mot de passe principal."
