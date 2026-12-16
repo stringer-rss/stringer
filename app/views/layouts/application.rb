@@ -61,7 +61,7 @@ class Views::Layouts::Application < Components::Base
       rel: "apple-touch-icon-precomposed",
       href: "/img/apple-touch-icon-precomposed.png"
     )
-    link(rel: "manifest", href: "/manifest.json")
+    link(rel: "manifest", href: pwa_manifest_path)
     meta(name: "mobile-web-app-capable", content: "yes")
     meta(name: "apple-mobile-web-app-capable", content: "yes")
   end

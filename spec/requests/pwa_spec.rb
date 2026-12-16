@@ -14,7 +14,7 @@ RSpec.describe "PWA" do
     it "renders the manifest as JSON" do
       get(pwa_manifest_path)
 
-      expect(response.parsed_body).to include("name" => "YourAppNameHere")
+      expect(response.parsed_body).to include("name" => "Stringer")
     end
   end
 
@@ -43,21 +43,27 @@ RSpec.describe "PWA" do
 
   describe "layout" do
     it "links to the manifest" do
-      get(root_path)
+      login_as(default_user)
+
+      get(account_path)
 
       tag = %(<link rel="manifest" href="/manifest">)
       expect(response.body).to include(tag)
     end
 
     it "includes the service worker meta tag when enabled" do
-      with_service_worker { get(root_path) }
+      login_as(default_user)
+
+      with_service_worker { get(account_path) }
 
       tag = %(<meta name="service-worker" content="/service-worker.js">)
       expect(response.body).to include(tag)
     end
 
     it "leaves out the service worker meta tag when disabled" do
-      get(root_path)
+      login_as(default_user)
+
+      get(account_path)
 
       expect(response.body).not_to include(%(name="service-worker"))
     end
