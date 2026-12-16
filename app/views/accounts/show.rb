@@ -16,6 +16,7 @@ class Views::Accounts::Show < Views::Base
     h1 { t("accounts.show.title") }
 
     preferences_form
+    push_notification_toggle
     username_form
     password_form
     render(Components::AppPasswordForm.new(user:))
@@ -31,6 +32,12 @@ class Views::Accounts::Show < Views::Base
         s.footer { submit(form, t("accounts.show.save_preferences")) }
       end
     end
+  end
+
+  def push_notification_toggle
+    return unless PushSubscription.enabled?
+
+    render(Components::PushNotificationToggle.new)
   end
 
   def preference_fields(section, form)

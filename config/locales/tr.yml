@@ -8,6 +8,10 @@ tr:
       title: Hesabi sil
       warning: Bu islem %{username} hesabini tum beslemeleri ve hikayeleriyle birlikte kalici olarak siler. Geri alinamaz.
     show:
+      push_notifications:
+        label: "Bu cihazda bildirimler"
+        unsupported: "Bu tarayıcı bildirimleri desteklemiyor. iPhone veya iPad'de önce Stringer'ı ana ekrana ekleyin."
+        blocked: "Bu site için bildirimler engellendi. Açmak için tarayıcınızın site ayarlarından izin verin."
       app_password:
         title: "Uygulama parolasi"
         description: "Reeder veya RSS Guard gibi Google Reader API kullanan uygulamalar icin ayri bir parola. Uygulamaya ana parolaniz yerine kullanici adinizi ve bu parolayi girin."

@@ -18,6 +18,7 @@ Rails.application.routes.draw do
   resource :account, only: [:show, :update, :remove, :destroy]
   resource :password, only: [:update]
   resource :app_password, only: [:update, :destroy]
+  resource :push_subscription, only: [:create, :destroy]
 
   scope :greader, as: :google_reader do
     post(

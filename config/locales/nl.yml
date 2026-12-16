@@ -8,6 +8,10 @@ nl:
       title: Account verwijderen
       warning: Hiermee wordt het account van %{username} definitief verwijderd, samen met alle feeds en artikelen. Dit kan niet ongedaan worden gemaakt.
     show:
+      push_notifications:
+        label: "Meldingen op dit apparaat"
+        unsupported: "Deze browser ondersteunt geen meldingen. Voeg Stringer op iPhone of iPad eerst toe aan je beginscherm."
+        blocked: "Meldingen zijn geblokkeerd voor deze site. Sta ze toe in de site-instellingen van je browser om ze aan te zetten."
       app_password:
         title: "App-wachtwoord"
         description: "Een apart wachtwoord voor apps die de Google Reader API gebruiken, zoals Reeder of RSS Guard. Vul in de app je gebruikersnaam en dit wachtwoord in in plaats van je hoofdwachtwoord."

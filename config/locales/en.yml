@@ -10,6 +10,10 @@ en:
         This will permanently delete the account for %{username}, along with
         all of its feeds and stories. This cannot be undone.
     show:
+      push_notifications:
+        label: "Notifications on this device"
+        unsupported: "This browser doesn't support notifications. On iPhone or iPad, add Stringer to your home screen first."
+        blocked: "Notifications are blocked for this site. Allow them in your browser's site settings to turn them on."
       app_password:
         title: "App password"
         description:

@@ -48,8 +48,16 @@ class Stringer::Application < Rails::Application
 
   config.active_record.belongs_to_required_by_default = false
 
-  # Turned on in production. See config/environments/production.rb.
+  # Register the PWA service worker, which caches assets, serves an offline page
+  # and shows push notifications. Turned on in development and production. Off
+  # in tests unless a spec turns it on with `with_service_worker`.
   config.x.service_worker = false
+
+  # Keys for sending push notifications. Push notifications are turned off when
+  # they're missing.
+  config.x.web_push.public_key = ENV.fetch("VAPID_PUBLIC_KEY", nil)
+  config.x.web_push.private_key = ENV.fetch("VAPID_PRIVATE_KEY", nil)
+  config.x.web_push.subject = ENV.fetch("VAPID_SUBJECT", nil)
 
   # Only Stringer's own translations count as available; gems such as GoodJob
   # ship others that Stringer's pages don't support. The LOCALE environment

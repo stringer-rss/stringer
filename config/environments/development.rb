@@ -6,6 +6,9 @@ Rails.application.configure do
   # Settings specified here will take precedence over those in
   # config/application.rb.
 
+  # Register the PWA service worker. See config/application.rb.
+  config.x.service_worker = true
+
   # Make code changes take effect immediately without server restart.
   config.enable_reloading = true
 

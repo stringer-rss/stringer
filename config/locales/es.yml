@@ -8,6 +8,10 @@ es:
       title: Eliminar cuenta
       warning: Esto eliminará para siempre la cuenta de %{username}, junto con todos sus feeds e historias. No se puede deshacer.
     show:
+      push_notifications:
+        label: "Notificaciones en este dispositivo"
+        unsupported: "Este navegador no admite notificaciones. En iPhone o iPad, primero añade Stringer a la pantalla de inicio."
+        blocked: "Las notificaciones están bloqueadas para este sitio. Permítelas en la configuración del sitio de tu navegador para activarlas."
       app_password:
         title: "Contraseña de aplicaciones"
         description: "Una contraseña aparte para aplicaciones que usan la API de Google Reader, como Reeder o RSS Guard. Introduce en la aplicación tu nombre de usuario y esta contraseña en lugar de tu contraseña principal."

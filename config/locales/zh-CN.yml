@@ -8,6 +8,10 @@ zh-CN:
       title: 删除账户
       warning: 这将永久删除 %{username} 的账户，以及它的所有订阅和故事。此操作无法撤销。
     show:
+      push_notifications:
+        label: "在此设备上接收通知"
+        unsupported: "此浏览器不支持通知。在 iPhone 或 iPad 上，请先将 Stringer 添加到主屏幕。"
+        blocked: "此网站的通知已被阻止。请在浏览器的网站设置中允许通知以开启。"
       app_password:
         title: "应用密码"
         description: "供使用 Google Reader API 的应用（如 Reeder 或 RSS Guard）使用的单独密码。请在应用中输入你的用户名和这个密码，而不是你的主密码。"

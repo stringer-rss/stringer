@@ -8,6 +8,10 @@ sv:
       title: Ta bort konto
       warning: Detta tar permanent bort kontot för %{username}, tillsammans med alla dess feeds och berättelser. Det går inte att ångra.
     show:
+      push_notifications:
+        label: "Aviseringar på den här enheten"
+        unsupported: "Den här webbläsaren stöder inte aviseringar. På iPhone eller iPad lägger du först till Stringer på hemskärmen."
+        blocked: "Aviseringar är blockerade för den här webbplatsen. Tillåt dem i webbläsarens webbplatsinställningar för att slå på dem."
       app_password:
         title: "App-lösenord"
         description: "Ett separat lösenord för appar som använder Google Reader API, till exempel Reeder eller RSS Guard. Ange ditt användarnamn och det här lösenordet i appen i stället för ditt huvudlösenord."

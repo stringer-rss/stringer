@@ -8,6 +8,10 @@ it:
       title: Elimina account
       warning: Questo eliminerà definitivamente l'account di %{username}, insieme a tutti i suoi feed e storie. L'operazione non può essere annullata.
     show:
+      push_notifications:
+        label: "Notifiche su questo dispositivo"
+        unsupported: "Questo browser non supporta le notifiche. Su iPhone o iPad, aggiungi prima Stringer alla schermata Home."
+        blocked: "Le notifiche sono bloccate per questo sito. Consentile nelle impostazioni del sito del browser per attivarle."
       app_password:
         title: "Password per le app"
         description: "Una password separata per le app che usano l'API di Google Reader, come Reeder o RSS Guard. Inserisci nell'app il tuo nome utente e questa password invece della password principale."

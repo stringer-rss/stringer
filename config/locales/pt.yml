@@ -8,6 +8,10 @@ pt:
       title: Apagar conta
       warning: Isto vai apagar definitivamente a conta de %{username}, juntamente com todas as suas feeds e histórias. Não é possível anular.
     show:
+      push_notifications:
+        label: "Notificações neste dispositivo"
+        unsupported: "Este navegador não suporta notificações. No iPhone ou iPad, adicione primeiro o Stringer ao ecrã principal."
+        blocked: "As notificações estão bloqueadas para este site. Permita-as nas definições do site do navegador para as ativar."
       app_password:
         title: "Palavra-passe de aplicações"
         description: "Uma palavra-passe separada para aplicações que usam a API do Google Reader, como o Reeder ou o RSS Guard. Introduza na aplicação o seu nome de utilizador e esta palavra-passe em vez da sua palavra-passe principal."
