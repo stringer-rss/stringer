@@ -1,0 +1,65 @@
+# frozen_string_literal: true
+
+RSpec.describe "PWA" do
+  def asset_path(path) = ActionController::Base.helpers.asset_path(path)
+
+  def with_service_worker
+    Rails.configuration.x.service_worker = true
+    yield
+  ensure
+    Rails.configuration.x.service_worker = false
+  end
+
+  describe "manifest" do
+    it "renders the manifest as JSON" do
+      get(pwa_manifest_path)
+
+      expect(response.parsed_body).to include("name" => "YourAppNameHere")
+    end
+  end
+
+  describe "service worker" do
+    it "sets the offline page path" do
+      get(pwa_service_worker_path(format: :js))
+
+      offline_path = asset_path("offline.html")
+      expect(response.body).to include(%("offlinePath":"#{offline_path}"))
+    end
+
+    it "loads the worker script" do
+      get(pwa_service_worker_path(format: :js))
+
+      worker_path = asset_path("service_worker.js")
+      expect(response.body).to include(%(importScripts("#{worker_path}")))
+    end
+
+    it "lists the current asset paths" do
+      get(pwa_service_worker_path(format: :js))
+
+      css_path = asset_path("application.css")
+      expect(response.body).to include(%("#{css_path}"))
+    end
+  end
+
+  describe "layout" do
+    it "links to the manifest" do
+      get(root_path)
+
+      tag = %(<link rel="manifest" href="/manifest">)
+      expect(response.body).to include(tag)
+    end
+
+    it "includes the service worker meta tag when enabled" do
+      with_service_worker { get(root_path) }
+
+      tag = %(<meta name="service-worker" content="/service-worker.js">)
+      expect(response.body).to include(tag)
+    end
+
+    it "leaves out the service worker meta tag when disabled" do
+      get(root_path)
+
+      expect(response.body).not_to include(%(name="service-worker"))
+    end
+  end
+end
