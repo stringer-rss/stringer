@@ -10,6 +10,11 @@ Rails.application.routes.draw do
     get "/debug", to: "debug#index"
   end
 
+  get "manifest" => "rails/pwa#manifest",
+      as: :pwa_manifest,
+      defaults: { format: :json }
+  get "service-worker" => "rails/pwa#service_worker", as: :pwa_service_worker
+
   resource :account, only: [:show, :update, :remove, :destroy]
   resource :password, only: [:update]
   resource :app_password, only: [:update, :destroy]

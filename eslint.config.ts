@@ -61,6 +61,7 @@ export default defineConfig([
       "no-magic-numbers": "off",
       "no-undefined": "off",
       "no-var": "off",
+      "no-void": ["error", { allowAsStatement: true }],
       "one-var": ["error", "never"],
       "perfectionist/sort-objects":
         ["error", { ignoreCase: true, order: "asc", type: "natural" }],

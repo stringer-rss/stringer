@@ -40,11 +40,19 @@ class Views::Layouts::Application < Components::Base
   def head_tags
     title { document_title }
     csrf_meta_tags
+    service_worker_tag
     meta(charset: "utf-8")
     meta(name: "viewport", content: "width=device-width, initial-scale=1")
     app_icon_tags
     stylesheet_link_tag("application")
     javascript_include_tag("application")
+  end
+
+  def service_worker_tag
+    return unless Rails.configuration.x.service_worker
+
+    path = pwa_service_worker_path(format: :js)
+    meta(name: "service-worker", content: path)
   end
 
   def app_icon_tags
@@ -53,7 +61,7 @@ class Views::Layouts::Application < Components::Base
       rel: "apple-touch-icon-precomposed",
       href: "/img/apple-touch-icon-precomposed.png"
     )
-    link(rel: "manifest", href: "/manifest.json")
+    link(rel: "manifest", href: pwa_manifest_path)
     meta(name: "mobile-web-app-capable", content: "yes")
     meta(name: "apple-mobile-web-app-capable", content: "yes")
   end

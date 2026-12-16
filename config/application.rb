@@ -48,6 +48,9 @@ class Stringer::Application < Rails::Application
 
   config.active_record.belongs_to_required_by_default = false
 
+  # Turned on in production. See config/environments/production.rb.
+  config.x.service_worker = false
+
   # Only Stringer's own translations count as available; gems such as GoodJob
   # ship others that Stringer's pages don't support. The LOCALE environment
   # variable must name one of them (see LocaleSetting). ApplicationController

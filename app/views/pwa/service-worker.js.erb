@@ -1,0 +1,10 @@
+<%# The asset list changes whenever an asset does, so browsers see a new
+    service worker after each deploy that changes assets. The logic lives in
+    app/javascript/service_worker.ts. %>
+self.serviceWorkerConfig = <%= raw(JSON.generate(
+  assetPaths: Rails.application.assets.reveal.map { |path| asset_path(path) }.uniq,
+  offlinePath: asset_path("offline.html"),
+  precachePaths: [asset_path("application.css"), asset_path("application.js")],
+)) %>;
+
+importScripts(<%= raw(asset_path("service_worker.js").to_json) %>);

@@ -49,5 +49,6 @@ export default defineConfig({
     restoreMocks: true,
     root: ".",
     setupFiles: ["spec/javascript/setup.ts"],
+    unstubGlobals: true,
   },
 });

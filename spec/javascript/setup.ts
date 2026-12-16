@@ -2,6 +2,11 @@
 
 beforeEach(() => {
   expect.hasAssertions();
+
+  Object.defineProperty(navigator, "serviceWorker", {
+    configurable: true,
+    value: { register: vi.fn<() => Promise<void>>() },
+  });
 });
 
 // Specs that call vi.useFakeTimers() get real timers back afterward.

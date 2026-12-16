@@ -1,0 +1,57 @@
+<!doctype html>
+
+<html lang="en">
+
+  <head>
+
+    <title>You're offline</title>
+
+    <meta charset="utf-8">
+    <meta name="viewport" content="initial-scale=1, width=device-width">
+    <meta name="robots" content="noindex, nofollow">
+
+    <style>
+
+      body {
+        background: #fff;
+        color: #261b23;
+        display: grid;
+        font-family: ui-sans-serif, system-ui, sans-serif;
+        line-height: 1.4;
+        margin: 0;
+        min-height: 100dvh;
+        place-items: center;
+      }
+
+      @media (prefers-color-scheme: dark) {
+        body {
+          background: #101010;
+          color: #e0e0e0;
+        }
+      }
+
+      main {
+        padding: 2em;
+        text-align: center;
+      }
+
+    </style>
+
+  </head>
+
+  <body>
+
+    <!--
+      This page lives in app/assets/pages/offline.html. The service worker
+      shows it when a page fails to load. It can't load other assets, so keep
+      its styles inline.
+    -->
+
+    <main>
+      <h1>You're offline</h1>
+      <p>Check your connection and try again.</p>
+    </main>
+
+  </body>
+
+</html>
