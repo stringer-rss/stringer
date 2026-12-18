@@ -9,4 +9,15 @@ module ConfigHelpers
   ensure
     Rails.configuration.x.service_worker = false
   end
+
+  # Removes the VAPID public key for the block, which turns off push
+  # notifications.
+  def without_public_key
+    web_push = Rails.configuration.x.web_push
+    public_key = web_push.public_key
+    web_push.public_key = nil
+    yield
+  ensure
+    web_push.public_key = public_key
+  end
 end

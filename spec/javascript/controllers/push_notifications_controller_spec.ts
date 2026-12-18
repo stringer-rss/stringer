@@ -1,73 +1,17 @@
 import { bootStimulus, getController } from "support/stimulus";
-import { describe, expect, it, vi } from "vitest";
+import { describe, expect, it } from "vitest";
 import { ensure } from "helpers/ensure";
+import {
+  type Browser,
+  type BrowserOptions,
+  endpoint,
+  keys,
+  stubBrowser,
+  syncUrl,
+  url,
+} from "support/fake_push_browser";
 import PushNotificationsController
   from "controllers/push_notifications_controller";
-
-const endpoint = "https://push.example.com/abc";
-const keys = { auth: "a", p256dh: "p" };
-
-function fakeSubscription(): {
-  endpoint: string;
-  toJSON: () => object;
-  unsubscribe: ReturnType<typeof vi.fn<() => Promise<boolean>>>;
-} {
-  return {
-    endpoint,
-    toJSON: (): object => {
-      return { endpoint, expirationTime: null, keys };
-    },
-    unsubscribe: vi.fn<() => Promise<boolean>>(),
-  };
-}
-
-interface Browser {
-  fetchMock: ReturnType<typeof vi.fn<typeof fetch>>;
-  pushManager: {
-    getSubscription: ReturnType<typeof vi.fn<() => Promise<object | null>>>;
-    subscribe: ReturnType<typeof vi.fn<(options: object) => Promise<object>>>;
-  };
-  requestPermission: ReturnType<typeof vi.fn<() => Promise<string>>>;
-  subscription: ReturnType<typeof fakeSubscription>;
-}
-
-function fakePushManager(
-  subscription: ReturnType<typeof fakeSubscription>,
-  subscribed: boolean,
-): Browser["pushManager"] {
-  const getSubscription = vi.fn<() => Promise<object | null>>()
-    .mockResolvedValue(null);
-  const subscribe = vi.fn<(options: object) => Promise<object>>(async () => {
-    getSubscription.mockResolvedValue(subscription);
-    return Promise.resolve(subscription);
-  });
-
-  if (subscribed) {
-    getSubscription.mockResolvedValue(subscription);
-  }
-
-  return { getSubscription, subscribe };
-}
-
-function stubBrowser(permission: string, subscribed: boolean): Browser {
-  const subscription = fakeSubscription();
-  const pushManager = fakePushManager(subscription, subscribed);
-  const requestPermission =
-    vi.fn<() => Promise<string>>().mockResolvedValue("granted");
-  const fetchMock = vi.fn<typeof fetch>(async () => {
-    return Promise.resolve(new Response(null, { status: 201 }));
-  });
-
-  vi.stubGlobal("PushManager", {});
-  vi.stubGlobal("Notification", { permission, requestPermission });
-  vi.stubGlobal("fetch", fetchMock);
-  Object.defineProperty(navigator, "serviceWorker", {
-    configurable: true,
-    value: { ready: Promise.resolve({ pushManager }) },
-  });
-
-  return { fetchMock, pushManager, requestPermission, subscription };
-}
 
 async function flush(): Promise<void> {
   await new Promise((resolve) => {
@@ -80,7 +24,8 @@ async function boot(): Promise<void> {
   document.body.innerHTML = `
     <div data-controller="push-notifications"
          data-push-notifications-public-key-value="AQID-_8"
-         data-push-notifications-url-value="/push_subscription">
+         data-push-notifications-url-value="${url}"
+         data-push-notifications-sync-url-value="${syncUrl}">
       <input type="checkbox" disabled
              data-push-notifications-target="checkbox"
              data-action="change->push-notifications#toggle">
@@ -93,10 +38,8 @@ async function boot(): Promise<void> {
   await flush();
 }
 
-async function setUp(
-  { permission = "default", subscribed = false } = {},
-): Promise<Browser> {
-  const browser = stubBrowser(permission, subscribed);
+async function setUp(options: BrowserOptions = {}): Promise<Browser> {
+  const browser = stubBrowser(options);
 
   await boot();
 
@@ -130,24 +73,33 @@ async function toggleTo(checked: boolean): Promise<void> {
   await controller().toggle();
 }
 
-function sentRequest(browser: Browser): {
+function sentRequests(browser: Browser, method: string): RequestInit[] {
+  return browser.fetchMock.mock.calls
+    .filter(([requestUrl, init]) => {
+      return requestUrl === url && init?.method === method;
+    })
+    .map(([, init]) => {
+      return ensure(init);
+    });
+}
+
+function sentRequest(browser: Browser, method: string): {
   body: unknown;
-  init: RequestInit | undefined;
-  url: unknown;
+  init: RequestInit;
 } {
-  const [url, init] = ensure(browser.fetchMock.mock.calls[0]);
+  const [init] = sentRequests(browser, method);
   const body = init?.body;
 
   if (typeof body !== "string") {
     throw new TypeError("expected a string body");
   }
 
-  return { body: JSON.parse(body), init, url };
+  return { body: JSON.parse(body), init: ensure(init) };
 }
 
 describe("connect", () => {
   it("shows a message when the browser has no PushManager", async () => {
-    stubBrowser("default", false);
+    stubBrowser();
     Reflect.deleteProperty(window, "PushManager");
 
     await boot();
@@ -157,7 +109,7 @@ describe("connect", () => {
   });
 
   it("shows a message when the browser has no Notification", async () => {
-    stubBrowser("default", false);
+    stubBrowser();
     Reflect.deleteProperty(window, "Notification");
 
     await boot();
@@ -171,17 +123,31 @@ describe("connect", () => {
     expect(message("blocked").hidden).toBe(false);
     expect(checkbox().disabled).toBe(true);
   });
+});
 
-  it("checks the box when this browser is subscribed", async () => {
-    await setUp({ subscribed: true });
+describe("connect when push is supported", () => {
+  it("checks the box when the user's subscription is on", async () => {
+    const browser = await setUp({ subscribed: true });
 
+    expect(browser.fetchMock).toHaveBeenCalledWith(
+      syncUrl,
+      expect.objectContaining({ body: JSON.stringify({ endpoint }) }),
+    );
     expect(checkbox().checked).toBe(true);
     expect(checkbox().disabled).toBe(false);
   });
 
-  it("leaves the box unchecked when not subscribed", async () => {
-    await setUp();
+  it("leaves the box unchecked for another user's subscription", async () => {
+    await setUp({ active: false, subscribed: true });
 
+    expect(checkbox().checked).toBe(false);
+    expect(checkbox().disabled).toBe(false);
+  });
+
+  it("leaves the box unchecked when not subscribed", async () => {
+    const browser = await setUp();
+
+    expect(browser.fetchMock).not.toHaveBeenCalled();
     expect(checkbox().checked).toBe(false);
     expect(checkbox().disabled).toBe(false);
   });
@@ -204,11 +170,9 @@ describe("turning notifications on", () => {
 
     await toggleTo(true);
 
-    const { body, init, url } = sentRequest(browser);
+    const { body, init } = sentRequest(browser, "POST");
 
-    expect(url).toBe("/push_subscription");
-    expect(init?.method).toBe("POST");
-    expect(init?.headers).toStrictEqual({
+    expect(init.headers).toStrictEqual({
       "Content-Type": "application/json",
       "X-CSRF-Token": "token",
     });
@@ -226,27 +190,57 @@ describe("turning notifications on", () => {
     expect(checkbox().checked).toBe(false);
   });
 
-  it("unsubscribes the browser when the server fails", async () => {
-    const browser = await setUp();
-    browser.fetchMock.mockResolvedValue(new Response(null, { status: 500 }));
+  it("reuses the browser's subscription from another user", async () => {
+    const browser = await setUp({ active: false, subscribed: true });
 
-    await expect(toggleTo(true)).rejects.toThrow("request failed: 500");
+    await toggleTo(true);
+
+    expect(browser.pushManager.subscribe).not.toHaveBeenCalled();
+    expect(sentRequest(browser, "POST").body)
+      .toStrictEqual({ subscription: { endpoint, keys } });
+    expect(checkbox().checked).toBe(true);
+  });
+});
+
+describe("turning notifications on when the server fails", () => {
+  it("unsubscribes a new subscription", async () => {
+    const browser = await setUp();
+    browser.fetchMock.mockResolvedValueOnce(
+      new Response(null, { status: 500 }),
+    );
+
+    await expect(toggleTo(true)).rejects.toThrow("failed: 500");
     expect(browser.subscription.unsubscribe).toHaveBeenCalledWith();
     expect(checkbox().disabled).toBe(false);
+  });
+
+  it("keeps an older subscription", async () => {
+    const browser = await setUp({ active: false, subscribed: true });
+    browser.fetchMock.mockResolvedValueOnce(
+      new Response(null, { status: 500 }),
+    );
+
+    await expect(toggleTo(true)).rejects.toThrow("failed: 500");
+    expect(browser.subscription.unsubscribe).not.toHaveBeenCalled();
   });
 });
 
 describe("turning notifications off", () => {
-  it("removes the subscription from the server and browser", async () => {
+  it("removes the user's subscription from the server", async () => {
     const browser = await setUp({ subscribed: true });
 
     await toggleTo(false);
 
-    const { body, init } = sentRequest(browser);
+    expect(sentRequest(browser, "DELETE").body).toStrictEqual({ endpoint });
+    expect(checkbox().checked).toBe(false);
+  });
 
-    expect(init?.method).toBe("DELETE");
-    expect(body).toStrictEqual({ endpoint });
-    expect(browser.subscription.unsubscribe).toHaveBeenCalledWith();
+  it("leaves the browser subscribed for other users", async () => {
+    const browser = await setUp({ subscribed: true });
+
+    await toggleTo(false);
+
+    expect(browser.subscription.unsubscribe).not.toHaveBeenCalled();
   });
 
   it("does nothing when the browser is not subscribed", async () => {

@@ -25,6 +25,14 @@ RSpec.describe NotifyUser do
     end
   end
 
+  it "skips subscriptions the user is logged out of" do
+    subscription = create(:push_subscription, active: false)
+
+    notify(subscription.user) do |call|
+      expect(call).not_to have_enqueued_job
+    end
+  end
+
   it "skips other users' subscriptions" do
     create(:push_subscription)
 

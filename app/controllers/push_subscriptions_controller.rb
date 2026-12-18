@@ -3,6 +3,8 @@
 # Saves and removes the current browser's push subscription. Called from the
 # notifications toggle on the account page.
 class PushSubscriptionsController < ApplicationController
+  skip_before_action(:authenticate_user, only: :sync)
+
   def create
     authorization.skip
 
@@ -19,6 +21,19 @@ class PushSubscriptionsController < ApplicationController
     endpoint = params.expect(:endpoint)
     PushSubscriptionRepository.delete_for(current_user, endpoint)
     head(:no_content)
+  end
+
+  # Called on page load after someone logs in or out, and by the
+  # notifications toggle. Responds with whether the current user gets
+  # notifications on this browser.
+  def sync
+    authorization.skip
+
+    endpoint = params.expect(:endpoint)
+    user_ids = current_user ? [current_user.id] : []
+    active = PushSubscription.sync(endpoint:, user_ids:)
+
+    render(json: { active: active.exists? })
   end
 
   private

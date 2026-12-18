@@ -3,12 +3,14 @@
 RSpec.describe PushSubscriptionRepository do
   def keys = { p256dh_key: "p256dh", auth_key: "auth" }
 
-  describe ".list_for" do
-    it "returns the user's subscriptions" do
+  describe ".list_active_for" do
+    it "returns the user's active subscriptions" do
       subscription = create(:push_subscription)
+      create(:push_subscription, user: subscription.user, active: false)
       create(:push_subscription)
 
-      expect(described_class.list_for(subscription.user)).to eq([subscription])
+      expect(described_class.list_active_for(subscription.user))
+        .to eq([subscription])
     end
   end
 
@@ -33,13 +35,13 @@ RSpec.describe PushSubscriptionRepository do
       expect(user.push_subscriptions.sole).to have_attributes(keys)
     end
 
-    it "moves an existing subscription to the user" do
-      subscription = create(:push_subscription)
-      user = create(:user)
+    it "updates the user's existing subscription and turns it on" do
+      subscription = create(:push_subscription, active: false)
+      endpoint = subscription.endpoint
 
-      described_class.save(user, endpoint: subscription.endpoint, **keys)
+      described_class.save(subscription.user, endpoint:, **keys)
 
-      expect(subscription.reload).to have_attributes(user:, **keys)
+      expect(subscription.reload).to have_attributes(active: true, **keys)
     end
 
     it "returns false when the subscription is invalid" do
@@ -67,13 +69,22 @@ RSpec.describe PushSubscriptionRepository do
     end
   end
 
-  describe ".delete" do
-    it "deletes the subscription" do
+  describe ".delete_endpoint" do
+    it "deletes every user's subscription for the endpoint" do
+      endpoint = "https://push.example.com/shared"
+      create_list(:push_subscription, 2, endpoint:)
+
+      described_class.delete_endpoint(endpoint)
+
+      expect(PushSubscription.where(endpoint:)).to be_empty
+    end
+
+    it "leaves other endpoints alone" do
       subscription = create(:push_subscription)
 
-      described_class.delete(subscription)
+      described_class.delete_endpoint("https://push.example.com/other")
 
-      expect(PushSubscription.exists?(subscription.id)).to be(false)
+      expect(PushSubscription.exists?(subscription.id)).to be(true)
     end
   end
 end

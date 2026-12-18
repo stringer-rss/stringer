@@ -10,7 +10,7 @@
 #
 # It's strongly recommended that you check this file into your version control system.
 
-ActiveRecord::Schema[8.1].define(version: 2026_12_16_030000) do
+ActiveRecord::Schema[8.1].define(version: 2026_12_16_200000) do
   # These are extensions that must be enabled in order to support this database
   enable_extension "pg_catalog.plpgsql"
   enable_extension "pgcrypto"
@@ -145,7 +145,8 @@ ActiveRecord::Schema[8.1].define(version: 2026_12_16_030000) do
     t.string "auth_key", null: false
     t.datetime "created_at", null: false
     t.datetime "updated_at", null: false
-    t.index ["endpoint"], name: "index_push_subscriptions_on_endpoint", unique: true
+    t.boolean "active", default: true, null: false
+    t.index ["endpoint", "user_id"], name: "index_push_subscriptions_on_endpoint_and_user_id", unique: true
     t.index ["user_id"], name: "index_push_subscriptions_on_user_id"
   end
 
