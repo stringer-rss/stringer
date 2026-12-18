@@ -60,6 +60,35 @@ RSpec.describe "PWA" do
 
       expect(response.body).not_to include(%(name="service-worker"))
     end
+
+    it "includes the logged-in user in the push sync meta tag" do
+      user = create(:user)
+      login_as(user)
+
+      with_service_worker { get(root_path) }
+
+      expect(response.body)
+        .to include(%(content="/push_subscription/sync" data-user="#{user.id}"))
+    end
+
+    it "leaves the user blank in the push sync meta tag when logged out" do
+      with_service_worker { get(root_path) }
+
+      expect(response.body).to include(%(name="push-sync"))
+        .and(include(%(data-user="")))
+    end
+
+    it "leaves out the push sync meta tag when disabled" do
+      get(root_path)
+
+      expect(response.body).not_to include(%(name="push-sync"))
+    end
+
+    it "leaves out the push sync meta tag without a public key" do
+      without_public_key { with_service_worker { get(root_path) } }
+
+      expect(response.body).not_to include(%(name="push-sync"))
+    end
   end
 
   describe "account page" do

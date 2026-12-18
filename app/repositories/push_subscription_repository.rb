@@ -9,11 +9,11 @@ module PushSubscriptionRepository
     PushSubscription.find_by(id:)
   end
 
-  # Saves the browser's subscription for the user, taking it over from whoever
-  # had it before. Returns false when the subscription is invalid.
+  # Saves the browser's subscription for the user, turning it on. Returns
+  # false when the subscription is invalid.
   def self.save(user, endpoint:, p256dh_key:, auth_key:)
-    subscription = PushSubscription.find_or_initialize_by(endpoint:)
-    subscription.update!(user:, p256dh_key:, auth_key:)
+    subscription = user.push_subscriptions.find_or_initialize_by(endpoint:)
+    subscription.update!(user:, p256dh_key:, auth_key:, active: true)
     true
   rescue ActiveRecord::RecordInvalid
     false
