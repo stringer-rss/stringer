@@ -23,7 +23,8 @@ class Components::PushNotificationToggle < Components::Base
       controller: "push-notifications",
       push_notifications_public_key_value:
         Rails.configuration.x.web_push.public_key,
-      push_notifications_url_value: push_subscription_path
+      push_notifications_url_value: push_subscription_path,
+      push_notifications_sync_url_value: sync_push_subscription_path
     }
   end
 

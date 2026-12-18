@@ -9,6 +9,10 @@ RSpec.describe PushSubscriptionsController do
     post(push_subscription_path, params:, as: :json)
   end
 
+  def sync_subscription(endpoint)
+    post(sync_push_subscription_path, params: { endpoint: }, as: :json)
+  end
+
   def delete_subscription(endpoint)
     delete(push_subscription_path, params: { endpoint: }, as: :json)
   end
@@ -32,14 +36,23 @@ RSpec.describe PushSubscriptionsController do
       expect(user.push_subscriptions.sole).to have_attributes(expected)
     end
 
-    it "moves an existing subscription to the current user" do
-      subscription = create(:push_subscription)
-      user = create(:user)
-      login_as(user)
+    it "keeps other users' subscriptions for the same browser" do
+      subscription = create(:push_subscription, endpoint:)
+      login_as(create(:user))
 
-      post_subscription(endpoint: subscription.endpoint)
+      post_subscription
 
-      expect(subscription.reload.user).to eq(user)
+      expect(PushSubscription.where(endpoint:))
+        .to include(subscription).and(have_attributes(count: 2))
+    end
+
+    it "turns the current user's subscription back on" do
+      subscription = create(:push_subscription, endpoint:, active: false)
+      login_as(subscription.user)
+
+      post_subscription
+
+      expect(subscription.reload.active).to be(true)
     end
 
     it "responds with an error when the subscription is invalid" do
@@ -85,6 +98,52 @@ RSpec.describe PushSubscriptionsController do
       delete_subscription(subscription.endpoint)
 
       expect(PushSubscription.exists?(subscription.id)).to be(true)
+    end
+  end
+
+  describe "#sync" do
+    it "turns on the current user's subscription for the browser" do
+      subscription = create(:push_subscription, active: false)
+      login_as(subscription.user)
+
+      sync_subscription(subscription.endpoint)
+
+      expect(subscription.reload.active).to be(true)
+    end
+
+    it "responds that the current user's subscription is on" do
+      subscription = create(:push_subscription, active: false)
+      login_as(subscription.user)
+
+      sync_subscription(subscription.endpoint)
+
+      expect(response.parsed_body).to eq("active" => true)
+    end
+
+    it "turns off other users' subscriptions for the browser" do
+      subscription = create(:push_subscription)
+      login_as(create(:user))
+
+      sync_subscription(subscription.endpoint)
+
+      expect(subscription.reload.active).to be(false)
+    end
+
+    it "responds that the subscription is off for another user" do
+      subscription = create(:push_subscription)
+      login_as(create(:user))
+
+      sync_subscription(subscription.endpoint)
+
+      expect(response.parsed_body).to eq("active" => false)
+    end
+
+    it "turns off every subscription for the browser when logged out" do
+      subscription = create(:push_subscription)
+
+      sync_subscription(subscription.endpoint)
+
+      expect(subscription.reload.active).to be(false)
     end
   end
 end
