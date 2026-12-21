@@ -27,6 +27,11 @@ Rails.application.configure do
   config.consider_all_requests_local = true
   config.cache_store = :null_store
 
+  # Phlex compiles views into new methods, which hides their lines from
+  # coverage. Turn it off for coverage runs only, so other specs still test
+  # the compiled views.
+  config.phlex.compile = false unless ENV["COVERAGE"] == "false"
+
   # Render exception templates for rescuable exceptions and raise for other
   # exceptions.
   config.action_dispatch.show_exceptions = :rescuable
