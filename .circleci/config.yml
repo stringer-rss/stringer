@@ -29,7 +29,7 @@ commands:
       - node/install:
           node-version: 26.15.1
           install-pnpm: true
-          pnpm-version: 12.29.0
+          pnpm-version: 12.30.1
 
       - node/install-packages:
           pkg-manager: pnpm
