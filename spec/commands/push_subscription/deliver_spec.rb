@@ -30,6 +30,15 @@ RSpec.describe PushSubscription::Deliver do
     expect { deliver(subscription) }.not_to raise_error
   end
 
+  it "does nothing when the user has logged out" do
+    subscription = create(:push_subscription, active: false)
+    push_service = stub_push_service(subscription, status: 201)
+
+    deliver(subscription)
+
+    expect(push_service).not_to have_been_requested
+  end
+
   it "deletes the subscription when it has expired" do
     subscription = create(:push_subscription)
     stub_push_service(subscription, status: 410)
@@ -46,6 +55,16 @@ RSpec.describe PushSubscription::Deliver do
     deliver(subscription)
 
     expect(PushSubscription.exists?(subscription.id)).to be(false)
+  end
+
+  it "deletes other users' rows for an expired endpoint" do
+    subscription = create(:push_subscription)
+    other = create(:push_subscription, endpoint: subscription.endpoint)
+    stub_push_service(subscription, status: 410)
+
+    deliver(subscription)
+
+    expect(PushSubscription.exists?(other.id)).to be(false)
   end
 
   it "raises other push errors" do

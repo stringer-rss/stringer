@@ -1,0 +1,100 @@
+import { vi } from "vitest";
+
+const endpoint = "https://push.example.com/abc";
+const keys = { auth: "a", p256dh: "p" };
+const url = "/push_subscription";
+const syncUrl = "/push_subscription/sync";
+
+function fakeSubscription(): {
+  endpoint: string;
+  toJSON: () => object;
+  unsubscribe: ReturnType<typeof vi.fn<() => Promise<boolean>>>;
+} {
+  return {
+    endpoint,
+    toJSON: (): object => {
+      return { endpoint, expirationTime: null, keys };
+    },
+    unsubscribe: vi.fn<() => Promise<boolean>>(),
+  };
+}
+
+interface Browser {
+  fetchMock: ReturnType<typeof vi.fn<typeof fetch>>;
+  pushManager: {
+    getSubscription: ReturnType<typeof vi.fn<() => Promise<object | null>>>;
+    subscribe: ReturnType<typeof vi.fn<(options: object) => Promise<object>>>;
+  };
+  requestPermission: ReturnType<typeof vi.fn<() => Promise<string>>>;
+  subscription: ReturnType<typeof fakeSubscription>;
+}
+
+interface BrowserOptions {
+  // Whether the server has the current user's subscription turned on.
+  active?: boolean;
+  permission?: string;
+  subscribed?: boolean;
+}
+
+function fakePushManager(
+  subscription: ReturnType<typeof fakeSubscription>,
+  subscribed: boolean,
+): Browser["pushManager"] {
+  const getSubscription = vi.fn<() => Promise<object | null>>()
+    .mockResolvedValue(null);
+  const subscribe = vi.fn<(options: object) => Promise<object>>(async () => {
+    getSubscription.mockResolvedValue(subscription);
+    return Promise.resolve(subscription);
+  });
+
+  if (subscribed) {
+    getSubscription.mockResolvedValue(subscription);
+  }
+
+  return { getSubscription, subscribe };
+}
+
+// Acts like the server: tracks whether the current user's subscription is on.
+function fakeServer(active: boolean): Browser["fetchMock"] {
+  let on = active;
+
+  return vi.fn<typeof fetch>(async (requestUrl, init) => {
+    if (requestUrl === syncUrl) {
+      return Promise.resolve(Response.json({ active: on }));
+    }
+
+    on = init?.method === "POST";
+
+    if (on) {
+      return Promise.resolve(new Response(null, { status: 201 }));
+    }
+
+    return Promise.resolve(new Response(null, { status: 204 }));
+  });
+}
+
+/*
+ * Stubs the browser APIs the push notifications controller uses, along with a
+ * server that remembers whether notifications are on.
+ */
+function stubBrowser(options: BrowserOptions = {}): Browser {
+  const { permission = "default", subscribed = false } = options;
+  const subscription = fakeSubscription();
+  const pushManager = fakePushManager(subscription, subscribed);
+  const requestPermission =
+    vi.fn<() => Promise<string>>().mockResolvedValue("granted");
+  const fetchMock = fakeServer(options.active ?? subscribed);
+
+  vi.stubGlobal("PushManager", {});
+  vi.stubGlobal("Notification", { permission, requestPermission });
+  vi.stubGlobal("fetch", fetchMock);
+  Object.defineProperty(navigator, "serviceWorker", {
+    configurable: true,
+    value: { ready: Promise.resolve({ pushManager }) },
+  });
+
+  return { fetchMock, pushManager, requestPermission, subscription };
+}
+
+export { endpoint, keys, stubBrowser, syncUrl, url };
+export type { Browser, BrowserOptions };

@@ -1,6 +1,6 @@
 import { Controller } from "@hotwired/stimulus";
 
-import { ensure } from "helpers/ensure";
+import { sendJson } from "helpers/send_json";
 
 function pushSupported(): boolean {
   return "PushManager" in window && "Notification" in window;
@@ -22,13 +22,19 @@ async function currentSubscription(): Promise<PushSubscription | null> {
 }
 
 /*
- * Subscribes or unsubscribes this browser from push notifications, and tells
- * the server so it knows where to send them.
+ * Turns push notifications on or off for the current user on this browser.
+ * Users who share a browser share its push subscription, so turning them off
+ * only tells the server to stop, and leaves the browser subscribed for
+ * everyone else.
  */
 export default class extends Controller {
   static override targets = ["blocked", "checkbox", "unsupported"];
 
-  static override values = { publicKey: String, url: String };
+  static override values = {
+    publicKey: String,
+    syncUrl: String,
+    url: String,
+  };
 
   blockedTarget!: HTMLElement;
 
@@ -37,6 +43,8 @@ export default class extends Controller {
   unsupportedTarget!: HTMLElement;
 
   publicKeyValue!: string;
+
+  syncUrlValue!: string;
 
   urlValue!: string;
 
@@ -70,28 +78,56 @@ export default class extends Controller {
       return;
     }
 
-    this.checkboxTarget.checked = await currentSubscription() !== null;
+    const subscription = await currentSubscription();
+
+    this.checkboxTarget.checked =
+      subscription !== null && await this.isActive(subscription);
     this.checkboxTarget.disabled = false;
   }
 
+  // Asks the server whether the current user gets notifications here.
+  async isActive(subscription: PushSubscription): Promise<boolean> {
+    const response = await sendJson(this.syncUrlValue, "POST", {
+      endpoint: subscription.endpoint,
+    });
+    const data: unknown = await response.json();
+
+    return Reflect.get(Object(data), "active") === true;
+  }
+
+  /*
+   * Reuses the browser's subscription when it has one, since it may be in use
+   * by other users. If the server fails, only a subscription made just now is
+   * undone.
+   */
   async subscribe(): Promise<void> {
     if (await Notification.requestPermission() !== "granted") {
       return;
     }
 
-    const registration = await navigator.serviceWorker.ready;
-    const subscription = await registration.pushManager.subscribe({
-      applicationServerKey: decodeKey(this.publicKeyValue),
-      userVisibleOnly: true,
-    });
+    const existing = await currentSubscription();
+    const subscription = existing ?? await this.newSubscription();
     const { endpoint, keys } = subscription.toJSON();
 
     try {
-      await this.send("POST", { subscription: { endpoint, keys } });
+      await sendJson(this.urlValue, "POST", {
+        subscription: { endpoint, keys },
+      });
     } catch (error) {
-      await subscription.unsubscribe();
+      if (!existing) {
+        await subscription.unsubscribe();
+      }
       throw error;
     }
+  }
+
+  async newSubscription(): Promise<PushSubscription> {
+    const registration = await navigator.serviceWorker.ready;
+
+    return registration.pushManager.subscribe({
+      applicationServerKey: decodeKey(this.publicKeyValue),
+      userVisibleOnly: true,
+    });
   }
 
   async unsubscribe(): Promise<void> {
@@ -101,22 +137,8 @@ export default class extends Controller {
       return;
     }
 
-    await this.send("DELETE", { endpoint: subscription.endpoint });
-    await subscription.unsubscribe();
-  }
-
-  async send(method: string, body: object): Promise<void> {
-    const token = ensure(
-      document.querySelector<HTMLMetaElement>("meta[name='csrf-token']"),
-    ).content;
-    const response = await fetch(this.urlValue, {
-      body: JSON.stringify(body),
-      headers: { "Content-Type": "application/json", "X-CSRF-Token": token },
-      method,
+    await sendJson(this.urlValue, "DELETE", {
+      endpoint: subscription.endpoint,
     });
-
-    if (!response.ok) {
-      throw new Error(`Push subscription request failed: ${response.status}`);
-    }
   }
 }
