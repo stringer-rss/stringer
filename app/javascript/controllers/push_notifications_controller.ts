@@ -15,6 +15,13 @@ function decodeKey(key: string): Uint8Array<ArrayBuffer> {
   });
 }
 
+function usesKey(subscription: PushSubscription, key: Uint8Array): boolean {
+  const { applicationServerKey } = subscription.options;
+
+  return applicationServerKey !== null &&
+    new Uint8Array(applicationServerKey).join() === key.join();
+}
+
 async function currentSubscription(): Promise<PushSubscription | null> {
   const registration = await navigator.serviceWorker.ready;
 
@@ -105,7 +112,7 @@ export default class extends Controller {
       return;
     }
 
-    const existing = await currentSubscription();
+    const existing = await this.reusableSubscription();
     const subscription = existing ?? await this.newSubscription();
     const { endpoint, keys } = subscription.toJSON();
 
@@ -119,6 +126,24 @@ export default class extends Controller {
       }
       throw error;
     }
+  }
+
+  /*
+   * The browser's subscription, if it was made with the current public key.
+   * The server can't send to one made with an older key, so that's removed to
+   * make way for a new one.
+   */
+  async reusableSubscription(): Promise<PushSubscription | null> {
+    const subscription = await currentSubscription();
+    const key = decodeKey(this.publicKeyValue);
+
+    if (!subscription || usesKey(subscription, key)) {
+      return subscription;
+    }
+
+    await subscription.unsubscribe();
+
+    return null;
   }
 
   async newSubscription(): Promise<PushSubscription> {

@@ -6,6 +6,8 @@ import {
   type BrowserOptions,
   endpoint,
   keys,
+  publicKey,
+  publicKeyBytes,
   stubBrowser,
   syncUrl,
   url,
@@ -23,7 +25,7 @@ async function boot(): Promise<void> {
   document.head.innerHTML = "<meta name='csrf-token' content='token'>";
   document.body.innerHTML = `
     <div data-controller="push-notifications"
-         data-push-notifications-public-key-value="AQID-_8"
+         data-push-notifications-public-key-value="${publicKey}"
          data-push-notifications-url-value="${url}"
          data-push-notifications-sync-url-value="${syncUrl}">
       <input type="checkbox" disabled
@@ -160,7 +162,7 @@ describe("turning notifications on", () => {
     await toggleTo(true);
 
     expect(browser.pushManager.subscribe).toHaveBeenCalledWith({
-      applicationServerKey: Uint8Array.from([1, 2, 3, 251, 255]),
+      applicationServerKey: Uint8Array.from(publicKeyBytes),
       userVisibleOnly: true,
     });
   });
@@ -198,6 +200,25 @@ describe("turning notifications on", () => {
     expect(browser.pushManager.subscribe).not.toHaveBeenCalled();
     expect(sentRequest(browser, "POST").body)
       .toStrictEqual({ subscription: { endpoint, keys } });
+    expect(checkbox().checked).toBe(true);
+  });
+});
+
+describe("turning notifications on after the public key changed", () => {
+  it("replaces the browser's subscription", async () => {
+    const browser = await setUp({
+      active: false,
+      subscribed: true,
+      subscribedKey: [9, 9, 9],
+    });
+
+    await toggleTo(true);
+
+    expect(browser.subscription.unsubscribe).toHaveBeenCalledWith();
+    expect(browser.pushManager.subscribe).toHaveBeenCalledExactlyOnceWith({
+      applicationServerKey: Uint8Array.from(publicKeyBytes),
+      userVisibleOnly: true,
+    });
     expect(checkbox().checked).toBe(true);
   });
 });
@@ -260,7 +281,7 @@ it("toggles when the checkbox changes", async () => {
   await flush();
 
   expect(browser.pushManager.subscribe).toHaveBeenCalledExactlyOnceWith({
-    applicationServerKey: Uint8Array.from([1, 2, 3, 251, 255]),
+    applicationServerKey: Uint8Array.from(publicKeyBytes),
     userVisibleOnly: true,
   });
 });
