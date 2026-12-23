@@ -146,6 +146,13 @@ describe("connect when push is supported", () => {
     expect(checkbox().disabled).toBe(false);
   });
 
+  it("leaves the box unchecked after the public key changed", async () => {
+    await setUp({ active: true, subscribed: true, subscribedKey: [9, 9, 9] });
+
+    expect(checkbox().checked).toBe(false);
+    expect(checkbox().disabled).toBe(false);
+  });
+
   it("leaves the box unchecked when not subscribed", async () => {
     const browser = await setUp();
 
