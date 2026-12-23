@@ -92,8 +92,16 @@ export default class extends Controller {
     this.checkboxTarget.disabled = false;
   }
 
-  // Asks the server whether the current user gets notifications here.
+  /*
+   * Asks the server whether the current user gets notifications here. They
+   * don't if the subscription was made with an older public key, whatever the
+   * server says.
+   */
   async isActive(subscription: PushSubscription): Promise<boolean> {
+    if (!usesKey(subscription, decodeKey(this.publicKeyValue))) {
+      return false;
+    }
+
     const response = await sendJson(this.syncUrlValue, "POST", {
       endpoint: subscription.endpoint,
     });

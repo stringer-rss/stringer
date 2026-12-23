@@ -48,9 +48,12 @@ function fakePushManager(
 ): Browser["pushManager"] {
   const getSubscription = vi.fn<() => Promise<object | null>>()
     .mockResolvedValue(null);
+  const { options } = fakeSubscription(publicKeyBytes);
   const subscribe = vi.fn<(options: object) => Promise<object>>(async () => {
-    getSubscription.mockResolvedValue(subscription);
-    return Promise.resolve(subscription);
+    const renewed = { ...subscription, options };
+
+    getSubscription.mockResolvedValue(renewed);
+    return Promise.resolve(renewed);
   });
 
   if (subscribed) {
