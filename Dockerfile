@@ -12,7 +12,7 @@ RUN pnpm build && pnpm build:css
 
 # Compiles the gems and downloads supercronic. Only the results are copied
 # into the final image, so it doesn't need compilers or headers.
-FROM ruby:4.0.10-slim AS gems
+FROM ruby:4.1.0-slim AS gems
 
 ENV BUNDLER_VERSION=2.6.2
 
@@ -40,7 +40,7 @@ WORKDIR /app
 COPY Gemfile Gemfile.lock /app/
 RUN gem install bundler:$BUNDLER_VERSION && bundle install
 
-FROM ruby:4.0.10-slim
+FROM ruby:4.1.0-slim
 
 ENV RACK_ENV=production
 ENV RAILS_ENV=production
