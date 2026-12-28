@@ -13,7 +13,7 @@ RSpec.describe "importing feeds" do
   it "allows importing feeds" do
     login_as(default_user)
     visit(feeds_import_path)
-    file_path = Rails.root.join("spec/fixtures/feeds.opml")
+    file_path = file_fixture("feeds.opml")
 
     attach_file("opml_file", file_path)
     within("#import") { click_on("Import") }
@@ -24,7 +24,7 @@ RSpec.describe "importing feeds" do
   it "gracefully handles an invalid OPML file" do
     login_as(default_user)
     visit(feeds_import_path)
-    file_path = Rails.root.join("spec/fixtures/invalid.opml")
+    file_path = file_fixture("invalid.opml")
 
     attach_file("opml_file", file_path)
     within("#import") { click_on("Import") }
@@ -33,7 +33,7 @@ RSpec.describe "importing feeds" do
   end
 
   def import_grouped_opml
-    file_path = Rails.root.join("spec/fixtures/feeds.opml")
+    file_path = file_fixture("feeds.opml")
     attach_file("opml_file", file_path)
     within("#import") { click_on("Import") }
     expect(page).to have_text("We're getting you some stories to read")
