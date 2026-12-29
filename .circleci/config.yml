@@ -1,7 +1,6 @@
 version: 2.1
 
 orbs:
-  browser-tools: circleci/browser-tools@2.2.0
   node: circleci/node@7.1.0
 
 executors:
@@ -134,8 +133,6 @@ jobs:
     parallelism: 4
     steps:
       - setup
-
-      - browser-tools/install_firefox
 
       - run:
           name: ✨ 🌈 ✨ Run System Tests ✨ 🌈 ✨
