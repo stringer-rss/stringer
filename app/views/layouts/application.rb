@@ -51,8 +51,10 @@ class Views::Layouts::Application < Components::Base
   def service_worker_tag
     return unless Rails.configuration.x.service_worker
 
-    path = pwa_service_worker_path(format: :js)
-    meta(name: "service-worker", content: path)
+    if current_user
+      path = pwa_service_worker_path(format: :js)
+      meta(name: "service-worker", content: path)
+    end
     push_sync_tag
   end
 
