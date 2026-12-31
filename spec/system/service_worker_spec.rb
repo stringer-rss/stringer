@@ -28,8 +28,9 @@ RSpec.describe "service worker" do
   end
 
   def install_service_worker(url)
+    login_as(default_user)
     with_service_worker { visit(url) }
-    expect(page).to have_text("Stringer is anti-social")
+    expect(page).to have_text("RSS Zero")
     wait_for_service_worker
   end
 
