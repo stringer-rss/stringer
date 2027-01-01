@@ -7,7 +7,7 @@
   "packageManager": "pnpm@12.31.0",
   "dependencies": {
     "@fontsource/lato": "^5.3.1",
-    "@fontsource/reenie-beanie": "^5.3.1",
+    "@fontsource/reenie-beanie": "^6.0.0",
     "@hotwired/stimulus": "^3.2.2",
     "@hotwired/turbo": "^8.0.23",
     "@hotwired/turbo-rails": "^8.0.23",
