@@ -189,8 +189,8 @@ importers:
         specifier: ^5.3.1
         version: 5.3.1
       '@fontsource/reenie-beanie':
-        specifier: ^5.3.1
-        version: 5.3.1
+        specifier: ^6.0.0
+        version: 6.0.0
       '@hotwired/stimulus':
         specifier: ^3.2.2
         version: 3.2.2
@@ -573,8 +573,8 @@ packages:
   '@fontsource/lato@5.3.1':
     resolution: {integrity: sha512-3fCexcl0jgsXaKforqhq4OW8R+Fumi0hJMwQGFfbr6yOBWpKhv8HF5DeLnNMB2LKGbTnh8Mv2jvXIXSsEeZHGg==}
 
-  '@fontsource/reenie-beanie@5.3.1':
-    resolution: {integrity: sha512-84s6kE0vZ99eyFG+iIRA9P4xedjXHvQvo1zmdpcFzGkz2Vy8Jt01lHraaeqH11Tu9sZc18CDRyVjEcq/QHuGZw==}
+  '@fontsource/reenie-beanie@6.0.0':
+    resolution: {integrity: sha512-eADRhjCEZ4UI1sTY8eozC1c05xuWy6uB0SnfsRlGemP2eLmYb3BAnXfMTkda284SIRiBMjKn/bxkBpqpQcF+dA==}
 
   '@hotwired/stimulus@3.2.2':
     resolution: {integrity: sha512-eGeIqNOQpXoPAIP7tC1+1Yc1yl1xnwYqg+3mzqxyrbE5pg5YFBZcA6YoTiByJB6DKAEsiWtl6tjTJS4IYtbB7A==}
@@ -2616,7 +2616,7 @@ snapshots:
 
   '@fontsource/lato@5.3.1': {}
 
-  '@fontsource/reenie-beanie@5.3.1': {}
+  '@fontsource/reenie-beanie@6.0.0': {}
 
   '@hotwired/stimulus@3.2.2': {}
 
